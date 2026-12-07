@@ -19,9 +19,9 @@ object AdMobConfig {
     const val TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741"
     const val TEST_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
 
-    // Replace these two constants with your real AdMob Ad Unit IDs before publishing to Play Store.
-    private const val RELEASE_BANNER_AD_UNIT_ID = TEST_BANNER_AD_UNIT_ID
-    private const val RELEASE_INTERSTITIAL_AD_UNIT_ID = TEST_INTERSTITIAL_AD_UNIT_ID
+    // Production AdMob Ad Unit IDs used automatically in release builds.
+    private const val RELEASE_BANNER_AD_UNIT_ID = "ca-app-pub-8507947457295646/1522254516"
+    private const val RELEASE_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-8507947457295646/1699841779"
 
     val bannerAdUnitId: String
         get() = if (BuildConfig.DEBUG) TEST_BANNER_AD_UNIT_ID else RELEASE_BANNER_AD_UNIT_ID

@@ -152,8 +152,8 @@
     <string name="settings_feedback_dialog_body">PDF Fleet is currently in Stage 0 (Foundation). No external analytics or tracking services are active. Share your feedback directly during development reviews.</string>
 
     <!-- Privacy Dialog -->
-    <string name="privacy_dialog_title">Privacy Policy (Placeholder)</string>
-    <string name="privacy_dialog_body">PDF Fleet is a free, local-first document utility.\n\n1. Local-First Storage: Your scans, PDFs, edits, folders, tags, reading positions, and Trash stay on your device inside app-private storage. No account, login, or subscription is required.\n\n2. Minimal Permissions: Only Camera (for scanning), Internet, Network State, and Advertising ID (for optional AI features, Web to PDF, and Google AdMob ads) are requested. No broad storage permissions are used.\n\n3. Advertising: Non-intrusive Google AdMob ads help keep this app free. Google AdMob may use device identifiers to serve and measure ads in accordance with Google\'s Privacy Policy and your consent choices. Your PDF files and document contents are never shared with ad networks.\n\n4. When Document Data Leaves Your Device: Only when you explicitly use Web to PDF (to load a URL you type) or opt-in AI features (Chat with PDF / AI Summary / AI Translate), and only extracted text is sent to Gemini after your confirmation.\n\n5. Your Control: You can withdraw AI consent, manage ad consent where applicable, clear AI chat history, clear saved AI data, clear cache, or empty Trash anytime in Settings.\n\n[Placeholder Note: Replace this draft policy with your published Privacy Policy URL and contact details before public release.]</string>
+    <string name="privacy_dialog_title">Privacy Policy</string>
+    <string name="privacy_dialog_body">PDF Fleet is a free, local-first document utility.\n\n1. Local-First Storage: Your scans, PDFs, edits, folders, tags, reading positions, and Trash stay on your device inside app-private storage. No account, login, or subscription is required.\n\n2. Minimal Permissions: Only Camera (for document scanning), Internet, Network State, and Advertising ID (for optional AI features, Web to PDF, and Google AdMob ads) are requested. No broad storage permissions are used.\n\n3. Advertising: Non-intrusive Google AdMob ads help keep PDF Fleet free. Google AdMob may use device identifiers to serve and measure ads in accordance with Google\'s Privacy Policy and your consent choices. Your PDF files and document contents are never shared with ad networks.\n\n4. Optional Cloud AI &amp; Web Features: Document data leaves your device only when you explicitly use Web to PDF (to load a URL you enter) or opt-in AI features (Chat with PDF, AI Summary, or OCR Translation), where only extracted text is processed via Firebase AI Logic (Gemini) after your confirmation.\n\n5. Your Control: You can withdraw AI consent, manage ad privacy choices where applicable, clear AI chat history, clear saved AI data, clear cache, or empty Trash anytime in Settings.\n\n6. Contact Us: For any privacy questions or support requests, email us at appfleet.help@gmail.com.</string>
     <string name="settings_row_ad_privacy">Ad Privacy Settings</string>
 
     <!-- Error Messages (Stage 0 Error Handling Foundation) -->
@@ -406,7 +406,7 @@
     <string name="ocr_hindi_translate_hint">Only English text was found in this image. Tap Translate to Hindi to convert it into Hindi.</string>
     <string name="ocr_translate_to_hindi_cta">Translate to Hindi</string>
     <string name="ocr_translate_retry">Retry</string>
-    <string name="ocr_translate_error_no_internet">No internet connection. Connect once to download the offline translation pack.</string>
+    <string name="ocr_translate_error_no_internet">No internet connection. Connect to Wi-Fi or mobile data to translate text.</string>
     <string name="ocr_translate_error_timeout">Translation timed out. Please try again.</string>
     <string name="ocr_translate_error_quota">Translation limit reached right now. Please try again in a moment.</string>
     <string name="ocr_translate_error_generic">Could not translate text right now. Please try again.</string>
@@ -579,7 +579,7 @@
     <string name="settings_row_storage">Storage &amp; Cache</string>
     <string name="settings_theme_dialog_title">Choose Theme</string>
     <string name="settings_language_dialog_title">Choose Language</string>
-    <string name="settings_feedback_body_clean">PDF Fleet is 100% free, ad-free, and local-first. Your documents stay private on your device with no auto-uploads or accounts required.</string>
+    <string name="settings_feedback_body_clean">PDF Fleet is a free, local-first document utility. Your documents stay private on your device with no auto-uploads or accounts required. Contact us at appfleet.help@gmail.com.</string>
 
     <!-- Coming Soon Dedicated Tool Screens -->
     <string name="coming_soon_screen_subtitle">This tool is under development and will run privately on your device.</string>
@@ -1600,6 +1600,13 @@
     <string name="ai_disclaimer_note">AI answers can be wrong. Check important information.</string>
     <string name="ai_error_no_internet">No internet connection. Connect to Wi-Fi or mobile data and try again.</string>
     <string name="ai_error_rate_limit">Free AI usage limit or rate limit reached. Please wait a minute and try again.</string>
+    <string name="ai_error_daily_limit">You’ve reached today’s free AI limit (%1$d requests/day). All offline PDF tools remain unlimited, and AI resets tomorrow.</string>
+    <string name="ai_error_cooldown">Please wait a few seconds before sending another AI request.</string>
+    <string name="ai_error_cooldown_seconds">Please wait %1$d sec before sending another AI request.</string>
+    <string name="ai_daily_quota_badge">%1$d/%2$d free AI left today</string>
+    <string name="ai_daily_quota_empty_badge">0/%1$d AI left today</string>
+    <string name="ai_summary_cached_badge">Cached • 0 AI quota used</string>
+    <string name="ai_summary_regenerate_action">Regenerate</string>
     <string name="ai_error_empty_text">No readable text was found in this PDF.</string>
     <string name="ai_error_scanned_needs_ocr">This looks like a scanned PDF without OCR text. Tap \"Run On-Device OCR\" first.</string>
     <string name="ai_error_cancelled">AI request cancelled.</string>

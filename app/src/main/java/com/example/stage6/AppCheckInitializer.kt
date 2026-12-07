@@ -6,6 +6,7 @@ import android.util.Log
 import com.example.BuildConfig
 import com.example.R
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
 import com.google.firebase.appcheck.FirebaseAppCheck
 import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 import com.google.firebase.appcheck.recaptcha.RecaptchaAppCheckProviderFactory
@@ -40,17 +41,70 @@ private var activeAppCheckMode = AppCheckActiveMode.NONE
 private var lastAppliedIntentDebugToken: String? = null
 
 /**
+ * Ensures the default FirebaseApp is initialized using standard google-services resources,
+ * with a safe multi-package string-resource lookup fallback (zero hardcoded keys).
+ */
+fun ensureFirebaseAppInitialized(context: Context): FirebaseApp? {
+    val appContext = context.applicationContext ?: context
+    return try {
+        val existing = FirebaseApp.getApps(appContext)
+        if (existing.isNotEmpty()) {
+            return FirebaseApp.getInstance()
+        }
+
+        // 1. Standard initialization via FirebaseOptions.fromResource(appContext)
+        FirebaseApp.initializeApp(appContext)?.let { return it }
+
+        // 2. Fallback: directly resolve google-services generated string resources in case
+        // StringResourceValueReader resolved against a mismatched namespace/package.
+        val appId = resolveStringResource(appContext, "google_app_id")
+        val apiKey = resolveStringResource(appContext, "google_api_key")
+        if (appId.isNullOrBlank() || apiKey.isNullOrBlank()) {
+            Log.e(
+                TAG,
+                "Firebase string resources (google_app_id / google_api_key) are missing. " +
+                    "Ensure app/google-services.json was present when building this APK.",
+            )
+            return null
+        }
+
+        val optionsBuilder = FirebaseOptions.Builder()
+            .setApplicationId(appId)
+            .setApiKey(apiKey)
+        resolveStringResource(appContext, "project_id")?.let { optionsBuilder.setProjectId(it) }
+        resolveStringResource(appContext, "gcm_defaultSenderId")?.let { optionsBuilder.setGcmSenderId(it) }
+        resolveStringResource(appContext, "google_storage_bucket")?.let { optionsBuilder.setStorageBucket(it) }
+        resolveStringResource(appContext, "firebase_database_url")?.let { optionsBuilder.setDatabaseUrl(it) }
+
+        val initialized = FirebaseApp.initializeApp(appContext, optionsBuilder.build())
+        Log.d(TAG, "FirebaseApp initialized via explicit resource fallback.")
+        initialized
+    } catch (e: Exception) {
+        Log.e(TAG, "Failed to initialize FirebaseApp", e)
+        null
+    }
+}
+
+/**
+ * Safety net called right before Firebase AI requests to ensure both FirebaseApp
+ * and Firebase App Check are initialized.
+ */
+fun ensureFirebaseAndAppCheckReady(context: Context): Boolean {
+    val appContext = context.applicationContext ?: context
+    if (!appCheckProviderInstalled || FirebaseApp.getApps(appContext).isEmpty()) {
+        configureAppCheck(appContext, null)
+    }
+    return FirebaseApp.getApps(appContext).isNotEmpty()
+}
+
+/**
  * Configures Firebase App Check before Compose UI, ViewModels, or any Firebase AI call.
  * Must be called from MainActivity.onCreate(savedInstanceState) with the launch Intent.
  */
 fun configureAppCheck(context: Context, intent: Intent?) {
     val appContext = context.applicationContext ?: context
     try {
-        val firebaseApp = if (FirebaseApp.getApps(appContext).isEmpty()) {
-            FirebaseApp.initializeApp(appContext)
-        } else {
-            FirebaseApp.getInstance()
-        }
+        val firebaseApp = ensureFirebaseAppInitialized(appContext)
         if (firebaseApp == null) {
             Log.e(TAG, "FirebaseApp initialization returned null; App Check cannot be configured.")
             return
@@ -164,11 +218,7 @@ fun getLocalAppCheckDebugToken(context: Context): String? {
     if (!BuildConfig.DEBUG || activeAppCheckMode != AppCheckActiveMode.DEBUG_LOCAL) return null
     return try {
         val appContext = context.applicationContext ?: context
-        val firebaseApp = if (FirebaseApp.getApps(appContext).isEmpty()) {
-            FirebaseApp.initializeApp(appContext)
-        } else {
-            FirebaseApp.getInstance()
-        } ?: return null
+        val firebaseApp = ensureFirebaseAppInitialized(appContext) ?: return null
         val prefs = appContext.getSharedPreferences(
             "$DEBUG_STORE_PREFIX${firebaseApp.persistenceKey}",
             Context.MODE_PRIVATE,
@@ -180,18 +230,27 @@ fun getLocalAppCheckDebugToken(context: Context): String? {
     }
 }
 
-private fun resolveRecaptchaSiteKey(context: Context): String? {
-    val resId = context.resources.getIdentifier(
-        RECAPTCHA_SITE_KEY_RES,
-        "string",
+private fun resolveStringResource(context: Context, resName: String): String? {
+    val candidatePackages = linkedSetOf(
         context.packageName,
+        BuildConfig.APPLICATION_ID,
+        "com.example",
     )
-    if (resId != 0) {
-        val value = runCatching { context.getString(resId).trim() }.getOrNull()
-        if (!value.isNullOrBlank()) {
-            return value
+    for (pkg in candidatePackages) {
+        if (pkg.isBlank()) continue
+        val resId = context.resources.getIdentifier(resName, "string", pkg)
+        if (resId != 0) {
+            val value = runCatching { context.getString(resId).trim() }.getOrNull()
+            if (!value.isNullOrBlank()) {
+                return value
+            }
         }
     }
+    return null
+}
+
+private fun resolveRecaptchaSiteKey(context: Context): String? {
+    resolveStringResource(context, RECAPTCHA_SITE_KEY_RES)?.let { return it }
     return runCatching { context.getString(R.string.recaptcha_site_key).trim() }
         .getOrNull()
         ?.takeIf { it.isNotBlank() }

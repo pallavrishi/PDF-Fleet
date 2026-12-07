@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.filled.PictureAsPdf
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.SwapHoriz
@@ -89,6 +90,7 @@ fun AiSummaryScreen(
     onSummaryTypeChange: (AiSummaryType) -> Unit,
     onOutputLanguageChange: (AiOutputLanguage) -> Unit,
     onGenerateSummary: () -> Unit,
+    onRegenerateSummary: () -> Unit = onGenerateSummary,
     onCancelGeneration: () -> Unit,
     onRunOcr: () -> Unit,
     onCancelOcr: () -> Unit,
@@ -230,6 +232,8 @@ fun AiSummaryScreen(
                             document = doc,
                             inclusionNotice = state.inclusionNotice,
                             onChangePdf = { showChangePdfDialog = true },
+                            dailyRemaining = state.dailyRemaining,
+                            dailyLimit = state.dailyLimit,
                         )
 
                         if (doc.textSource == AiTextSource.SCANNED_NEEDS_OCR) {
@@ -485,6 +489,48 @@ fun AiSummaryScreen(
                                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                             )
+                                        }
+                                    }
+
+                                    if (state.isLoadedFromCache && !state.isGenerating) {
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                        ) {
+                                            Surface(
+                                                shape = RoundedCornerShape(999.dp),
+                                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                                modifier = Modifier.testTag("ai_summary_cached_badge"),
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.ai_summary_cached_badge),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                                                )
+                                            }
+                                            TextButton(
+                                                onClick = onRegenerateSummary,
+                                                modifier = Modifier
+                                                    .defaultMinSize(minHeight = 48.dp)
+                                                    .testTag("ai_summary_regenerate_button"),
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Filled.Refresh,
+                                                    contentDescription = null,
+                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.size(16.dp),
+                                                )
+                                                Spacer(modifier = Modifier.width(4.dp))
+                                                Text(
+                                                    text = stringResource(R.string.ai_summary_regenerate_action),
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = FontWeight.SemiBold,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                )
+                                            }
                                         }
                                     }
 

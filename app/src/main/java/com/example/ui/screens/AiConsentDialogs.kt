@@ -312,6 +312,8 @@ fun AiDocumentHeaderCard(
     inclusionNotice: AiInclusionNotice?,
     onChangePdf: () -> Unit,
     modifier: Modifier = Modifier,
+    dailyRemaining: Int? = null,
+    dailyLimit: Int? = null,
 ) {
     val extended = LocalSmartDocColors.current
     val sourceLabelRes = when (document.textSource) {
@@ -417,6 +419,15 @@ fun AiDocumentHeaderCard(
                             MaterialTheme.colorScheme.onErrorContainer
                         },
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
+
+                if (dailyRemaining != null && dailyLimit != null && dailyLimit > 0) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    AiDailyQuotaChip(
+                        remaining = dailyRemaining,
+                        limit = dailyLimit,
+                        testTag = "ai_daily_quota_chip",
                     )
                 }
             }
@@ -598,10 +609,12 @@ fun AiErrorBannerCard(
     val icon = when (reason) {
         AiErrorReason.NO_INTERNET -> Icons.Filled.WifiOff
         AiErrorReason.RATE_LIMIT_QUOTA,
+        AiErrorReason.DAILY_LIMIT_REACHED,
+        AiErrorReason.COOLDOWN_ACTIVE,
         AiErrorReason.SCANNED_NEEDS_OCR -> Icons.Filled.Warning
         else -> Icons.Filled.ErrorOutline
     }
-    val message = aiErrorMessage(reason)
+    val message = aiErrorMessage(reason, detail)
 
     val context = LocalContext.current
     val debugToken = remember(context, reason, detail) {
@@ -726,7 +739,8 @@ fun AiErrorBannerCard(
                 if (onRetry != null &&
                     reason != AiErrorReason.SCANNED_NEEDS_OCR &&
                     reason != AiErrorReason.EMPTY_TEXT &&
-                    reason != AiErrorReason.PASSWORD_PROTECTED
+                    reason != AiErrorReason.PASSWORD_PROTECTED &&
+                    reason != AiErrorReason.DAILY_LIMIT_REACHED
                 ) {
                     Spacer(modifier = Modifier.width(6.dp))
                     OutlinedButton(
@@ -753,10 +767,63 @@ fun AiErrorBannerCard(
 }
 
 @Composable
-fun aiErrorMessage(reason: AiErrorReason): String {
+fun AiDailyQuotaChip(
+    remaining: Int,
+    limit: Int,
+    testTag: String,
+    modifier: Modifier = Modifier,
+) {
+    val isExhausted = remaining <= 0
+    val isLow = remaining in 1..3
+    val containerColor = when {
+        isExhausted -> MaterialTheme.colorScheme.errorContainer
+        isLow -> MaterialTheme.colorScheme.tertiaryContainer
+        else -> MaterialTheme.colorScheme.secondaryContainer
+    }
+    val contentColor = when {
+        isExhausted -> MaterialTheme.colorScheme.onErrorContainer
+        isLow -> MaterialTheme.colorScheme.onTertiaryContainer
+        else -> MaterialTheme.colorScheme.onSecondaryContainer
+    }
+    val label = if (isExhausted) {
+        stringResource(R.string.ai_daily_quota_empty_badge, limit)
+    } else {
+        stringResource(R.string.ai_daily_quota_badge, remaining, limit)
+    }
+    Surface(
+        shape = RoundedCornerShape(999.dp),
+        color = containerColor,
+        modifier = modifier.testTag(testTag),
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = contentColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+        )
+    }
+}
+
+@Composable
+fun aiErrorMessage(reason: AiErrorReason, detail: String? = null): String {
     return when (reason) {
         AiErrorReason.NO_INTERNET -> stringResource(R.string.ai_error_no_internet)
         AiErrorReason.RATE_LIMIT_QUOTA -> stringResource(R.string.ai_error_rate_limit)
+        AiErrorReason.DAILY_LIMIT_REACHED -> {
+            val limit = detail?.toIntOrNull() ?: com.example.stage6.AiFreeTierGuard.DEFAULT_DAILY_LIMIT
+            stringResource(R.string.ai_error_daily_limit, limit)
+        }
+        AiErrorReason.COOLDOWN_ACTIVE -> {
+            val seconds = detail?.toIntOrNull()
+            if (seconds != null && seconds > 0) {
+                stringResource(R.string.ai_error_cooldown_seconds, seconds)
+            } else {
+                stringResource(R.string.ai_error_cooldown)
+            }
+        }
         AiErrorReason.EMPTY_TEXT -> stringResource(R.string.ai_error_empty_text)
         AiErrorReason.SCANNED_NEEDS_OCR -> stringResource(R.string.ai_error_scanned_needs_ocr)
         AiErrorReason.CANCELLED -> stringResource(R.string.ai_error_cancelled)

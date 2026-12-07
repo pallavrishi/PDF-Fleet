@@ -64,6 +64,9 @@ class GeminiAiService(private val appContext: Context) {
             "token is invalid",
             "permission_denied",
             "recaptcha",
+            "firebaseapp is not initialized",
+            "default firebaseapp",
+            "google-services.json",
         )
         private val TRANSIENT_SERVER_ERROR_PHRASES = listOf(
             "unavailable",
@@ -194,8 +197,7 @@ class GeminiAiService(private val appContext: Context) {
             ?: return true
         val activeNetwork = cm.activeNetwork ?: return false
         val caps = cm.getNetworkCapabilities(activeNetwork) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private fun buildErrorMessageChain(t: Throwable): String {
@@ -266,12 +268,25 @@ class GeminiAiService(private val appContext: Context) {
     }
 
     private suspend fun <T> runWithFallback(
-        primary: GenerativeModel,
-        fallback: GenerativeModel,
+        primaryProvider: () -> GenerativeModel,
+        fallbackProvider: () -> GenerativeModel,
         block: suspend (GenerativeModel) -> T,
     ): T {
         if (!isNetworkAvailable()) {
             throw AiServiceException(AiErrorReason.NO_INTERNET)
+        }
+        if (!ensureFirebaseAndAppCheckReady(appContext)) {
+            throw AiServiceException(
+                AiErrorReason.APP_CHECK_OR_CONFIG,
+                "Firebase is not configured in this APK build (missing google-services.json resources). Rebuild the APK with app/google-services.json.",
+            )
+        }
+        val primary = try {
+            primaryProvider()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw mapException(e)
         }
         try {
             return withTimeout(PRIMARY_TIMEOUT_MS) { block(primary) }
@@ -301,6 +316,13 @@ class GeminiAiService(private val appContext: Context) {
             Log.w(TAG, "Primary model hit transient failure; falling back to $FALLBACK_MODEL_NAME", e)
         }
 
+        val fallback = try {
+            fallbackProvider()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            throw mapException(e)
+        }
         return try {
             withTimeout(FALLBACK_TIMEOUT_MS) { block(fallback) }
         } catch (e: TimeoutCancellationException) {
@@ -377,7 +399,7 @@ class GeminiAiService(private val appContext: Context) {
             }
         }
 
-        val reply = runWithFallback(primaryChatModel, fallbackChatModel) { model ->
+        val reply = runWithFallback({ primaryChatModel }, { fallbackChatModel }) { model ->
             val chat = model.startChat(history = history)
             val accumulated = StringBuilder()
             chat.sendMessageStream(userQuestion).collect { chunk ->
@@ -435,7 +457,7 @@ class GeminiAiService(private val appContext: Context) {
                 appendLine("Extracted Document Text:")
                 append(chunks.first())
             }
-            val result = runWithFallback(primarySummaryModel, fallbackSummaryModel) { model ->
+            val result = runWithFallback({ primarySummaryModel }, { fallbackSummaryModel }) { model ->
                 val accumulated = StringBuilder()
                 model.generateContentStream(prompt).collect { chunk ->
                     currentCoroutineContext().ensureActive()
@@ -465,7 +487,7 @@ class GeminiAiService(private val appContext: Context) {
                 appendLine()
                 append(chunkText)
             }
-            val partial = runWithFallback(primarySummaryModel, fallbackSummaryModel) { model ->
+            val partial = runWithFallback({ primarySummaryModel }, { fallbackSummaryModel }) { model ->
                 val buf = StringBuilder()
                 model.generateContentStream(chunkPrompt).collect { chunk ->
                     currentCoroutineContext().ensureActive()
@@ -489,7 +511,7 @@ class GeminiAiService(private val appContext: Context) {
             append(partialNotes.joinToString("\n\n"))
         }
 
-        val combined = runWithFallback(primarySummaryModel, fallbackSummaryModel) { model ->
+        val combined = runWithFallback({ primarySummaryModel }, { fallbackSummaryModel }) { model ->
             val accumulated = StringBuilder()
             model.generateContentStream(combinePrompt).collect { chunk ->
                 currentCoroutineContext().ensureActive()
@@ -530,7 +552,7 @@ class GeminiAiService(private val appContext: Context) {
             append(cleanSource)
         }
 
-        val translated = runWithFallback(primaryTranslateModel, fallbackTranslateModel) { model ->
+        val translated = runWithFallback({ primaryTranslateModel }, { fallbackTranslateModel }) { model ->
             val accumulated = StringBuilder()
             model.generateContentStream(prompt).collect { chunk ->
                 currentCoroutineContext().ensureActive()

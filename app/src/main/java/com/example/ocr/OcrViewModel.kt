@@ -9,7 +9,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.scanner.ScanProcessingEngine
 import com.example.scanner.ScannedPageItem
 import com.example.stage6.AiErrorReason
+import com.example.stage6.AiFreeTierGuard
+import com.example.stage6.AiLocalCacheStore
 import com.example.stage6.AiOutputLanguage
+import com.example.stage6.AiQuotaCheckResult
 import com.example.stage6.AiServiceException
 import com.example.stage6.GeminiAiService
 import java.io.File
@@ -42,8 +45,15 @@ class OcrViewModel(
     private val scanEngine = ScanProcessingEngine(appContext)
     private val store = OcrDocumentStore(appContext)
     private val geminiAiService by lazy { GeminiAiService(appContext) }
+    private val quotaGuard = AiFreeTierGuard.getInstance(appContext)
+    private val localCacheStore = AiLocalCacheStore(appContext)
 
-    private val _uiState = MutableStateFlow(OcrUiState())
+    private val _uiState = MutableStateFlow(
+        OcrUiState(
+            aiDailyRemaining = quotaGuard.status.value.remainingToday,
+            aiDailyLimit = quotaGuard.status.value.dailyLimit,
+        ),
+    )
     val uiState: StateFlow<OcrUiState> = _uiState.asStateFlow()
 
     private val _events = MutableStateFlow<OcrEvent?>(null)
@@ -53,6 +63,19 @@ class OcrViewModel(
     private var activeOcrJob: Job? = null
     private var activeTranslateJob: Job? = null
     private val translationCache = mutableMapOf<OcrTranslationMode, MutableMap<Int, String>>()
+
+    init {
+        viewModelScope.launch {
+            quotaGuard.status.collect { quota ->
+                _uiState.update {
+                    it.copy(
+                        aiDailyRemaining = quota.remainingToday,
+                        aiDailyLimit = quota.dailyLimit,
+                    )
+                }
+            }
+        }
+    }
 
     private fun clearTranslationState() {
         activeTranslateJob?.cancel()
@@ -84,7 +107,12 @@ class OcrViewModel(
         clearPreviousStagedFiles()
         activeSource = ActiveOcrSource.None
         val lang = _uiState.value.selectedLanguage
-        _uiState.value = OcrUiState(selectedLanguage = lang)
+        val quota = quotaGuard.refreshStatus()
+        _uiState.value = OcrUiState(
+            selectedLanguage = lang,
+            aiDailyRemaining = quota.remainingToday,
+            aiDailyLimit = quota.dailyLimit,
+        )
     }
 
     fun selectLanguage(language: OcrLanguage) {
@@ -186,9 +214,61 @@ class OcrViewModel(
 
         activeTranslateJob = viewModelScope.launch {
             try {
+                // First hydrate any already-cached translations from device storage (0 AI quota used).
                 for (page in pagesSnapshot) {
                     if (workingMap.containsKey(page.pageNumber)) continue
+                    val diskCached = localCacheStore.loadTranslation(page.text, targetLang)
+                    if (diskCached != null) {
+                        workingMap[page.pageNumber] = diskCached
+                        translationCache.getOrPut(mode) { mutableMapOf() }[page.pageNumber] = diskCached
+                    }
+                }
+                if (workingMap.isNotEmpty()) {
+                    _uiState.update { cur ->
+                        if (cur.translationMode == mode) {
+                            cur.copy(translatedPages = workingMap.toMap())
+                        } else {
+                            cur
+                        }
+                    }
+                }
+
+                var hasDispatchedCloudCall = false
+                for (page in pagesSnapshot) {
+                    if (workingMap.containsKey(page.pageNumber)) continue
+
+                    when (val quotaCheck = quotaGuard.tryAcquireRequestSlot(enforceCooldown = !hasDispatchedCloudCall)) {
+                        is AiQuotaCheckResult.DailyLimitReached -> {
+                            _uiState.update {
+                                it.copy(
+                                    isTranslating = false,
+                                    isDownloadingTranslationModel = false,
+                                    translatingPageNumber = null,
+                                    translationErrorReason = AiErrorReason.DAILY_LIMIT_REACHED,
+                                    translationErrorDetail = quotaCheck.dailyLimit.toString(),
+                                )
+                            }
+                            return@launch
+                        }
+
+                        is AiQuotaCheckResult.CooldownActive -> {
+                            _uiState.update {
+                                it.copy(
+                                    isTranslating = false,
+                                    isDownloadingTranslationModel = false,
+                                    translatingPageNumber = null,
+                                    translationErrorReason = AiErrorReason.COOLDOWN_ACTIVE,
+                                    translationErrorDetail = quotaCheck.remainingSeconds.toString(),
+                                )
+                            }
+                            return@launch
+                        }
+
+                        AiQuotaCheckResult.Allowed -> Unit
+                    }
+
                     _uiState.update { it.copy(translatingPageNumber = page.pageNumber) }
+                    hasDispatchedCloudCall = true
                     val translated = geminiAiService.translateTextStream(
                         sourceText = page.text,
                         targetLanguage = targetLang,
@@ -203,6 +283,8 @@ class OcrViewModel(
                             }
                         },
                     )
+                    quotaGuard.recordSuccessfulRequest()
+                    localCacheStore.saveTranslation(page.text, targetLang, translated)
                     workingMap[page.pageNumber] = translated
                     translationCache.getOrPut(mode) { mutableMapOf() }[page.pageNumber] = translated
                     _uiState.update { cur ->

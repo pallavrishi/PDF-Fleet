@@ -152,8 +152,8 @@
     <string name="settings_feedback_dialog_body">PDF Fleet वर्तमान में स्टेज 0 (आधार) में है। कोई बाहरी एनालिटिक्स या ट्रैकिंग सक्रिय नहीं है। विकास समीक्षा के दौरान सीधे अपने सुझाव दें।</string>
 
     <!-- Privacy Dialog -->
-    <string name="privacy_dialog_title">गोपनीयता नीति (ड्राफ्ट / प्लेसहोल्डर)</string>
-    <string name="privacy_dialog_body">PDF Fleet एक निःशुल्क, लोकल-फर्स्ट दस्तावेज़ ऐप है।\n\n1. लोकल-फर्स्ट स्टोरेज: आपके स्कैन, PDF, एडिट, फ़ोल्डर, टैग, पठन स्थिति और ट्रैश इसी डिवाइस पर ऐप के निजी स्टोरेज में रहते हैं। कोई खाता, लॉगिन या सब्सक्रिप्शन आवश्यक नहीं है।\n\n2. न्यूनतम अनुमतियाँ: केवल कैमरा (स्कैन के लिए), इंटरनेट, नेटवर्क स्थिति और विज्ञापन आईडी (वैकल्पिक AI, वेब से PDF और Google AdMob विज्ञापनों के लिए) उपयोग होती हैं। कोई व्यापक स्टोरेज अनुमति नहीं ली जाती।\n\n3. विज्ञापन: ऐप को निःशुल्क रखने के लिए सीमित Google AdMob विज्ञापन दिखाए जाते हैं। Google AdMob आपकी सहमति के अनुसार विज्ञापन दिखाने के लिए डिवाइस पहचानकर्ता का उपयोग कर सकता है। आपकी PDF फ़ाइलें या दस्तावेज़ सामग्री कभी विज्ञापन नेटवर्क के साथ साझा नहीं की जाती।\n\n4. डेटा कब बाहर जाता है: केवल तभी जब आप स्वयं वेब से PDF या वैकल्पिक AI सुविधा (PDF से चैट / AI सारांश / अनुवाद) चुनते हैं, और केवल आपकी पुष्टि के बाद निकाला गया टेक्स्ट Gemini को भेजा जाता है।\n\n5. आपका नियंत्रण: आप सेटिंग्स में कभी भी AI सहमति वापस ले सकते हैं, AI डेटा/चैट इतिहास हटा सकते हैं, कैश साफ़ कर सकते हैं या ट्रैश खाली कर सकते हैं।\n\n[प्लेसहोल्डर नोट: सार्वजनिक रिलीज़ से पहले इस ड्राफ्ट नीति को अपनी प्रकाशित गोपनीयता नीति URL और संपर्क विवरण से बदलें।]</string>
+    <string name="privacy_dialog_title">गोपनीयता नीति</string>
+    <string name="privacy_dialog_body">PDF Fleet एक निःशुल्क, लोकल-फर्स्ट दस्तावेज़ ऐप है।\n\n1. लोकल-फर्स्ट स्टोरेज: आपके स्कैन, PDF, एडिट, फ़ोल्डर, टैग, पठन स्थिति और ट्रैश इसी डिवाइस पर ऐप के निजी स्टोरेज में रहते हैं। कोई खाता, लॉगिन या सब्सक्रिप्शन आवश्यक नहीं है।\n\n2. न्यूनतम अनुमतियाँ: केवल कैमरा (स्कैन के लिए), इंटरनेट, नेटवर्क स्थिति और विज्ञापन आईडी (वैकल्पिक AI, वेब से PDF और Google AdMob विज्ञापनों के लिए) उपयोग होती हैं। कोई व्यापक स्टोरेज अनुमति नहीं ली जाती।\n\n3. विज्ञापन: ऐप को निःशुल्क रखने के लिए सीमित Google AdMob विज्ञापन दिखाए जाते हैं। Google AdMob आपकी सहमति के अनुसार विज्ञापन दिखाने के लिए डिवाइस पहचानकर्ता का उपयोग कर सकता है। आपकी PDF फ़ाइलें या दस्तावेज़ सामग्री कभी विज्ञापन नेटवर्क के साथ साझा नहीं की जाती।\n\n4. वैकल्पिक क्लाउड AI और वेब सुविधाएँ: डेटा केवल तभी डिवाइस से बाहर जाता है जब आप स्वयं वेब से PDF या वैकल्पिक AI सुविधा (PDF से चैट, AI सारांश या अनुवाद) चुनते हैं, और केवल आपकी पुष्टि के बाद निकाला गया टेक्स्ट Firebase AI Logic (Gemini) द्वारा प्रोसेस किया जाता है।\n\n5. आपका नियंत्रण: आप सेटिंग्स में कभी भी AI सहमति वापस ले सकते हैं, विज्ञापन गोपनीयता विकल्प प्रबंधित कर सकते हैं, AI डेटा/चैट इतिहास हटा सकते हैं, कैश साफ़ कर सकते हैं या ट्रैश खाली कर सकते हैं।\n\n6. संपर्क करें: किसी भी गोपनीयता प्रश्न या सहायता के लिए हमें appfleet.help@gmail.com पर ईमेल करें।</string>
     <string name="settings_row_ad_privacy">विज्ञापन गोपनीयता सेटिंग्स</string>
 
     <!-- Error Messages (Stage 0 Error Handling Foundation) -->
@@ -406,7 +406,7 @@
     <string name="ocr_hindi_translate_hint">इस फ़ोटो में अंग्रेज़ी टेक्स्ट मिला है। इसे हिंदी में बदलने के लिए "हिंदी में अनुवाद करें" दबाएँ।</string>
     <string name="ocr_translate_to_hindi_cta">हिंदी में अनुवाद करें</string>
     <string name="ocr_translate_retry">पुनः प्रयास</string>
-    <string name="ocr_translate_error_no_internet">इंटरनेट कनेक्शन नहीं है। ऑफ़लाइन अनुवाद पैक एक बार डाउनलोड करने के लिए इंटरनेट चालू करें।</string>
+    <string name="ocr_translate_error_no_internet">इंटरनेट कनेक्शन नहीं है। टेक्स्ट का अनुवाद करने के लिए Wi-Fi या मोबाइल डेटा चालू करें।</string>
     <string name="ocr_translate_error_timeout">अनुवाद में ज़्यादा समय लग गया। कृपया पुनः प्रयास करें।</string>
     <string name="ocr_translate_error_quota">अभी अनुवाद की सीमा पूरी हो गई है। थोड़ी देर बाद पुनः प्रयास करें।</string>
     <string name="ocr_translate_error_generic">अभी टेक्स्ट का अनुवाद नहीं हो सका। कृपया पुनः प्रयास करें।</string>
@@ -579,7 +579,7 @@
     <string name="settings_row_storage">स्टोरेज और कैश</string>
     <string name="settings_theme_dialog_title">थीम चुनें</string>
     <string name="settings_language_dialog_title">भाषा चुनें</string>
-    <string name="settings_feedback_body_clean">PDF Fleet 100% मुफ़्त, विज्ञापन-मुक्त और लोकल-फ़र्स्ट है। आपके दस्तावेज़ बिना किसी ऑटो-अपलोड या खाते के आपके डिवाइस पर निजी रहते हैं।</string>
+    <string name="settings_feedback_body_clean">PDF Fleet एक निःशुल्क और लोकल-फ़र्स्ट दस्तावेज़ ऐप है। आपके दस्तावेज़ बिना किसी ऑटो-अपलोड या खाते के आपके डिवाइस पर निजी रहते हैं। सहायता के लिए संपर्क करें: appfleet.help@gmail.com।</string>
 
     <!-- Coming Soon Dedicated Tool Screens -->
     <string name="coming_soon_screen_subtitle">यह टूल निर्माणाधीन है और आपके डिवाइस पर निजी रूप से काम करेगा।</string>
@@ -1600,6 +1600,13 @@
     <string name="ai_disclaimer_note">AI के उत्तर गलत हो सकते हैं। महत्वपूर्ण जानकारी की जाँच अवश्य करें।</string>
     <string name="ai_error_no_internet">इंटरनेट कनेक्शन नहीं है। Wi-Fi या मोबाइल डेटा से जुड़ें और पुनः प्रयास करें।</string>
     <string name="ai_error_rate_limit">फ़्री AI उपयोग सीमा या रेट लिमिट पूरी हो गई है। कृपया एक मिनट प्रतीक्षा करें और पुनः प्रयास करें।</string>
+    <string name="ai_error_daily_limit">आज की फ़्री AI सीमा (%1$d अनुरोध/दिन) पूरी हो गई है। सभी ऑफ़लाइन PDF टूल असीमित चलते रहेंगे, और AI कल रीसेट होगा।</string>
+    <string name="ai_error_cooldown">अगला AI अनुरोध भेजने से पहले कृपया कुछ सेकंड प्रतीक्षा करें।</string>
+    <string name="ai_error_cooldown_seconds">अगला AI अनुरोध भेजने से पहले कृपया %1$d सेकंड प्रतीक्षा करें।</string>
+    <string name="ai_daily_quota_badge">आज %1$d/%2$d फ़्री AI शेष</string>
+    <string name="ai_daily_quota_empty_badge">आज 0/%1$d AI शेष</string>
+    <string name="ai_summary_cached_badge">कैश से लोड • 0 AI कोटा खर्च</string>
+    <string name="ai_summary_regenerate_action">फिर से बनाएँ</string>
     <string name="ai_error_empty_text">इस PDF में कोई पठनीय टेक्स्ट नहीं मिला।</string>
     <string name="ai_error_scanned_needs_ocr">यह बिना OCR टेक्स्ट वाला स्कैन PDF लगता है। पहले \"ऑन-डिवाइस OCR चलाएँ\" पर टैप करें।</string>
     <string name="ai_error_cancelled">AI अनुरोध रद्द किया गया।</string>

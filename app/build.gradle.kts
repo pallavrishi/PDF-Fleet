@@ -46,8 +46,8 @@ android {
       isMinifyEnabled = true
       isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      // Replace with your real AdMob App ID (ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY) before Play Store release.
-      manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+      // Production AdMob App ID for release APK / AAB builds.
+      manifestPlaceholders["admobAppId"] = "ca-app-pub-8507947457295646~9414680268"
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")

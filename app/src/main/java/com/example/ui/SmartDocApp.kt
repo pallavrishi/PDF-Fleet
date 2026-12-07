@@ -529,7 +529,7 @@ private fun SmartDocRootScaffold(
     fun launchFeedbackEmail() {
         val ok = runCatching {
             val intent = SafeFileShareHelper.createFeedbackEmailIntent(
-                recipientEmail = "feedback@smartdoc.local",
+                recipientEmail = "appfleet.help@gmail.com",
                 subject = localizedContext.getString(
                     R.string.settings_feedback_email_subject,
                     BuildConfig.VERSION_NAME,
@@ -1356,20 +1356,42 @@ private fun SmartDocRootScaffold(
             Stage6Event.RequestCancelled -> showPlainSnackbar(R.string.ai_error_cancelled)
             Stage6Event.ConsentWithdrawn -> showPlainSnackbar(R.string.settings_ai_consent_withdrawn_snackbar)
             is Stage6Event.Error -> {
-                val res = when (event.reason) {
-                    AiErrorReason.NO_INTERNET -> R.string.ai_error_no_internet
-                    AiErrorReason.RATE_LIMIT_QUOTA -> R.string.ai_error_rate_limit
-                    AiErrorReason.EMPTY_TEXT -> R.string.ai_error_empty_text
-                    AiErrorReason.SCANNED_NEEDS_OCR -> R.string.ai_error_scanned_needs_ocr
-                    AiErrorReason.CANCELLED -> R.string.ai_error_cancelled
-                    AiErrorReason.PASSWORD_PROTECTED -> R.string.manage_error_password_protected
-                    AiErrorReason.CORRUPTED_FILE -> R.string.manage_error_corrupted
-                    AiErrorReason.TIMEOUT -> R.string.ai_error_timeout
-                    AiErrorReason.APP_CHECK_OR_CONFIG -> R.string.ai_error_config
-                    AiErrorReason.SERVER_ERROR -> R.string.ai_error_server
-                    AiErrorReason.SAVE_FAILED -> R.string.convert_error_save_failed
+                when (event.reason) {
+                    AiErrorReason.DAILY_LIMIT_REACHED -> {
+                        val limit = event.detail?.toIntOrNull()
+                            ?: com.example.stage6.AiFreeTierGuard.DEFAULT_DAILY_LIMIT
+                        showMessageSnackbar(
+                            localizedContext.getString(R.string.ai_error_daily_limit, limit),
+                        )
+                    }
+                    AiErrorReason.COOLDOWN_ACTIVE -> {
+                        val secs = event.detail?.toIntOrNull()
+                        val msg = if (secs != null && secs > 0) {
+                            localizedContext.getString(R.string.ai_error_cooldown_seconds, secs)
+                        } else {
+                            localizedContext.getString(R.string.ai_error_cooldown)
+                        }
+                        showMessageSnackbar(msg)
+                    }
+                    else -> {
+                        val res = when (event.reason) {
+                            AiErrorReason.NO_INTERNET -> R.string.ai_error_no_internet
+                            AiErrorReason.RATE_LIMIT_QUOTA -> R.string.ai_error_rate_limit
+                            AiErrorReason.EMPTY_TEXT -> R.string.ai_error_empty_text
+                            AiErrorReason.SCANNED_NEEDS_OCR -> R.string.ai_error_scanned_needs_ocr
+                            AiErrorReason.CANCELLED -> R.string.ai_error_cancelled
+                            AiErrorReason.PASSWORD_PROTECTED -> R.string.manage_error_password_protected
+                            AiErrorReason.CORRUPTED_FILE -> R.string.manage_error_corrupted
+                            AiErrorReason.TIMEOUT -> R.string.ai_error_timeout
+                            AiErrorReason.APP_CHECK_OR_CONFIG -> R.string.ai_error_config
+                            AiErrorReason.SERVER_ERROR -> R.string.ai_error_server
+                            AiErrorReason.SAVE_FAILED -> R.string.convert_error_save_failed
+                            AiErrorReason.DAILY_LIMIT_REACHED,
+                            AiErrorReason.COOLDOWN_ACTIVE -> R.string.ai_error_rate_limit
+                        }
+                        showPlainSnackbar(res)
+                    }
                 }
-                showPlainSnackbar(res)
             }
         }
         stage6AiViewModel.consumeEvent()
@@ -4628,7 +4650,8 @@ private fun SmartDocRootScaffold(
                     },
                     onSummaryTypeChange = stage6AiViewModel::setSummaryType,
                     onOutputLanguageChange = stage6AiViewModel::setSummaryOutputLanguage,
-                    onGenerateSummary = stage6AiViewModel::requestGenerateSummary,
+                    onGenerateSummary = { stage6AiViewModel.requestGenerateSummary(forceRefresh = false) },
+                    onRegenerateSummary = { stage6AiViewModel.requestGenerateSummary(forceRefresh = true) },
                     onCancelGeneration = stage6AiViewModel::cancelSummaryGeneration,
                     onRunOcr = stage6AiViewModel::runOcrForSummaryDocument,
                     onCancelOcr = stage6AiViewModel::cancelSummaryOcr,

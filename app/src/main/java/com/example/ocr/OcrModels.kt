@@ -101,6 +101,8 @@ data class OcrUiState(
     val canRerunSource: Boolean = false,
     val isSaveSheetOpen: Boolean = false,
     val suggestedTxtFileName: String = "",
+    val aiDailyRemaining: Int = com.example.stage6.AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
+    val aiDailyLimit: Int = com.example.stage6.AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
 ) {
     val displayedPages: List<OcrPageResult>
         get() = if (translationMode == OcrTranslationMode.ORIGINAL) {

@@ -277,6 +277,8 @@ fun AiChatPdfScreen(
                                 document = doc,
                                 inclusionNotice = state.inclusionNotice,
                                 onChangePdf = { showChangePdfDialog = true },
+                                dailyRemaining = state.dailyRemaining,
+                                dailyLimit = state.dailyLimit,
                             )
 
                             if (doc.textSource == AiTextSource.SCANNED_NEEDS_OCR) {

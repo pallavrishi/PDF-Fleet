@@ -26,6 +26,8 @@ enum class AiOutputLanguage {
 enum class AiErrorReason {
     NO_INTERNET,
     RATE_LIMIT_QUOTA,
+    DAILY_LIMIT_REACHED,
+    COOLDOWN_ACTIVE,
     EMPTY_TEXT,
     SCANNED_NEEDS_OCR,
     CANCELLED,
@@ -108,6 +110,8 @@ data class AiChatUiState(
     val errorReason: AiErrorReason? = null,
     val errorDetail: String? = null,
     val followUpSuggestions: List<String> = emptyList(),
+    val dailyRemaining: Int = AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
+    val dailyLimit: Int = AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
 )
 
 data class AiSummaryUiState(
@@ -121,11 +125,14 @@ data class AiSummaryUiState(
     val summaryProgress: AiProgressInfo? = null,
     val streamingSummary: String = "",
     val summaryText: String = "",
+    val isLoadedFromCache: Boolean = false,
     val inclusionNotice: AiInclusionNotice? = null,
     val isSavingFile: Boolean = false,
     val lastSavedFile: AiSavedSummaryFile? = null,
     val errorReason: AiErrorReason? = null,
     val errorDetail: String? = null,
+    val dailyRemaining: Int = AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
+    val dailyLimit: Int = AiFreeTierGuard.DEFAULT_DAILY_LIMIT,
 )
 
 sealed interface AiConsentModalState {

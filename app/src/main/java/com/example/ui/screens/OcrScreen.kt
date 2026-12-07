@@ -296,6 +296,8 @@ fun OcrScreen(
                             errorReason = uiState.translationErrorReason,
                             errorDetail = uiState.translationErrorDetail,
                             showHindiHint = uiState.showHindiTranslationHint,
+                            aiDailyRemaining = uiState.aiDailyRemaining,
+                            aiDailyLimit = uiState.aiDailyLimit,
                             onSelectMode = onSelectTranslationMode,
                             onRetry = onRetryTranslation,
                             onCancel = onCancelTranslation,
@@ -605,6 +607,8 @@ private fun OcrTranslationCard(
     errorReason: AiErrorReason?,
     errorDetail: String?,
     showHindiHint: Boolean,
+    aiDailyRemaining: Int,
+    aiDailyLimit: Int,
     onSelectMode: (OcrTranslationMode) -> Unit,
     onRetry: () -> Unit,
     onCancel: () -> Unit,
@@ -647,6 +651,13 @@ private fun OcrTranslationCard(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.weight(1f),
                 )
+                if (aiDailyLimit > 0) {
+                    AiDailyQuotaChip(
+                        remaining = aiDailyRemaining,
+                        limit = aiDailyLimit,
+                        testTag = "ocr_ai_quota_chip",
+                    )
+                }
             }
 
             if (showHindiHint) {
@@ -762,18 +773,28 @@ private fun OcrTranslationCard(
                     }
                 }
             } else if (errorReason != null) {
-                val errRes = when (errorReason) {
-                    AiErrorReason.NO_INTERNET -> R.string.ocr_translate_error_no_internet
-                    AiErrorReason.TIMEOUT -> R.string.ocr_translate_error_timeout
-                    AiErrorReason.RATE_LIMIT_QUOTA -> R.string.ocr_translate_error_quota
-                    else -> R.string.ocr_translate_error_generic
+                val primaryMsg = when (errorReason) {
+                    AiErrorReason.NO_INTERNET -> stringResource(R.string.ocr_translate_error_no_internet)
+                    AiErrorReason.TIMEOUT -> stringResource(R.string.ocr_translate_error_timeout)
+                    AiErrorReason.RATE_LIMIT_QUOTA -> stringResource(R.string.ocr_translate_error_quota)
+                    AiErrorReason.DAILY_LIMIT_REACHED -> {
+                        val limit = errorDetail?.toIntOrNull()
+                            ?: com.example.stage6.AiFreeTierGuard.DEFAULT_DAILY_LIMIT
+                        stringResource(R.string.ai_error_daily_limit, limit)
+                    }
+                    AiErrorReason.COOLDOWN_ACTIVE -> {
+                        val secs = errorDetail?.toIntOrNull()
+                        if (secs != null && secs > 0) {
+                            stringResource(R.string.ai_error_cooldown_seconds, secs)
+                        } else {
+                            stringResource(R.string.ai_error_cooldown)
+                        }
+                    }
+                    AiErrorReason.APP_CHECK_OR_CONFIG -> stringResource(R.string.ai_error_config)
+                    else -> stringResource(R.string.ocr_translate_error_generic)
                 }
-                val baseMsg = stringResource(errRes)
-                val fullMsg = if (errorReason == AiErrorReason.APP_CHECK_OR_CONFIG && !errorDetail.isNullOrBlank()) {
-                    "$baseMsg ($errorDetail)"
-                } else {
-                    baseMsg
-                }
+                val showDetailCaption = !errorDetail.isNullOrBlank() &&
+                    (errorReason == AiErrorReason.APP_CHECK_OR_CONFIG || errorReason == AiErrorReason.SERVER_ERROR)
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
@@ -793,22 +814,34 @@ private fun OcrTranslationCard(
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(18.dp),
                         )
-                        Text(
-                            text = fullMsg,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("ocr_translate_error_message"),
-                        )
-                        TextButton(
-                            onClick = onRetry,
-                            modifier = Modifier.testTag("ocr_translate_retry"),
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
                         ) {
                             Text(
-                                text = stringResource(R.string.ocr_translate_retry),
-                                fontWeight = FontWeight.Bold,
+                                text = primaryMsg,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.testTag("ocr_translate_error_message"),
                             )
+                            if (showDetailCaption) {
+                                Text(
+                                    text = errorDetail!!.take(180),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        if (errorReason != AiErrorReason.DAILY_LIMIT_REACHED) {
+                            TextButton(
+                                onClick = onRetry,
+                                modifier = Modifier.testTag("ocr_translate_retry"),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.ocr_translate_retry),
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
                         }
                     }
                 }

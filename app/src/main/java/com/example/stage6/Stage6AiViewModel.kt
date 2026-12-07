@@ -41,11 +41,23 @@ class Stage6AiViewModel(
     private val extractor = AiPdfTextExtractor(appContext)
     private val historyStore = AiChatHistoryStore(appContext)
     private val aiService = GeminiAiService(appContext)
+    private val quotaGuard = AiFreeTierGuard.getInstance(appContext)
+    private val cacheStore = AiLocalCacheStore(appContext)
 
-    private val _chatState = MutableStateFlow(AiChatUiState())
+    private val _chatState = MutableStateFlow(
+        AiChatUiState(
+            dailyRemaining = quotaGuard.status.value.remainingToday,
+            dailyLimit = quotaGuard.status.value.dailyLimit,
+        ),
+    )
     val chatState: StateFlow<AiChatUiState> = _chatState.asStateFlow()
 
-    private val _summaryState = MutableStateFlow(AiSummaryUiState())
+    private val _summaryState = MutableStateFlow(
+        AiSummaryUiState(
+            dailyRemaining = quotaGuard.status.value.remainingToday,
+            dailyLimit = quotaGuard.status.value.dailyLimit,
+        ),
+    )
     val summaryState: StateFlow<AiSummaryUiState> = _summaryState.asStateFlow()
 
     private val _consentModalState = MutableStateFlow<AiConsentModalState>(AiConsentModalState.None)
@@ -77,6 +89,22 @@ class Stage6AiViewModel(
                 }
             }
         }
+        viewModelScope.launch {
+            quotaGuard.status.collect { quota ->
+                _chatState.update {
+                    it.copy(
+                        dailyRemaining = quota.remainingToday,
+                        dailyLimit = quota.dailyLimit,
+                    )
+                }
+                _summaryState.update {
+                    it.copy(
+                        dailyRemaining = quota.remainingToday,
+                        dailyLimit = quota.dailyLimit,
+                    )
+                }
+            }
+        }
     }
 
     fun consumeEvent() {
@@ -89,6 +117,7 @@ class Stage6AiViewModel(
         preselectedFile: File? = null,
         displayNameOverride: String? = null,
     ) {
+        quotaGuard.refreshStatus()
         if (preselectedFile != null) {
             loadChatLocalFile(preselectedFile, displayNameOverride)
         } else {
@@ -101,6 +130,7 @@ class Stage6AiViewModel(
         displayNameOverride: String? = null,
         defaultLanguage: AppLanguage = AppLanguage.ENGLISH,
     ) {
+        quotaGuard.refreshStatus()
         val outLang = if (defaultLanguage == AppLanguage.HINDI) {
             AiOutputLanguage.HINDI
         } else {
@@ -271,6 +301,7 @@ class Stage6AiViewModel(
                 isLoadingDocument = false,
                 streamingSummary = "",
                 summaryText = "",
+                isLoadedFromCache = false,
                 inclusionNotice = previewNotice,
                 lastSavedFile = null,
                 errorReason = null,
@@ -428,14 +459,14 @@ class Stage6AiViewModel(
     }
 
     fun setSummaryType(type: AiSummaryType) {
-        _summaryState.update { it.copy(summaryType = type) }
+        _summaryState.update { it.copy(summaryType = type, isLoadedFromCache = false) }
     }
 
     fun setSummaryOutputLanguage(language: AiOutputLanguage) {
-        _summaryState.update { it.copy(outputLanguage = language) }
+        _summaryState.update { it.copy(outputLanguage = language, isLoadedFromCache = false) }
     }
 
-    fun requestGenerateSummary() {
+    fun requestGenerateSummary(forceRefresh: Boolean = false) {
         val state = _summaryState.value
         val doc = state.document ?: return
         if (state.isGenerating || state.isRunningOcr) return
@@ -451,11 +482,46 @@ class Stage6AiViewModel(
             return
         }
 
+        val summaryType = state.summaryType
+        val outputLanguage = state.outputLanguage
+
+        if (!forceRefresh) {
+            summaryGenerateJob?.cancel()
+            summaryGenerateJob = viewModelScope.launch {
+                val cacheKey = cacheStore.buildSummaryCacheKey(doc, summaryType, outputLanguage)
+                val cached = cacheStore.loadSummary(cacheKey)
+                if (cached != null) {
+                    _summaryState.update {
+                        it.copy(
+                            isGenerating = false,
+                            summaryProgress = null,
+                            streamingSummary = "",
+                            summaryText = cached.summaryText,
+                            isLoadedFromCache = true,
+                            inclusionNotice = cached.inclusionNotice ?: it.inclusionNotice,
+                            lastSavedFile = null,
+                            errorReason = null,
+                            errorDetail = null,
+                        )
+                    }
+                    return@launch
+                }
+                beginConsentGate(
+                    PendingAiAction.RunSummary(
+                        document = doc,
+                        summaryType = summaryType,
+                        outputLanguage = outputLanguage,
+                    ),
+                )
+            }
+            return
+        }
+
         beginConsentGate(
             PendingAiAction.RunSummary(
                 document = doc,
-                summaryType = state.summaryType,
-                outputLanguage = state.outputLanguage,
+                summaryType = summaryType,
+                outputLanguage = outputLanguage,
             ),
         )
     }
@@ -543,6 +609,28 @@ class Stage6AiViewModel(
             return
         }
 
+        when (val quotaCheck = quotaGuard.tryAcquireRequestSlot(enforceCooldown = true)) {
+            is AiQuotaCheckResult.DailyLimitReached -> {
+                val detail = quotaCheck.dailyLimit.toString()
+                _chatState.update {
+                    it.copy(errorReason = AiErrorReason.DAILY_LIMIT_REACHED, errorDetail = detail)
+                }
+                _events.value = Stage6Event.Error(AiErrorReason.DAILY_LIMIT_REACHED, detail)
+                return
+            }
+
+            is AiQuotaCheckResult.CooldownActive -> {
+                val detail = quotaCheck.remainingSeconds.toString()
+                _chatState.update {
+                    it.copy(errorReason = AiErrorReason.COOLDOWN_ACTIVE, errorDetail = detail)
+                }
+                _events.value = Stage6Event.Error(AiErrorReason.COOLDOWN_ACTIVE, detail)
+                return
+            }
+
+            AiQuotaCheckResult.Allowed -> Unit
+        }
+
         val priorHistory = _chatState.value.messages
         val userMsg = AiChatMessage(
             id = UUID.randomUUID().toString(),
@@ -587,6 +675,7 @@ class Stage6AiViewModel(
                         _chatState.update { it.copy(streamingAnswer = accumulated) }
                     },
                 )
+                quotaGuard.recordSuccessfulRequest()
 
                 val pageRefs = GeminiAiService.extractPageReferences(replyText, document.totalPages)
                 val aiMsg = AiChatMessage(
@@ -703,6 +792,7 @@ class Stage6AiViewModel(
         _consentModalState.value = AiConsentModalState.None
         viewModelScope.launch {
             val clearedChats = historyStore.clearAllHistories()
+            val clearedCachedAi = cacheStore.clearAll()
             val clearedSummaries = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 var removed = 0
                 val workDir = File(appContext.cacheDir, "stage6_ai_work")
@@ -732,13 +822,14 @@ class Stage6AiViewModel(
                 it.copy(
                     streamingSummary = "",
                     summaryText = "",
+                    isLoadedFromCache = false,
                     lastSavedFile = null,
                     isGenerating = false,
                     errorReason = null,
                     errorDetail = null,
                 )
             }
-            onComplete(clearedChats > 0 || clearedSummaries > 0)
+            onComplete(clearedChats > 0 || clearedSummaries > 0 || clearedCachedAi > 0)
         }
     }
 
@@ -772,6 +863,28 @@ class Stage6AiViewModel(
             return
         }
 
+        when (val quotaCheck = quotaGuard.tryAcquireRequestSlot(enforceCooldown = true)) {
+            is AiQuotaCheckResult.DailyLimitReached -> {
+                val detail = quotaCheck.dailyLimit.toString()
+                _summaryState.update {
+                    it.copy(errorReason = AiErrorReason.DAILY_LIMIT_REACHED, errorDetail = detail)
+                }
+                _events.value = Stage6Event.Error(AiErrorReason.DAILY_LIMIT_REACHED, detail)
+                return
+            }
+
+            is AiQuotaCheckResult.CooldownActive -> {
+                val detail = quotaCheck.remainingSeconds.toString()
+                _summaryState.update {
+                    it.copy(errorReason = AiErrorReason.COOLDOWN_ACTIVE, errorDetail = detail)
+                }
+                _events.value = Stage6Event.Error(AiErrorReason.COOLDOWN_ACTIVE, detail)
+                return
+            }
+
+            AiQuotaCheckResult.Allowed -> Unit
+        }
+
         summaryGenerateJob?.cancel()
         summaryGenerateJob = viewModelScope.launch {
             val prepared = extractor.prepareSummaryChunks(document)
@@ -791,6 +904,7 @@ class Stage6AiViewModel(
                     ),
                     streamingSummary = "",
                     summaryText = "",
+                    isLoadedFromCache = false,
                     inclusionNotice = prepared.notice,
                     lastSavedFile = null,
                     errorReason = null,
@@ -819,6 +933,16 @@ class Stage6AiViewModel(
                         _summaryState.update { it.copy(streamingSummary = accumulated) }
                     },
                 )
+                quotaGuard.recordSuccessfulRequest()
+                val cacheKey = cacheStore.buildSummaryCacheKey(document, summaryType, outputLanguage)
+                cacheStore.saveSummary(
+                    cacheKey = cacheKey,
+                    documentName = document.displayName,
+                    summaryType = summaryType,
+                    outputLanguage = outputLanguage,
+                    summaryText = finalSummary,
+                    inclusionNotice = prepared.notice,
+                )
 
                 _summaryState.update {
                     it.copy(
@@ -826,6 +950,7 @@ class Stage6AiViewModel(
                         summaryProgress = null,
                         streamingSummary = "",
                         summaryText = finalSummary,
+                        isLoadedFromCache = false,
                         errorReason = null,
                         errorDetail = null,
                     )

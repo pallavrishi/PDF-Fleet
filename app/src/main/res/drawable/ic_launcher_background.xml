@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean white paper top surface -->
+    <path
+        android:fillColor="#FAFBFD"
+        android:pathData="M0,0 L108,0 L108,71 L0,71 Z" />
+    <!-- Subtle ruled paper lines matching the PDF Fleet logo -->
+    <path
+        android:pathData="M0,7.0 L108,7.0 M0,14.5 L108,14.5 M0,22.0 L108,22.0 M0,29.5 L108,29.5 M0,37.0 L108,37.0 M0,44.5 L108,44.5 M0,52.0 L108,52.0 M0,59.5 L108,59.5 M0,67.0 L108,67.0"
+        android:strokeWidth="0.4"
+        android:strokeColor="#E9EEF3" />
+    <!-- Full-bleed green bottom bar extending to the adaptive canvas edges -->
+    <path
+        android:fillColor="#049103"
+        android:pathData="M0,70.5 L108,70.5 L108,108 L0,108 Z" />
+</vector>

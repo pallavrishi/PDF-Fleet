@@ -1,0 +1,1803 @@
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">PDF Fleet</string>
+    <string name="app_tagline">आपके दस्तावेज़। और भी स्मार्ट।</string>
+    <string name="app_logo_content_description">PDF Fleet लोगो</string>
+
+    <!-- Bottom Navigation Tabs -->
+    <string name="nav_home">होम</string>
+    <string name="nav_ai">एआई</string>
+    <string name="nav_documents">दस्तावेज़</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Common Badges & Actions -->
+    <string name="badge_coming_soon">जल्द आ रहा है</string>
+    <string name="badge_privacy_on_device">डिवाइस पर • निजी</string>
+    <string name="badge_stage_zero">स्टेज 0 • आधार</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_clear_cache">कैश साफ़ करें</string>
+    <string name="snackbar_coming_soon_format">%1$s — %2$s में जल्द आ रहा है</string>
+    <string name="stage_1_label">स्टेज 1 (PDF व्यूअर)</string>
+    <string name="stage_2_label">स्टेज 2 (स्कैनर और OCR)</string>
+    <string name="stage_3_label">स्टेज 3 (PDF टूल्स)</string>
+    <string name="stage_4_label">स्टेज 4 (PDF एडिटर)</string>
+    <string name="stage_5_label">स्टेज 5 (एडवांस्ड और AI)</string>
+
+    <!-- Home Screen -->
+    <string name="home_quick_actions_title">त्वरित क्रियाएँ</string>
+    <string name="home_quick_open_pdf">PDF खोलें</string>
+    <string name="home_quick_scan_doc">त्वरित स्कैन</string>
+    <string name="home_main_workspace_title">वर्कस्पेस</string>
+    <string name="home_main_workspace_subtitle">6 मुख्य दस्तावेज़ विकल्प</string>
+
+    <!-- 6 Main Dashboard Options -->
+    <string name="feature_chat_pdf_title">PDF से चैट करें</string>
+    <string name="feature_chat_pdf_desc">हिंदी और अंग्रेज़ी में दस्तावेज़ से जुड़े प्रश्न पूछें</string>
+    <string name="feature_ai_summary_title">AI सारांश</string>
+    <string name="feature_ai_summary_desc">संक्षिप्त, विस्तृत और मुख्य बिंदु प्राप्त करें</string>
+    <string name="feature_gallery_pdf_title">गैलरी से PDF</string>
+    <string name="feature_gallery_pdf_desc">Android फोटो पिकर से फ़ोटो को PDF बनाएँ</string>
+    <string name="feature_scan_pdf_title">स्कैन से PDF</string>
+    <string name="feature_scan_pdf_desc">ऑटो और मैनुअल स्कैन से PDF / JPEG बनाएँ</string>
+    <string name="feature_pdf_viewer_title">PDF व्यूअर</string>
+    <string name="feature_pdf_viewer_desc">स्मूथ रीडिंग, ज़ूम, खोज और प्रिंट</string>
+    <string name="feature_edit_pdf_title">PDF एडिट करें</string>
+    <string name="feature_edit_pdf_desc">टेक्स्ट, पेज, एनोटेट, हस्ताक्षर और एक्सपोर्ट</string>
+
+    <!-- PDF Tools Section (Home) -->
+    <string name="home_pdf_tools_title">PDF टूल्स</string>
+    <string name="home_pdf_tools_subtitle">डिवाइस पर ही व्यवस्थित, कन्वर्ट और तैयार करें</string>
+    <string name="tools_group_manage">PDF प्रबंधन</string>
+    <string name="tools_group_convert">PDF रूपांतरण</string>
+    <string name="tools_group_additional">अतिरिक्त टूल्स</string>
+
+    <string name="tool_merge_pdf">PDF मर्ज करें</string>
+    <string name="tool_split_pdf">PDF विभाजित करें</string>
+    <string name="tool_compress_pdf">PDF कंप्रेस करें</string>
+    <string name="tool_rotate_pages">पेज घुमाएँ</string>
+    <string name="tool_delete_pages">पेज हटाएँ</string>
+    <string name="tool_reorder_pages">पेज क्रम बदलें</string>
+    <string name="tool_extract_pages">पेज निकालें</string>
+    <string name="tool_password_protect">पासवर्ड लगाएँ</string>
+    <string name="tool_remove_password">पासवर्ड हटाएँ</string>
+
+    <string name="tool_pdf_to_jpg">PDF से JPG</string>
+    <string name="tool_pdf_to_png">PDF से PNG</string>
+    <string name="tool_pdf_to_txt">PDF से TXT</string>
+    <string name="tool_text_to_pdf">टेक्स्ट से PDF</string>
+    <string name="tool_pdf_to_docx">PDF से Word</string>
+    <string name="tool_pdf_to_xlsx">PDF से Excel</string>
+    <string name="tool_pdf_to_pptx">PDF से PPT</string>
+
+    <string name="tool_long_image">लंबी इमेज</string>
+    <string name="tool_watermark">वॉटरमार्क</string>
+    <string name="tool_page_numbers">पेज संख्या</string>
+    <string name="tool_flatten_pdf">PDF फ़्लैटन करें</string>
+    <string name="tool_print_pdf">PDF प्रिंट करें</string>
+    <string name="tool_header_footer">हेडर और फ़ुटर</string>
+    <string name="tool_extract_images">इमेज निकालें</string>
+    <string name="tool_web_to_pdf">वेब से PDF</string>
+    <string name="tool_html_to_pdf">HTML से PDF</string>
+
+    <!-- Recent Documents Section (Home) -->
+    <string name="home_recent_docs_title">हाल के दस्तावेज़</string>
+    <string name="home_recent_empty_title">अभी कोई हाल का दस्तावेज़ नहीं</string>
+    <string name="home_recent_empty_body">स्टेज 1 में PDF व्यूअर जुड़ने के बाद आपके खोले, स्कैन या बनाए गए दस्तावेज़ यहाँ दिखाई देंगे।</string>
+
+    <!-- AI Screen -->
+    <string name="ai_screen_title">स्मार्ट AI</string>
+    <string name="ai_screen_subtitle">हिंदी और अंग्रेज़ी में दस्तावेज़ प्रश्नोत्तर व सारांश</string>
+    <string name="ai_privacy_card_title">गोपनीयता-प्रथम क्लाउड AI</string>
+    <string name="ai_privacy_card_body">आपके दस्तावेज़ डिफ़ॉल्ट रूप से आपके डिवाइस पर ही रहते हैं। कुछ भी अपने-आप अपलोड नहीं होता। क्लाउड AI केवल आपकी स्पष्ट सहमति के बाद ही काम करेगा।</string>
+    <string name="ai_qa_card_title">दस्तावेज़ प्रश्नोत्तर</string>
+    <string name="ai_qa_card_desc">स्रोत संदर्भ और स्थानीय चैट इतिहास के साथ अनुवर्ती प्रश्न पूछें।</string>
+    <string name="ai_bilingual_card_title">हिंदी और अंग्रेज़ी उत्तर</string>
+    <string name="ai_bilingual_card_desc">कॉपी और शेयर विकल्पों के साथ कभी भी हिंदी या अंग्रेज़ी में उत्तर पाएँ।</string>
+
+    <!-- Documents Screen -->
+    <string name="documents_screen_title">मेरे दस्तावेज़</string>
+    <string name="documents_screen_subtitle">इस डिवाइस पर सुरक्षित ऑफ़लाइन लाइब्रेरी</string>
+    <string name="documents_search_placeholder">दस्तावेज़ और OCR टेक्स्ट खोजें (जल्द आ रहा है)</string>
+    <string name="documents_filter_all">सभी</string>
+    <string name="documents_filter_recent">हाल के</string>
+    <string name="documents_filter_folders">फ़ोल्डर</string>
+    <string name="documents_filter_favorites">पसंदीदा</string>
+    <string name="documents_filter_trash">ट्रैश</string>
+    <string name="documents_empty_title">लाइब्रेरी स्टेज 1 के लिए तैयार</string>
+    <string name="documents_empty_all">आपके बनाए, स्कैन किए और खोले गए PDF थंबनेल और त्वरित खोज के साथ यहाँ दिखेंगे।</string>
+    <string name="documents_empty_recent">हाल ही में पढ़े गए दस्तावेज़ और अंतिम पठन स्थिति यहाँ दिखाई देगी।</string>
+    <string name="documents_empty_folders">दस्तावेज़ संग्रहण सक्षम होने पर कस्टम फ़ोल्डर और टैग बनाएँ।</string>
+    <string name="documents_empty_favorites">तुरंत ऑफ़लाइन एक्सेस के लिए ज़रूरी PDF को पसंदीदा बनाएँ।</string>
+    <string name="documents_empty_trash">हटाई गई फ़ाइलें स्थायी रूप से मिटने से पहले कुछ समय ट्रैश में रहेंगी।</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_screen_title">सेटिंग्स</string>
+    <string name="settings_screen_subtitle">भाषा, थीम और गोपनीयता नियंत्रित करें</string>
+
+    <string name="settings_section_general">भाषा और दिखावट</string>
+    <string name="settings_language_title">ऐप की भाषा</string>
+    <string name="settings_language_desc">सभी मेनू और लेबल अंग्रेज़ी और हिंदी के बीच बदलें</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_hindi">हिन्दी (Hindi)</string>
+
+    <string name="settings_theme_title">थीम</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_desc_dark">ब्लैक, व्हाइट और ग्रीन डार्क थीम (डिफ़ॉल्ट)</string>
+    <string name="settings_theme_desc_light">व्हाइट, ब्लैक और ग्रीन लाइट थीम</string>
+
+    <string name="settings_section_privacy">गोपनीयता और सुरक्षा</string>
+    <string name="settings_on_device_title">ऑन-डिवाइस प्रोसेसिंग</string>
+    <string name="settings_on_device_desc">डिफ़ॉल्ट रूप से सक्रिय। कोई लॉगिन नहीं और कोई बैकग्राउंड अपलोड नहीं।</string>
+    <string name="settings_cloud_ai_consent_title">क्लाउड AI से पहले अनुमति पूछें</string>
+    <string name="settings_cloud_ai_consent_desc">AI उपयोग से पहले हमेशा दिखाएँ कि कौन सा टेक्स्ट भेजा जाएगा</string>
+    <string name="settings_clear_chat_title">लोकल AI चैट इतिहास मिटाएँ</string>
+    <string name="settings_clear_chat_desc">अभी कोई लोकल AI चैट सहेजी नहीं गई है</string>
+
+    <string name="settings_section_storage">स्टोरेज</string>
+    <string name="settings_storage_usage_title">उपयोग किया गया ऐप स्टोरेज</string>
+    <string name="settings_storage_usage_desc">दस्तावेज़: %1$s • कैश: %2$s</string>
+    <string name="settings_cache_cleared">ऐप कैश साफ़ हो गया</string>
+    <string name="settings_cache_empty">कैश पहले से ही खाली है</string>
+
+    <string name="settings_section_about">ऐप जानकारी</string>
+    <string name="settings_about_privacy_title">गोपनीयता प्रतिबद्धता</string>
+    <string name="settings_about_privacy_desc">जानें कि PDF Fleet आपकी फ़ाइलों की सुरक्षा कैसे करता है</string>
+    <string name="settings_version_title">ऐप संस्करण</string>
+    <string name="settings_version_value">v%1$s (बिल्ड %2$d) • स्टेज 0</string>
+    <string name="settings_feedback_title">प्रतिक्रिया</string>
+    <string name="settings_feedback_desc">आगामी चरणों के लिए अपने सुझाव साझा करें</string>
+    <string name="settings_feedback_dialog_title">प्रतिक्रिया</string>
+    <string name="settings_feedback_dialog_body">PDF Fleet वर्तमान में स्टेज 0 (आधार) में है। कोई बाहरी एनालिटिक्स या ट्रैकिंग सक्रिय नहीं है। विकास समीक्षा के दौरान सीधे अपने सुझाव दें।</string>
+
+    <!-- Privacy Dialog -->
+    <string name="privacy_dialog_title">गोपनीयता नीति (ड्राफ्ट / प्लेसहोल्डर)</string>
+    <string name="privacy_dialog_body">PDF Fleet एक निःशुल्क, लोकल-फर्स्ट दस्तावेज़ ऐप है।\n\n1. लोकल-फर्स्ट स्टोरेज: आपके स्कैन, PDF, एडिट, फ़ोल्डर, टैग, पठन स्थिति और ट्रैश इसी डिवाइस पर ऐप के निजी स्टोरेज में रहते हैं। कोई खाता, लॉगिन या सब्सक्रिप्शन आवश्यक नहीं है।\n\n2. न्यूनतम अनुमतियाँ: केवल कैमरा (स्कैन के लिए), इंटरनेट, नेटवर्क स्थिति और विज्ञापन आईडी (वैकल्पिक AI, वेब से PDF और Google AdMob विज्ञापनों के लिए) उपयोग होती हैं। कोई व्यापक स्टोरेज अनुमति नहीं ली जाती।\n\n3. विज्ञापन: ऐप को निःशुल्क रखने के लिए सीमित Google AdMob विज्ञापन दिखाए जाते हैं। Google AdMob आपकी सहमति के अनुसार विज्ञापन दिखाने के लिए डिवाइस पहचानकर्ता का उपयोग कर सकता है। आपकी PDF फ़ाइलें या दस्तावेज़ सामग्री कभी विज्ञापन नेटवर्क के साथ साझा नहीं की जाती।\n\n4. डेटा कब बाहर जाता है: केवल तभी जब आप स्वयं वेब से PDF या वैकल्पिक AI सुविधा (PDF से चैट / AI सारांश / अनुवाद) चुनते हैं, और केवल आपकी पुष्टि के बाद निकाला गया टेक्स्ट Gemini को भेजा जाता है।\n\n5. आपका नियंत्रण: आप सेटिंग्स में कभी भी AI सहमति वापस ले सकते हैं, AI डेटा/चैट इतिहास हटा सकते हैं, कैश साफ़ कर सकते हैं या ट्रैश खाली कर सकते हैं।\n\n[प्लेसहोल्डर नोट: सार्वजनिक रिलीज़ से पहले इस ड्राफ्ट नीति को अपनी प्रकाशित गोपनीयता नीति URL और संपर्क विवरण से बदलें।]</string>
+    <string name="settings_row_ad_privacy">विज्ञापन गोपनीयता सेटिंग्स</string>
+
+    <!-- Error Messages (Stage 0 Error Handling Foundation) -->
+    <string name="error_generic">कुछ गलत हो गया। कृपया पुनः प्रयास करें।</string>
+    <string name="error_file_corrupted">यह फ़ाइल क्षतिग्रस्त या अपठनीय प्रतीत होती है।</string>
+    <string name="error_file_password_protected">यह PDF पासवर्ड से सुरक्षित है।</string>
+    <string name="error_permission_denied">आवश्यक अनुमति प्रदान नहीं की गई।</string>
+    <string name="error_operation_cancelled">क्रिया रद्द कर दी गई।</string>
+
+    <!-- Stage 1: PDF Viewer & Sharing -->
+    <string name="badge_ready">तैयार</string>
+    <string name="viewer_screen_title">PDF व्यूअर</string>
+    <string name="viewer_back_desc">वापस जाएँ</string>
+    <string name="viewer_open_pdf">PDF खोलें</string>
+    <string name="viewer_open_another">दूसरा PDF खोलें</string>
+    <string name="viewer_empty_title">PDF दस्तावेज़ खोलें</string>
+    <string name="viewer_empty_body">Android के सुरक्षित डॉक्यूमेंट पिकर से अपने डिवाइस का कोई भी PDF चुनें। आपकी फ़ाइलें डिवाइस पर ही निजी रहती हैं।</string>
+    <string name="viewer_loading">दस्तावेज़ खुल रहा है…</string>
+    <string name="viewer_large_file_banner">बड़ा PDF (%1$d पेज) — स्मूथ स्क्रॉलिंग के लिए पेज ऑन-डिमांड लोड हो रहे हैं</string>
+    <string name="viewer_page_indicator">%1$d / %2$d</string>
+    <string name="viewer_page_number_label">पेज %1$d</string>
+
+    <!-- Viewer Controls -->
+    <string name="viewer_action_search">टेक्स्ट खोजें</string>
+    <string name="viewer_action_thumbnails">पेज थंबनेल</string>
+    <string name="viewer_action_go_to_page">पेज पर जाएँ</string>
+    <string name="viewer_action_continuous_mode">निरंतर स्क्रॉल</string>
+    <string name="viewer_action_single_page_mode">एकल पेज व्यू</string>
+    <string name="viewer_action_fit_width">चौड़ाई फिट करें</string>
+    <string name="viewer_action_fit_page">पूरा पेज फिट करें</string>
+    <string name="viewer_action_zoom_in">ज़ूम इन</string>
+    <string name="viewer_action_zoom_out">ज़ूम आउट</string>
+    <string name="viewer_action_reset_zoom">ज़ूम रीसेट (%1$d%%)</string>
+    <string name="viewer_action_prev_page">पिछला पेज</string>
+    <string name="viewer_action_next_page">अगला पेज</string>
+    <string name="viewer_action_share">PDF शेयर करें</string>
+    <string name="viewer_action_print">PDF प्रिंट करें</string>
+    <string name="viewer_action_save_copy">कॉपी सहेजें</string>
+    <string name="viewer_action_more">अन्य विकल्प</string>
+    <string name="viewer_action_open_chat">PDF से चैट में खोलें</string>
+    <string name="viewer_action_open_summary">AI सारांश में खोलें</string>
+
+    <!-- Viewer Search -->
+    <string name="viewer_search_hint">इस PDF में टेक्स्ट खोजें…</string>
+    <string name="viewer_search_clear">खोज साफ़ करें</string>
+    <string name="viewer_search_close">खोज बंद करें</string>
+    <string name="viewer_search_prev">पिछला परिणाम</string>
+    <string name="viewer_search_next">अगला परिणाम</string>
+    <string name="viewer_search_progress">पेज खोजे जा रहे हैं (%1$d/%2$d)…</string>
+    <string name="viewer_search_results_count">%1$d / %2$d परिणाम</string>
+    <string name="viewer_search_no_matches">\"%1$s\" के लिए कोई परिणाम नहीं मिला।</string>
+    <string name="viewer_search_no_text_layer">इस PDF में खोजने योग्य टेक्स्ट लेयर नहीं है (यह स्कैन की गई इमेज हो सकती है)। OCR सपोर्ट स्टेज 2 में आएगा।</string>
+    <string name="viewer_search_match_page">पेज %1$d पर मिला</string>
+
+    <!-- Thumbnails & Go To Page -->
+    <string name="viewer_thumbnails_title">पेज (%1$d)</string>
+    <string name="viewer_goto_title">पेज पर जाएँ</string>
+    <string name="viewer_goto_hint">पेज संख्या दर्ज करें (1–%1$d)</string>
+    <string name="viewer_goto_action">जाएँ</string>
+    <string name="viewer_goto_invalid">1 से %1$d के बीच की पेज संख्या दर्ज करें।</string>
+
+    <!-- Password Dialog -->
+    <string name="viewer_password_title">पासवर्ड आवश्यक है</string>
+    <string name="viewer_password_body">\"%1$s\" पासवर्ड से सुरक्षित है। इसे खोलने और देखने के लिए पासवर्ड दर्ज करें।</string>
+    <string name="viewer_password_hint">दस्तावेज़ का पासवर्ड</string>
+    <string name="viewer_password_unlock">अनलॉक करें</string>
+    <string name="viewer_password_cancel">रद्द करें</string>
+    <string name="viewer_password_wrong">गलत पासवर्ड। कृपया पुनः प्रयास करें।</string>
+    <string name="viewer_password_empty">कृपया पासवर्ड दर्ज करें।</string>
+    <string name="viewer_password_toggle_visibility">पासवर्ड दिखाएँ या छिपाएँ</string>
+
+    <!-- Share, Print, Save Copy & Errors -->
+    <string name="viewer_share_chooser_title">PDF शेयर करें</string>
+    <string name="viewer_copy_saved">कॉपी सफलतापूर्वक सहेजी गई।</string>
+    <string name="viewer_copy_cancelled">सहेजना रद्द किया गया।</string>
+    <string name="viewer_copy_failed">कॉपी सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="viewer_print_started">प्रिंट प्रीव्यू खुल रहा है…</string>
+    <string name="viewer_print_failed">इस डिवाइस पर प्रिंटिंग शुरू नहीं हो सकी।</string>
+    <string name="viewer_share_failed">यह PDF शेयर नहीं किया जा सका।</string>
+    <string name="viewer_picker_cancelled">फ़ाइल चयन रद्द किया गया।</string>
+    <string name="viewer_error_unsupported">असमर्थित फ़ाइल फ़ॉर्मेट। कृपया एक मान्य PDF दस्तावेज़ चुनें।</string>
+    <string name="viewer_error_corrupted">यह PDF नहीं खुल सका। यह क्षतिग्रस्त, खाली या असमर्थित फ़ॉर्मेट में हो सकता है।</string>
+    <string name="viewer_error_too_large">सुरक्षित डिवाइस मेमोरी सीमा के कारण यह फ़ाइल लोड नहीं हो सकी।</string>
+    <string name="viewer_error_read_failed">चयनित फ़ाइल पढ़ी नहीं जा सकी। संभव है कि वह हटा दी गई हो या स्थानांतरित हो गई हो।</string>
+
+    <!-- Home Recent Documents (Stage 1 Opened PDFs) -->
+    <string name="home_recent_empty_body_stage1">व्यूअर में खोले गए PDF त्वरित एक्सेस के लिए यहाँ दिखाई देंगे।</string>
+    <string name="home_recent_pages_format">%1$d पेज • %2$s</string>
+
+    <!-- Stage 2a: Gallery to PDF -->
+    <string name="gallery_screen_title">गैलरी से PDF</string>
+    <string name="gallery_empty_title">फ़ोटो को PDF में बदलें</string>
+    <string name="gallery_empty_body">Android फोटो पिकर से सुरक्षित रूप से एक या अधिक फ़ोटो चुनें। सहेजने से पहले क्रम बदलें, क्रॉप करें, घुमाएँ, पेज सेटिंग चुनें और प्रीव्यू देखें।</string>
+    <string name="gallery_pick_photos">फ़ोटो चुनें</string>
+    <string name="gallery_add_photos">फ़ोटो जोड़ें</string>
+    <string name="gallery_photos_count">%1$d फ़ोटो चुनी गईं</string>
+    <string name="gallery_reorder_hint">क्रम बदलने के लिए हैंडल खींचें या कार्ड को दबाकर रखें</string>
+    <string name="gallery_page_badge">पेज %1$d</string>
+    <string name="gallery_rotate_left">बाएँ घुमाएँ</string>
+    <string name="gallery_rotate_right">दाएँ घुमाएँ</string>
+    <string name="gallery_crop_action">क्रॉप</string>
+    <string name="gallery_remove_action">हटाएँ</string>
+    <string name="gallery_drag_handle_desc">क्रम बदलने के लिए खींचें</string>
+    <string name="gallery_cropped_tag">क्रॉप किया गया</string>
+    <string name="gallery_importing_photos">फ़ोटो लोड हो रही हैं…</string>
+
+    <!-- Gallery Crop Dialog -->
+    <string name="gallery_crop_title">फ़ोटो क्रॉप करें</string>
+    <string name="gallery_crop_reset">रीसेट</string>
+    <string name="gallery_crop_apply">क्रॉप लागू करें</string>
+    <string name="gallery_crop_ratio_free">फ़्री</string>
+    <string name="gallery_crop_ratio_original">मूल</string>
+    <string name="gallery_crop_ratio_square">1:1</string>
+    <string name="gallery_crop_ratio_4_3">4:3</string>
+    <string name="gallery_crop_ratio_a4">A4</string>
+
+    <!-- Page Settings & Compression -->
+    <string name="gallery_settings_title">PDF लेआउट और गुणवत्ता</string>
+    <string name="gallery_setting_page_size">पेज का आकार</string>
+    <string name="gallery_size_a4">A4</string>
+    <string name="gallery_size_letter">Letter</string>
+    <string name="gallery_size_original">मूल आकार</string>
+    <string name="gallery_setting_orientation">ओरिएंटेशन</string>
+    <string name="gallery_orientation_portrait">पोर्ट्रेट</string>
+    <string name="gallery_orientation_landscape">लैंडस्केप</string>
+    <string name="gallery_orientation_original_note">मूल आकार प्रत्येक फ़ोटो के ओरिएंटेशन का पालन करता है</string>
+    <string name="gallery_setting_margins">मार्जिन</string>
+    <string name="gallery_margin_none">कोई नहीं</string>
+    <string name="gallery_margin_small">कम</string>
+    <string name="gallery_margin_large">अधिक</string>
+    <string name="gallery_setting_quality">गुणवत्ता और कंप्रेसन</string>
+    <string name="gallery_quality_high">उच्च</string>
+    <string name="gallery_quality_medium">मध्यम</string>
+    <string name="gallery_quality_low">कम</string>
+    <string name="gallery_quality_high_hint">सर्वोत्तम स्पष्टता, बड़ा आकार</string>
+    <string name="gallery_quality_medium_hint">संतुलित आकार और स्पष्टता</string>
+    <string name="gallery_quality_low_hint">सबसे छोटा फ़ाइल आकार</string>
+
+    <!-- Actions, Preview, Save & Share -->
+    <string name="gallery_preview_pdf">PDF प्रीव्यू</string>
+    <string name="gallery_create_save">PDF सहेजें</string>
+    <string name="gallery_building_title">PDF बन रहा है…</string>
+    <string name="gallery_building_progress">पेज %1$d / %2$d प्रोसेस हो रहा है…</string>
+    <string name="gallery_building_cancel">रद्द करें</string>
+    <string name="gallery_preview_title">PDF प्रीव्यू</string>
+    <string name="gallery_preview_meta">%1$d पेज • %2$s</string>
+    <string name="gallery_save_options_title">PDF सहेजें</string>
+    <string name="gallery_filename_label">फ़ाइल का नाम</string>
+    <string name="gallery_save_to_device">डिवाइस में सहेजें (Files / Downloads)</string>
+    <string name="gallery_save_to_my_docs">मेरे दस्तावेज़ में सहेजें (ऐप स्टोरेज)</string>
+    <string name="gallery_share_pdf">PDF शेयर करें</string>
+    <string name="gallery_saved_title">PDF सहेजा गया</string>
+    <string name="gallery_saved_body">\"%1$s\" (%2$s) सहेजा गया। आप इसे सीधे PDF व्यूअर में खोल सकते हैं या शेयर कर सकते हैं।</string>
+    <string name="gallery_open_in_viewer">व्यूअर में खोलें</string>
+    <string name="gallery_done">पूर्ण</string>
+
+    <!-- Gallery Errors & Notices -->
+    <string name="gallery_picker_cancelled">फ़ोटो चयन रद्द किया गया।</string>
+    <string name="gallery_error_unreadable_some">%1$d अपठनीय या क्षतिग्रस्त फ़ोटो छोड़ दी गईं।</string>
+    <string name="gallery_error_unreadable_all">चुनी गई कोई भी फ़ोटो पढ़ी नहीं जा सकी।</string>
+    <string name="gallery_error_low_storage">फ़ोटो प्रोसेस करने या PDF बनाने के लिए पर्याप्त स्टोरेज स्थान नहीं है।</string>
+    <string name="gallery_error_build_failed">PDF बनाया नहीं जा सका। कृपया पुनः प्रयास करें या गुणवत्ता कम करें।</string>
+    <string name="gallery_error_save_failed">PDF फ़ाइल सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="gallery_save_cancelled">सहेजना रद्द किया गया।</string>
+    <string name="gallery_build_cancelled">PDF निर्माण रद्द किया गया।</string>
+
+    <!-- Stage 2b: Scan to PDF (Auto + Manual) -->
+    <string name="scan_screen_title">स्कैन से PDF</string>
+    <string name="scan_mode_auto">ऑटो स्कैन</string>
+    <string name="scan_mode_manual">मैनुअल स्कैन</string>
+    <string name="scan_flash_toggle">फ़्लैश बदलें</string>
+    <string name="scan_auto_fallback_banner">इस डिवाइस पर ऑटो एज स्कैनर उपलब्ध नहीं है। मैनुअल स्कैन पर स्विच किया गया।</string>
+    <string name="scan_status_capturing">कैप्चर और प्रोसेस हो रहा है…</string>
+    <string name="scan_status_hold_steady">दस्तावेज़ मिल गया — स्थिर रखें…</string>
+    <string name="scan_status_align_auto">ऑटो-कैप्चर के लिए कैमरे को दस्तावेज़ पर रखें</string>
+    <string name="scan_status_align_manual">दस्तावेज़ को सही रखें और कैप्चर दबाएँ</string>
+    <string name="scan_pages_badge">%1$d पेज</string>
+    <string name="scan_capture_action">कैप्चर</string>
+    <string name="scan_permission_rationale_title">कैमरा अनुमति आवश्यक है</string>
+    <string name="scan_permission_rationale_body">PDF Fleet आपके कैमरे का उपयोग केवल डिवाइस पर ऑफ़लाइन दस्तावेज़ स्कैन करने के लिए करता है। स्कैन कभी भी अपने-आप अपलोड नहीं होते।</string>
+    <string name="scan_permission_denied_title">कैमरा अनुमति अस्वीकृत</string>
+    <string name="scan_permission_denied_body">दस्तावेज़ स्कैन करने के लिए कैमरा अनुमति आवश्यक है। सेटिंग्स में कैमरा अनुमति चालू करें या पुनः प्रयास करें।</string>
+    <string name="scan_grant_camera_action">कैमरा अनुमति दें</string>
+    <string name="scan_open_settings_action">ऐप सेटिंग्स खोलें</string>
+    <string name="scan_camera_error_title">कैमरा उपलब्ध नहीं</string>
+    <string name="scan_camera_error_body">कैमरा शुरू नहीं हो सका: %1$s</string>
+    <string name="scan_camera_retry">कैमरा पुनः प्रयास करें</string>
+    <string name="scan_error_no_camera_hardware">इस डिवाइस पर कैमरा हार्डवेयर नहीं मिला।</string>
+    <string name="scan_crop_title">4 कोने समायोजित करें</string>
+    <string name="scan_crop_hint">दस्तावेज़ के किनारों से मिलाने के लिए 4 हरे कोनों को खींचें।</string>
+    <string name="scan_crop_auto_detect">ऑटो डिटेक्ट</string>
+    <string name="scan_crop_auto_detect_found">दस्तावेज़ के किनारे मिल गए</string>
+    <string name="scan_crop_auto_detect_not_found">स्पष्ट किनारे नहीं मिले — कृपया 4 कोनों को हाथ से समायोजित करें।</string>
+    <string name="scan_crop_4_corners">कोने समायोजित करें</string>
+    <string name="scan_single_preview_title">स्कैन समीक्षा</string>
+    <string name="scan_auto_cropped_badge">ऑटो-क्रॉप और सीधा किया गया</string>
+    <string name="scan_retake_action">दोबारा लें</string>
+    <string name="scan_accept_add_next">अगला जोड़ें</string>
+    <string name="scan_accept_page">स्वीकार करें</string>
+    <string name="scan_add_pages">पेज जोड़ें</string>
+    <string name="scan_save_export">सहेजें / एक्सपोर्ट</string>
+    <string name="scan_pages_count">%1$d स्कैन किए गए पेज</string>
+    <string name="scan_filter_all_label">सभी पेज पर लागू करने के लिए टैप करें</string>
+    <string name="scan_filter_colour">रंगीन</string>
+    <string name="scan_filter_grayscale">ग्रेस्केल</string>
+    <string name="scan_filter_bw">ब्लैक &amp; व्हाइट</string>
+    <string name="scan_processing_jpegs_title">JPEG इमेज एक्सपोर्ट हो रही हैं…</string>
+    <string name="scan_save_sheet_title">स्कैन सहेजें</string>
+    <string name="scan_format_pdf">PDF (.pdf)</string>
+    <string name="scan_format_jpeg">JPEG (.jpg)</string>
+    <string name="scan_save_all_jpegs_my_docs">सभी JPEG मेरे दस्तावेज़ में सहेजें</string>
+    <string name="scan_share_jpegs">JPEG शेयर करें</string>
+    <string name="scan_saved_title">स्कैन सहेजा गया</string>
+    <string name="scan_saved_jpeg_body">मेरे दस्तावेज़ में %1$d JPEG फ़ाइल(फ़ाइलें) (%2$s) सहेजी गईं।</string>
+    <string name="scan_error_capture_failed">फ़ोटो कैप्चर नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="scan_error_capture_cancelled">फ़ोटो कैप्चर रद्द किया गया।</string>
+    <string name="scan_error_camera_unavailable">इस डिवाइस पर कैमरा शुरू नहीं किया जा सका।</string>
+    <string name="scan_error_process_failed">स्कैन की गई इमेज प्रोसेस नहीं हो सकी। कृपया दोबारा लें।</string>
+    <string name="scan_error_save_failed">स्कैन की गई फ़ाइल सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="scan_share_chooser_title">स्कैन शेयर करें</string>
+
+    <!-- Stage 2c: Hindi + English OCR (On-Device) -->
+    <string name="ocr_extract_action">टेक्स्ट निकालें (OCR)</string>
+    <string name="ocr_home_quick_subtitle">हिंदी और अंग्रेज़ी • डिवाइस पर</string>
+    <string name="ocr_badge_saved_short">OCR</string>
+    <string name="ocr_screen_title">टेक्स्ट निकालें (OCR)</string>
+    <string name="ocr_on_device_subtitle">डिवाइस पर OCR • कोई क्लाउड अपलोड नहीं</string>
+    <string name="ocr_pick_gallery_images">गैलरी से फ़ोटो चुनें</string>
+    <string name="ocr_rerun_action">दोबारा OCR चलाएँ</string>
+    <string name="ocr_copy_all">सब कॉपी करें</string>
+    <string name="ocr_share_text">शेयर करें</string>
+    <string name="ocr_save_action">सहेजें / TXT</string>
+    <string name="ocr_separate_storage_notice">OCR टेक्स्ट आपके दस्तावेज़ के साथ मेरे दस्तावेज़ में अलग से सहेजा जाता है। मूल PDF को सर्चेबल PDF में नहीं बदला जाता।</string>
+    <string name="ocr_saved_with_doc_badge">OCR टेक्स्ट मेरे दस्तावेज़ में दस्तावेज़ के साथ सहेजा गया</string>
+    <string name="ocr_warning_blurry_partial">एक या अधिक पेज धुँधले दिखाई देते हैं। कृपया निकाले गए टेक्स्ट की जाँच करें और ज़रूरत हो तो संपादित करें।</string>
+    <string name="ocr_language_section_title">OCR भाषा (डिवाइस पर)</string>
+    <string name="ocr_language_section_subtitle">फ़ोटो में लिखी भाषा को ऑफ़लाइन पढ़ता है (अनुवाद नहीं करता)।</string>
+    <string name="ocr_lang_auto_both">ऑटो (EN + HI)</string>
+    <string name="ocr_lang_english">अंग्रेज़ी</string>
+    <string name="ocr_lang_hindi">हिंदी</string>
+    <string name="ocr_translate_section_title">निकाले गए टेक्स्ट का अनुवाद</string>
+    <string name="ocr_translate_mode_original">मूल टेक्स्ट</string>
+    <string name="ocr_translate_mode_hindi">हिंदी</string>
+    <string name="ocr_translate_mode_english">अंग्रेज़ी</string>
+    <string name="ocr_translating_downloading_pack">ऑफ़लाइन अनुवाद पैक डाउनलोड हो रहा है (केवल एक बार)…</string>
+    <string name="ocr_translating_page_hindi">पेज %1$d का हिंदी में अनुवाद हो रहा है…</string>
+    <string name="ocr_translating_page_english">पेज %1$d का अंग्रेज़ी में अनुवाद हो रहा है…</string>
+    <string name="ocr_translated_badge_hindi">अनुवाद: हिंदी</string>
+    <string name="ocr_translated_badge_english">अनुवाद: अंग्रेज़ी</string>
+    <string name="ocr_hindi_translate_hint">इस फ़ोटो में अंग्रेज़ी टेक्स्ट मिला है। इसे हिंदी में बदलने के लिए "हिंदी में अनुवाद करें" दबाएँ।</string>
+    <string name="ocr_translate_to_hindi_cta">हिंदी में अनुवाद करें</string>
+    <string name="ocr_translate_retry">पुनः प्रयास</string>
+    <string name="ocr_translate_error_no_internet">इंटरनेट कनेक्शन नहीं है। ऑफ़लाइन अनुवाद पैक एक बार डाउनलोड करने के लिए इंटरनेट चालू करें।</string>
+    <string name="ocr_translate_error_timeout">अनुवाद में ज़्यादा समय लग गया। कृपया पुनः प्रयास करें।</string>
+    <string name="ocr_translate_error_quota">अभी अनुवाद की सीमा पूरी हो गई है। थोड़ी देर बाद पुनः प्रयास करें।</string>
+    <string name="ocr_translate_error_generic">अभी टेक्स्ट का अनुवाद नहीं हो सका। कृपया पुनः प्रयास करें।</string>
+    <string name="ocr_processing_title">डिवाइस पर टेक्स्ट पढ़ा जा रहा है…</string>
+    <string name="ocr_processing_progress">पेज %1$d / %2$d प्रोसेस हो रहा है…</string>
+    <string name="ocr_empty_title">हिंदी और अंग्रेज़ी टेक्स्ट पहचान</string>
+    <string name="ocr_empty_body">गैलरी से फ़ोटो चुनें, या स्कैन किए गए पेज और इमेज-ओनली PDF से सीधे टेक्स्ट निकालें — पूरी तरह आपके डिवाइस पर ऑफ़लाइन।</string>
+    <string name="ocr_error_no_text_found">कोई पठनीय टेक्स्ट नहीं मिला। भाषा बदलकर या स्पष्ट फ़ोटो चुनकर पुनः प्रयास करें।</string>
+    <string name="ocr_error_blurry_image">फ़ोटो बहुत धुँधली है, टेक्स्ट सही से पढ़ा नहीं जा सका। कृपया स्पष्ट फ़ोटो दोबारा लें।</string>
+    <string name="ocr_error_model_unavailable">इस डिवाइस पर ऑफ़लाइन OCR मॉडल शुरू नहीं हो सका। कृपया बाद में पुनः प्रयास करें।</string>
+    <string name="ocr_error_cancelled">टेक्स्ट निकालना रद्द किया गया।</string>
+    <string name="ocr_error_low_memory">फ़ोटो प्रोसेस करते समय मेमोरी कम पड़ गई। अन्य ऐप बंद करें या कम पेज चुनें।</string>
+    <string name="ocr_error_unreadable">चुनी गई फ़ाइल पढ़ी नहीं जा सकी। कृपया इसे दोबारा चुनें।</string>
+    <string name="ocr_error_permission_lost">फ़ाइल की अनुमति समाप्त हो गई। कृपया फ़ोटो या फ़ाइल दोबारा चुनें।</string>
+    <string name="ocr_error_image_too_large">इमेज बहुत बड़ी है। कृपया छोटी इमेज चुनें।</string>
+    <string name="ocr_error_unsupported_format">असमर्थित फ़ॉर्मैट। कृपया JPG, PNG, WebP, HEIC या PDF फ़ाइल चुनें।</string>
+    <string name="ocr_error_file_not_found">फ़ाइल नहीं मिली या खाली है। कृपया दोबारा चुनें।</string>
+    <string name="ocr_error_corrupted_file">यह इमेज या PDF फ़ाइल खराब या क्षतिग्रस्त है।</string>
+    <string name="ocr_error_pdf_password_protected">यह PDF पासवर्ड से सुरक्षित है। टेक्स्ट निकालने से पहले इसे अनलॉक करें।</string>
+    <string name="ocr_error_save_failed">निकाला गया टेक्स्ट सहेजा नहीं जा सका। कृपया पुनः प्रयास करें।</string>
+    <string name="ocr_pick_another_image">फ़ोटो चुनें</string>
+    <string name="ocr_badge_blurry">धुँधला</string>
+    <string name="ocr_done_editing">संपादन पूर्ण</string>
+    <string name="ocr_edit_text">टेक्स्ट संपादित करें</string>
+    <string name="ocr_copy_page">पेज टेक्स्ट कॉपी करें</string>
+    <string name="ocr_share_page">पेज टेक्स्ट शेयर करें</string>
+    <string name="ocr_edit_placeholder">टेक्स्ट संपादित करें या लिखें…</string>
+    <string name="ocr_page_no_text_blurry">इस पेज पर कोई टेक्स्ट नहीं मिला (फ़ोटो धुँधली है)।</string>
+    <string name="ocr_page_no_text">इस पेज पर कोई टेक्स्ट नहीं मिला।</string>
+    <string name="ocr_save_sheet_title">निकाला गया टेक्स्ट सहेजें</string>
+    <string name="ocr_action_save_with_doc">%1$s के साथ OCR सहेजें</string>
+    <string name="ocr_action_save_txt_my_docs">मेरे दस्तावेज़ में TXT सहेजें</string>
+    <string name="ocr_action_save_txt_device">डिवाइस में TXT सहेजें (Files)</string>
+    <string name="ocr_action_share_txt_file">.TXT फ़ाइल शेयर करें</string>
+    <string name="ocr_copied_all">सारा निकाला गया टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया।</string>
+    <string name="ocr_copied_page">पेज का टेक्स्ट क्लिपबोर्ड पर कॉपी हो गया।</string>
+    <string name="ocr_saved_txt_snackbar">\"%1$s\" (%2$s) सहेजा गया।</string>
+    <string name="ocr_saved_with_doc_snackbar">\"%1$s\" के साथ OCR टेक्स्ट मेरे दस्तावेज़ में सहेजा गया।</string>
+    <string name="ocr_share_chooser_title">निकाला गया टेक्स्ट शेयर करें</string>
+    <string name="ocr_page_header_word">पेज</string>
+
+    <!-- UI Update: PDF Fleet Reference Design Strings (Hindi) -->
+    <!-- Home 4x2 Tools + More Tools + Recent + FAB Popup -->
+    <string name="home_tool_extract_text">टेक्स्ट निकालें</string>
+    <string name="home_tool_scan_doc">डॉक स्कैन</string>
+    <string name="home_tool_image_to_pdf">इमेज से PDF</string>
+    <string name="home_tool_id_card">आईडी कार्ड</string>
+    <string name="home_tool_create_sign">हस्ताक्षर बनाएँ</string>
+    <string name="home_tool_merge_pdf">PDF मर्ज</string>
+    <string name="home_tool_split_pdf">PDF स्प्लिट</string>
+    <string name="home_tool_lock_pdf">PDF लॉक</string>
+    <string name="home_more_tools">अधिक टूल्स</string>
+    <string name="home_more_tools_subtitle">PDF चैट, AI सारांश, एडिट, कंप्रेस, कन्वर्ट, PDF व्यूअर</string>
+    <string name="home_tool_compress">कंप्रेस</string>
+    <string name="home_tool_convert">कन्वर्ट</string>
+    <string name="home_recent_label">हाल के</string>
+    <string name="home_all_files">सभी फ़ाइलें</string>
+    <string name="home_recent_empty_hint">अभी कोई हाल की फ़ाइल नहीं। स्कैन या इम्पोर्ट करने के लिए + दबाएँ।</string>
+    <string name="home_fab_add_desc">दस्तावेज़ जोड़ें</string>
+    <string name="home_popup_gallery">गैलरी</string>
+    <string name="home_popup_camera">कैमरा</string>
+    <string name="home_settings_desc">सेटिंग्स</string>
+
+    <!-- Files Screen, Tabs, Menu, Filter, Sort, Actions -->
+    <string name="files_screen_title">फ़ाइलें</string>
+    <string name="files_tab_pdf">PDF</string>
+    <string name="files_tab_jpeg">JPEG</string>
+    <string name="files_search_hint">फ़ाइलें खोजें…</string>
+    <string name="files_search_desc">खोजें</string>
+    <string name="files_menu_filter">फ़िल्टर</string>
+    <string name="files_menu_sort_by">क्रमबद्ध करें</string>
+    <string name="files_menu_grid">ग्रिड</string>
+    <string name="files_menu_list">सूची</string>
+    <string name="files_empty_title">कोई फ़ाइल नहीं मिली</string>
+    <string name="files_empty_body">दस्तावेज़ स्कैन करें या फ़ोटो को PDF बनाएँ, वे यहाँ दिखाई देंगे।</string>
+    <string name="files_filter_clear">फ़िल्टर हटाएँ</string>
+    <string name="files_action_share">शेयर</string>
+    <string name="files_action_rename">नाम बदलें</string>
+
+    <!-- Filter Sheet Items -->
+    <string name="filter_title">फ़िल्टर</string>
+    <string name="filter_all">सभी फ़ाइलें</string>
+    <string name="filter_extracted_text">निकाला गया टेक्स्ट</string>
+    <string name="filter_scanned_documents">स्कैन किए गए दस्तावेज़</string>
+    <string name="filter_image_to_pdf">इमेज से PDF</string>
+    <string name="filter_id_cards">आईडी कार्ड</string>
+    <string name="filter_merged_pdf">मर्ज किए गए PDF</string>
+    <string name="filter_split_pdf">स्प्लिट PDF</string>
+    <string name="filter_signatures">हस्ताक्षर</string>
+    <string name="filter_lock_pdf">लॉक PDF</string>
+
+    <!-- Sort By Sheet Items -->
+    <string name="sort_title">क्रमबद्ध करें</string>
+    <string name="sort_name">नाम</string>
+    <string name="sort_file_size">फ़ाइल आकार</string>
+    <string name="sort_new_to_old">नए से पुराने</string>
+    <string name="sort_old_to_new">पुराने से नए</string>
+
+    <!-- File Actions Bottom Sheet -->
+    <string name="file_action_add_favourite">पसंदीदा में जोड़ें</string>
+    <string name="file_action_remove_favourite">पसंदीदा से हटाएँ</string>
+    <string name="file_action_merge_pdf">PDF मर्ज करें</string>
+    <string name="file_action_split_pdf">PDF स्प्लिट करें</string>
+    <string name="file_action_lock_pdf">PDF लॉक करें</string>
+    <string name="file_action_delete">हटाएँ</string>
+    <string name="file_action_share">शेयर करें</string>
+    <string name="file_added_favourite">पसंदीदा में जोड़ा गया</string>
+    <string name="file_removed_favourite">पसंदीदा से हटाया गया</string>
+
+    <!-- Rename, Delete, Save As, Password & Loading Dialogs -->
+    <string name="dialog_rename_title">नाम बदलें</string>
+    <string name="dialog_save">सहेजें</string>
+    <string name="dialog_cancel">रद्द करें</string>
+    <string name="dialog_okay">ठीक है</string>
+    <string name="dialog_delete_title">फ़ाइल हटाएँ?</string>
+    <string name="dialog_delete_body">क्या आप वाकई \"%1$s\" को इस डिवाइस से स्थायी रूप से हटाना चाहते हैं?</string>
+    <string name="dialog_delete_confirm">हटाएँ</string>
+    <string name="snackbar_file_renamed">नया नाम \"%1$s\" रखा गया</string>
+    <string name="snackbar_file_rename_failed">फ़ाइल का नाम नहीं बदला जा सका। संभव है यह नाम पहले से मौजूद हो।</string>
+    <string name="snackbar_file_deleted">फ़ाइल हटा दी गई</string>
+    <string name="snackbar_file_delete_failed">फ़ाइल हटाई नहीं जा सकी</string>
+
+    <string name="dialog_save_as_title">इस रूप में सहेजें</string>
+    <string name="dialog_file_type">फ़ाइल प्रकार</string>
+    <string name="dialog_type_pdf">PDF</string>
+    <string name="dialog_type_jpg">JPG</string>
+    <string name="dialog_save_to_device_also">डिवाइस (Files) में कॉपी सहेजें</string>
+
+    <string name="dialog_enter_password">पासवर्ड दर्ज करें</string>
+    <string name="dialog_set_password">पासवर्ड सेट करें</string>
+    <string name="dialog_confirm_password">पासवर्ड की पुष्टि करें</string>
+    <string name="dialog_password_mismatch">पासवर्ड मेल नहीं खाते।</string>
+    <string name="dialog_loading_label">लोड हो रहा है</string>
+
+    <!-- PDF Created Success Screen -->
+    <string name="success_pdf_created_title">PDF फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_jpeg_created_title">JPEG फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_action_open">खोलें</string>
+    <string name="success_action_mail">मेल</string>
+    <string name="success_action_share">शेयर</string>
+    <string name="success_mail_chooser_title">मेल द्वारा भेजें</string>
+    <string name="success_mail_failed">मेल ऐप नहीं खुल सका।</string>
+
+    <!-- Favourites & Locked PDF Screens -->
+    <string name="favourites_screen_title">पसंदीदा</string>
+    <string name="favourites_empty_title">अभी कोई पसंदीदा फ़ाइल नहीं</string>
+    <string name="favourites_empty_body">किसी भी फ़ाइल के 3-डॉट मेनू पर टैप करें और यहाँ जोड़ने के लिए \"पसंदीदा में जोड़ें\" चुनें।</string>
+
+    <string name="locked_pdf_screen_title">लॉक PDF</string>
+    <string name="locked_pdf_coming_soon_title">पासवर्ड सुरक्षा — जल्द आ रहा है</string>
+    <string name="locked_pdf_coming_soon_body">डिवाइस पर PDF एन्क्रिप्शन और लॉक फ़ाइल प्रबंधन अगले अपडेट में आ रहा है। आपके मौजूदा पासवर्ड-सुरक्षित PDF पहले से ही PDF व्यूअर में खुल सकते हैं।</string>
+    <string name="locked_pdf_preview_enter_pwd">पासवर्ड दर्ज करें डायलॉग देखें</string>
+    <string name="locked_pdf_preview_set_pwd">पासवर्ड सेट करें डायलॉग देखें</string>
+    <string name="locked_pdf_dialog_coming_soon_note">जल्द आ रहा है — PDF लॉकिंग अभी सक्रिय नहीं है।</string>
+
+    <!-- Text Extracted (OCR) Screen Reference Labels -->
+    <string name="ocr_reference_title">निकाला गया टेक्स्ट</string>
+    <string name="ocr_action_copy_short">कॉपी</string>
+    <string name="ocr_action_share_short">शेयर</string>
+    <string name="ocr_action_save_short">सहेजें</string>
+
+    <!-- Settings Reference Items -->
+    <string name="settings_row_favourites">पसंदीदा</string>
+    <string name="settings_row_language">भाषा</string>
+    <string name="settings_row_theme">थीम</string>
+    <string name="settings_row_lock_pdf">PDF लॉक</string>
+    <string name="settings_row_send_feedback">प्रतिक्रिया भेजें</string>
+    <string name="settings_row_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_row_version">संस्करण</string>
+    <string name="settings_row_storage">स्टोरेज और कैश</string>
+    <string name="settings_theme_dialog_title">थीम चुनें</string>
+    <string name="settings_language_dialog_title">भाषा चुनें</string>
+    <string name="settings_feedback_body_clean">PDF Fleet 100% मुफ़्त, विज्ञापन-मुक्त और लोकल-फ़र्स्ट है। आपके दस्तावेज़ बिना किसी ऑटो-अपलोड या खाते के आपके डिवाइस पर निजी रहते हैं।</string>
+
+    <!-- Coming Soon Dedicated Tool Screens -->
+    <string name="coming_soon_screen_subtitle">यह टूल निर्माणाधीन है और आपके डिवाइस पर निजी रूप से काम करेगा।</string>
+    <string name="coming_soon_back_home">होम पर वापस जाएँ</string>
+    <string name="coming_soon_desc_id_card">आईडी कार्ड के आगे और पीछे दोनों तरफ को एक साफ A4 पेज पर ऑफ़लाइन स्कैन करें।</string>
+    <string name="coming_soon_desc_create_sign">अपना हस्तलिखित हस्ताक्षर बनाएँ या चुनें और ऑफ़लाइन PDF पेजों पर जोड़ें।</string>
+    <string name="coming_soon_desc_merge_pdf">कई PDF दस्तावेज़ों को अपने डिवाइस पर एक व्यवस्थित फ़ाइल में मिलाएँ।</string>
+    <string name="coming_soon_desc_split_pdf">PDF को अलग फ़ाइलों में विभाजित करें या चुने हुए पेज निकालें।</string>
+    <string name="coming_soon_desc_chat_pdf">स्पष्ट गोपनीयता सहमति के साथ हिंदी और अंग्रेज़ी में अपने PDF दस्तावेज़ों से प्रश्न पूछें।</string>
+    <string name="coming_soon_desc_ai_summary">हिंदी और अंग्रेज़ी में अपने दस्तावेज़ों का संक्षिप्त सारांश और मुख्य बिंदु प्राप्त करें।</string>
+    <string name="coming_soon_desc_edit_pdf">डिवाइस पर ही PDF में एनोटेट, हाइलाइट, पेज क्रम बदलें और संपादन करें।</string>
+    <string name="coming_soon_desc_compress">पठनीयता बनाए रखते हुए डिवाइस पर PDF का फ़ाइल आकार कम करें।</string>
+    <string name="coming_soon_desc_convert">भविष्य के अपडेट में अपने डिवाइस पर PDF को Word, Excel, PowerPoint या वेब पेज को PDF में बदलें।</string>
+
+    <!-- Stage 3a: Manage PDF Tools (Hindi) -->
+    <string name="home_more_tools_subtitle_stage3a">कंप्रेस, PDF से इमेज/TXT, टेक्स्ट से PDF, पेज टूल और व्यूअर</string>
+    <string name="tools_group_more_coming_soon">जल्द आ रहा है</string>
+    <string name="file_action_unlock_pdf">PDF अनलॉक करें</string>
+    <string name="file_action_rotate_pages">पेज घुमाएँ</string>
+    <string name="file_action_delete_pages">पेज हटाएँ</string>
+    <string name="file_action_reorder_pages">पेज क्रम बदलें</string>
+    <string name="file_action_extract_pages">पेज निकालें</string>
+
+    <string name="manage_pick_from_device">डिवाइस से PDF चुनें</string>
+    <string name="manage_pick_from_my_docs">फ़ाइलों से चुनें</string>
+    <string name="manage_my_docs_sheet_title">फ़ाइलों में से PDF चुनें</string>
+    <string name="manage_no_my_docs_pdfs">फ़ाइलों में अभी कोई PDF नहीं है। अपने डिवाइस से PDF चुनें।</string>
+    <string name="manage_output_filename_label">नई फ़ाइल का नाम</string>
+    <string name="manage_pages_count_format">%1$d पेज • %2$s</string>
+    <string name="manage_processing_progress">प्रोसेस हो रहा है %1$d / %2$d…</string>
+    <string name="manage_change_pdf">PDF बदलें</string>
+    <string name="manage_new_file_note">हमेशा नई PDF के रूप में सहेजा जाता है — आपकी मूल फ़ाइल कभी नहीं बदली जाती।</string>
+    <string name="manage_error_corrupted">यह PDF क्षतिग्रस्त या अपठनीय प्रतीत होता है।</string>
+    <string name="manage_error_password_protected">यह PDF पासवर्ड से सुरक्षित है। पहले \"PDF अनलॉक करें\" से अनलॉक करें।</string>
+    <string name="manage_error_low_storage">यह कार्य पूरा करने के लिए पर्याप्त खाली स्टोरेज स्थान नहीं है।</string>
+    <string name="manage_error_save_failed">नई PDF फ़ाइल सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="manage_error_read_failed">चयनित PDF फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="manage_error_cancelled">क्रिया रद्द कर दी गई।</string>
+    <string name="manage_error_empty_result">PDF में कम से कम एक पेज शेष रहना आवश्यक है।</string>
+
+    <!-- Merge PDF -->
+    <string name="merge_empty_title">कई PDF मर्ज करें</string>
+    <string name="merge_empty_body">अपने डिवाइस या फ़ाइलों से 2 या अधिक PDF चुनें, क्रम बदलने के लिए खींचें, और एक नई PDF में मिलाएँ।</string>
+    <string name="merge_add_pdfs">PDF जोड़ें</string>
+    <string name="merge_need_two_hint">मर्ज करने के लिए कम से कम 2 PDF चुनें (%1$d चुने गए)</string>
+    <string name="merge_reorder_hint">क्रम बदलने के लिए हैंडल खींचें या PDF कार्ड दबाकर रखें</string>
+    <string name="merge_action_button">%1$d PDF मर्ज करें</string>
+    <string name="merge_total_pages">कुल %1$d पेज</string>
+
+    <!-- Split PDF -->
+    <string name="split_empty_title">PDF दस्तावेज़ विभाजित करें</string>
+    <string name="split_empty_body">कस्टम पेज रेंज से विभाजित करने या हर पेज को अलग PDF फ़ाइल बनाने के लिए एक PDF चुनें।</string>
+    <string name="split_mode_range">पेज रेंज</string>
+    <string name="split_mode_single">एकल पेज</string>
+    <string name="split_range_label">पेज रेंज (जैसे 1-3, 5, 7-9)</string>
+    <string name="split_range_helper">कॉमा से अलग प्रत्येक रेंज फ़ाइलों में एक अलग PDF के रूप में सहेजी जाती है।</string>
+    <string name="split_range_invalid">1 से %1$d के बीच मान्य पेज संख्या दर्ज करें (जैसे 1-3, 4-5)।</string>
+    <string name="split_preset_first_half">पहला भाग</string>
+    <string name="split_preset_second_half">दूसरा भाग</string>
+    <string name="split_single_info">इससे फ़ाइलों में %1$d अलग-अलग एक-पेज PDF बनेंगे।</string>
+    <string name="split_action_button">PDF विभाजित करें</string>
+    <string name="split_multi_created_note">%1$d PDF फ़ाइलें बनाकर फ़ाइलों में सहेजी गईं।</string>
+
+    <!-- Page Tools: Rotate, Delete, Reorder, Extract -->
+    <string name="pages_empty_body_rotate">लाइव पेज थंबनेल के साथ पेजों को बाएँ या दाएँ घुमाने के लिए एक PDF चुनें।</string>
+    <string name="pages_empty_body_delete">नई PDF सहेजने से पहले हटाने योग्य पेज चुनने के लिए एक PDF चुनें।</string>
+    <string name="pages_empty_body_reorder">पेज का क्रम बदलने के लिए PDF चुनें और पेज थंबनेल ड्रैग-ड्रॉप करें।</string>
+    <string name="pages_empty_body_extract">नई PDF में निकालने के लिए पेज चुनने हेतु एक PDF चुनें।</string>
+    <string name="pages_rotate_all_left">सभी बाएँ</string>
+    <string name="pages_rotate_all_right">सभी दाएँ</string>
+    <string name="pages_reset_action">रीसेट</string>
+    <string name="pages_save_rotated">घुमाया हुआ PDF सहेजें</string>
+    <string name="pages_delete_selected_count">हटाने के लिए %1$d चुने • %2$d शेष</string>
+    <string name="pages_save_deleted">%1$d पेज हटाएँ</string>
+    <string name="pages_delete_select_hint">हटाने के लिए पेजों पर टैप करें</string>
+    <string name="pages_delete_none_selected">हटाने के लिए कम से कम 1 पेज चुनें।</string>
+    <string name="pages_reorder_hint">क्रम बदलने के लिए हैंडल खींचें या पेज कार्ड दबाकर रखें</string>
+    <string name="pages_save_reordered">नए क्रम में PDF सहेजें</string>
+    <string name="pages_extract_selected_count">%2$d में से %1$d पेज चुने गए</string>
+    <string name="pages_extract_select_hint">नई PDF में निकालने के लिए पेजों पर टैप करें</string>
+    <string name="pages_select_all">सभी चुनें</string>
+    <string name="pages_clear_selection">साफ़ करें</string>
+    <string name="pages_save_extracted">%1$d पेज निकालें</string>
+    <string name="pages_marked_deleted_badge">हटाएँ</string>
+    <string name="pages_original_page_label">मूल पेज %1$d</string>
+
+    <!-- Lock & Unlock PDF -->
+    <string name="locked_pdf_lock_a_pdf">PDF लॉक करें</string>
+    <string name="locked_pdf_unlock_from_device">डिवाइस से अनलॉक करें</string>
+    <string name="locked_pdf_list_header">लॉक किए गए PDF (%1$d)</string>
+    <string name="locked_pdf_empty_title">फ़ाइलों में कोई लॉक PDF नहीं</string>
+    <string name="locked_pdf_empty_body">किसी PDF को पासवर्ड से सुरक्षित करने के लिए \"PDF लॉक करें\" दबाएँ, या अपने डिवाइस से पासवर्ड-सुरक्षित PDF अनलॉक करें।</string>
+    <string name="locked_pdf_unlock_action">अनलॉक</string>
+    <string name="locked_pdf_badge">लॉक</string>
+    <string name="locked_pdf_already_encrypted">यह PDF पहले से ही पासवर्ड से सुरक्षित है।</string>
+    <string name="locked_pdf_not_encrypted">यह PDF पासवर्ड से सुरक्षित नहीं है।</string>
+    <string name="locked_pdf_unlock_subtitle">नई अनलॉक PDF सहेजने के लिए \"%1$s\" का पासवर्ड दर्ज करें।</string>
+    <string name="locked_pdf_set_subtitle">\"%1$s\" के लिए पासवर्ड सेट करें। मूल फ़ाइल को बदले बिना एक नया लॉक PDF सहेजा जाएगा।</string>
+    <string name="dialog_password_empty_error">पासवर्ड खाली नहीं हो सकता।</string>
+
+    <!-- Stage 3b: Compress PDF, PDF to Image, PDF to TXT, Text to PDF (Hindi) -->
+    <string name="tools_group_convert_compress">कंप्रेस और कन्वर्ट</string>
+    <string name="tools_group_manage_pages">पेज टूल और व्यूअर</string>
+    <string name="tool_pdf_to_image">PDF से इमेज</string>
+    <string name="file_action_compress_pdf">PDF कंप्रेस करें</string>
+    <string name="file_action_pdf_to_image">PDF से इमेज</string>
+    <string name="file_action_pdf_to_txt">PDF से TXT</string>
+    <string name="file_action_text_to_pdf">PDF में बदलें</string>
+
+    <string name="files_tab_txt">TXT</string>
+    <string name="success_txt_created_title">TXT फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_png_created_title">PNG फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_images_created_title">इमेज सफलतापूर्वक बन गईं!</string>
+
+    <string name="convert_error_oom">डिवाइस की मेमोरी के लिए पेज बहुत बड़ा है। कम गुणवत्ता या कम पेज चुनें।</string>
+    <string name="convert_error_empty_input">कृपया पहले टेक्स्ट दर्ज करें या कम से कम एक पेज चुनें।</string>
+    <string name="convert_error_save_failed">नई फ़ाइल सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="convert_error_read_failed">चयनित फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="convert_new_file_note">हमेशा फ़ाइलों में नई फ़ाइल के रूप में सहेजा जाता है — आपकी मूल फ़ाइल कभी नहीं बदली जाती।</string>
+
+    <!-- Compress PDF -->
+    <string name="compress_empty_title">PDF कंप्रेस करें</string>
+    <string name="compress_empty_body">उच्च, संतुलित या कम कंप्रेशन के साथ डिवाइस पर PDF का आकार कम करने के लिए PDF चुनें।</string>
+    <string name="compress_original_size_label">मूल आकार</string>
+    <string name="compress_new_size_label">नया आकार</string>
+    <string name="compress_saved_label">बचत</string>
+    <string name="compress_level_section_title">कंप्रेशन स्तर</string>
+    <string name="compress_level_high">उच्च कंप्रेशन</string>
+    <string name="compress_level_high_desc">सबसे छोटा फ़ाइल आकार। अधिकतम इमेज ऑप्टिमाइज़ेशन।</string>
+    <string name="compress_level_balanced">संतुलित कंप्रेशन</string>
+    <string name="compress_level_balanced_desc">अनुशंसित। स्पष्ट पठनीयता के साथ अच्छी बचत।</string>
+    <string name="compress_level_low">कम कंप्रेशन</string>
+    <string name="compress_level_low_desc">हल्के कंप्रेशन के साथ उच्चतम स्पष्टता।</string>
+    <string name="compress_recommended_badge">अनुशंसित</string>
+    <string name="compress_action_button">PDF कंप्रेस करें</string>
+    <string name="compress_success_subtitle">%1$s → %2$s (%3$d%% बचत)</string>
+    <string name="compress_unreduced_title">पहले से ही अनुकूलित (0%% बचत)</string>
+    <string name="compress_unreduced_body">इस स्तर पर इस PDF का आकार और कम नहीं किया जा सका (मूल: %1$s, सर्वोत्तम परिणाम: %2$s)। केवल टेक्स्ट या पहले से कंप्रेस की गई PDF अक्सर और छोटी नहीं होतीं।</string>
+    <string name="compress_try_higher_button">उच्च कंप्रेशन आज़माएँ</string>
+    <string name="compress_save_copy_anyway">फिर भी कॉपी सहेजें</string>
+    <string name="compress_unreduced_copy_note">नई कॉपी के रूप में सहेजा गया (%1$s — 0%% आकार में कमी)।</string>
+
+    <!-- PDF to Image -->
+    <string name="pdf_to_img_empty_title">PDF से इमेज</string>
+    <string name="pdf_to_img_empty_body">PDF के सभी या चुने हुए पेजों को स्पष्ट JPG या PNG इमेज में बदलें और फ़ाइलों में सहेजें।</string>
+    <string name="pdf_to_img_pages_mode_label">बदलने के लिए पेज</string>
+    <string name="pdf_to_img_mode_all">सभी पेज (%1$d)</string>
+    <string name="pdf_to_img_mode_selected">चुने हुए पेज</string>
+    <string name="pdf_to_img_format_label">इमेज फ़ॉर्मेट</string>
+    <string name="pdf_to_img_format_jpg">JPG</string>
+    <string name="pdf_to_img_format_png">PNG</string>
+    <string name="pdf_to_img_quality_label">इमेज गुणवत्ता</string>
+    <string name="pdf_to_img_quality_high">उच्च</string>
+    <string name="pdf_to_img_quality_medium">संतुलित</string>
+    <string name="pdf_to_img_quality_standard">कॉम्पैक्ट</string>
+    <string name="pdf_to_img_png_note">PNG लॉसलेस होता है; गुणवत्ता पेज रेंडर रिज़ॉल्यूशन नियंत्रित करती है।</string>
+    <string name="pdf_to_img_select_hint">शामिल करने के लिए पेज थंबनेल पर टैप करें (%1$d चुने गए)</string>
+    <string name="pdf_to_img_action_button">%1$d पेज को %2$s में बदलें</string>
+    <string name="pdf_to_img_multi_note">%1$d %2$s इमेज फ़ाइलों में सहेजी गईं।</string>
+
+    <!-- PDF to TXT -->
+    <string name="pdf_to_txt_empty_title">PDF से TXT</string>
+    <string name="pdf_to_txt_empty_body">PDF के टेक्स्ट लेयर से सीधे टेक्स्ट निकालें। स्कैन किए गए PDF के लिए एक टैप में हिंदी/अंग्रेज़ी OCR चलाएँ।</string>
+    <string name="pdf_to_txt_scanned_title">स्कैन किया गया PDF मिला (कोई टेक्स्ट लेयर नहीं)</string>
+    <string name="pdf_to_txt_scanned_body">इस %1$d-पेज PDF में कोई टेक्स्ट लेयर नहीं मिली, संभवतः यह स्कैन या इमेज आधारित है। टेक्स्ट निकालने के लिए हमारा ऑफ़लाइन हिंदी / अंग्रेज़ी OCR चलाएँ।</string>
+    <string name="pdf_to_txt_run_ocr_button">हिंदी / अंग्रेज़ी OCR चलाएँ</string>
+    <string name="pdf_to_txt_partial_scanned_note">%1$d पेज में टेक्स्ट लेयर नहीं थी। स्कैन किए गए पेज पढ़ने के लिए आप OCR भी चला सकते हैं।</string>
+    <string name="pdf_to_txt_extracted_stats">%1$d पेज • %2$d शब्द</string>
+    <string name="pdf_to_txt_preview_label">निकाला गया टेक्स्ट</string>
+    <string name="pdf_to_txt_save_button">TXT के रूप में सहेजें</string>
+    <string name="pdf_to_txt_copy_button">टेक्स्ट कॉपी करें</string>
+
+    <!-- Text to PDF -->
+    <string name="text_to_pdf_title">टेक्स्ट से PDF</string>
+    <string name="text_to_pdf_open_txt_device">.TXT खोलें</string>
+    <string name="text_to_pdf_pick_txt_files">फ़ाइलों से</string>
+    <string name="text_to_pdf_clear_button">साफ़ करें</string>
+    <string name="text_to_pdf_input_hint">यहाँ टेक्स्ट लिखें या पेस्ट करें…\nहिंदी (देवनागरी) और English दोनों सही से रेंडर होते हैं।</string>
+    <string name="text_to_pdf_devanagari_ready">अंग्रेज़ी और हिंदी (देवनागरी) समर्थित</string>
+    <string name="text_to_pdf_char_word_count">%1$d शब्द • %2$d अक्षर</string>
+    <string name="text_to_pdf_imported_chip">लोड किया गया: %1$s</string>
+    <string name="text_to_pdf_font_size_label">फ़ॉन्ट आकार</string>
+    <string name="text_to_pdf_page_size_label">पेज आकार</string>
+    <string name="text_to_pdf_page_a4">A4</string>
+    <string name="text_to_pdf_page_letter">Letter</string>
+    <string name="text_to_pdf_action_button">PDF बनाएँ</string>
+    <string name="text_to_pdf_pages_created_note">%1$d-पेज PDF बनाकर फ़ाइलों में सहेजा गया।</string>
+    <string name="text_to_pdf_my_docs_txt_title">फ़ाइलों में से .TXT चुनें</string>
+    <string name="text_to_pdf_no_my_docs_txt">फ़ाइलों में अभी कोई .TXT फ़ाइल नहीं है। डिवाइस से .TXT खोलें या सीधे टेक्स्ट लिखें।</string>
+
+    <!-- Image Viewer -->
+    <string name="image_viewer_title">इमेज व्यूअर</string>
+    <string name="image_viewer_page_counter">%1$d / %2$d</string>
+    <string name="image_viewer_extract_ocr">टेक्स्ट निकालें (OCR)</string>
+    <string name="image_viewer_load_error">यह इमेज प्रदर्शित नहीं की जा सकी।</string>
+
+    <!-- Stage 3c: Additional Tools & Basic Office Conversions (Hindi) -->
+    <string name="home_more_tools_subtitle_stage3c">वॉटरमार्क, पेज नंबर, हेडर/फ़ुटर, इमेज निकालें, प्रिंट, Word/Excel/PPT</string>
+    <string name="tools_group_additional_tools">अतिरिक्त PDF टूल</string>
+    <string name="tools_group_basic_office">बेसिक ऑफ़िस कन्वर्ज़न</string>
+    <string name="files_tab_office">ऑफ़िस</string>
+
+    <string name="tool_watermark_pdf">वॉटरमार्क</string>
+    <string name="tool_pdf_to_word">PDF से Word</string>
+    <string name="tool_pdf_to_excel">PDF से Excel</string>
+    <string name="tool_pdf_to_ppt">PDF से PPT</string>
+
+    <string name="file_action_watermark">वॉटरमार्क जोड़ें</string>
+    <string name="file_action_page_numbers">पेज नंबर जोड़ें</string>
+    <string name="file_action_header_footer">हेडर और फ़ुटर</string>
+    <string name="file_action_extract_images">इमेज निकालें</string>
+    <string name="file_action_long_image">लॉन्ग इमेज के रूप में शेयर करें</string>
+    <string name="file_action_print_pdf">PDF प्रिंट करें</string>
+    <string name="file_action_pdf_to_word">PDF से Word (.docx)</string>
+    <string name="file_action_pdf_to_excel">PDF से Excel (.xlsx)</string>
+    <string name="file_action_pdf_to_ppt">PDF से PowerPoint (.pptx)</string>
+
+    <!-- Stage 3c Success & Error Messages (Hindi) -->
+    <string name="success_docx_created_title">Word फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_xlsx_created_title">Excel फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_pptx_created_title">PowerPoint फ़ाइल सफलतापूर्वक बन गई!</string>
+    <string name="success_long_image_created_title">लॉन्ग इमेज सफलतापूर्वक बन गई!</string>
+    <string name="office_open_chooser_title">इसके साथ खोलें</string>
+    <string name="office_open_no_app">इस फ़ाइल प्रकार को खोलने के लिए कोई ऐप इंस्टॉल नहीं है। भेजने के लिए शेयर या मेल का उपयोग करें।</string>
+    <string name="stage3c_ocr_progress">डिवाइस पर OCR चल रहा है (%1$d / %2$d)…</string>
+    <string name="stage3c_error_no_images">इस PDF में कोई एम्बेडेड इमेज नहीं मिली।</string>
+    <string name="stage3c_error_no_text">इस PDF से कोई टेक्स्ट नहीं निकाला जा सका।</string>
+    <string name="stage3c_error_page_limit">मेमोरी सुरक्षा के लिए लॉन्ग इमेज एक बार में अधिकतम %1$d पेजों का समर्थन करता है।</string>
+    <string name="stage3c_error_invalid_pages">कृपया कम से कम एक पेज चुनें।</string>
+
+    <!-- Watermark (Hindi) -->
+    <string name="watermark_empty_title">PDF में वॉटरमार्क जोड़ें</string>
+    <string name="watermark_empty_body">आकार, रंग, पारदर्शिता, स्थान और चुने हुए पेजों के नियंत्रण के साथ कस्टम टेक्स्ट या इमेज वॉटरमार्क जोड़ें।</string>
+    <string name="watermark_tab_text">टेक्स्ट</string>
+    <string name="watermark_tab_image">इमेज</string>
+    <string name="watermark_text_label">वॉटरमार्क टेक्स्ट</string>
+    <string name="watermark_text_hint">जैसे CONFIDENTIAL, गोपनीय, या आपका नाम</string>
+    <string name="watermark_size_label">टेक्स्ट आकार (%1$d pt)</string>
+    <string name="watermark_color_label">रंग</string>
+    <string name="watermark_opacity_label">पारदर्शिता (%1$d%%)</string>
+    <string name="watermark_position_label">स्थान</string>
+    <string name="watermark_pos_diagonal">तिरछा</string>
+    <string name="watermark_pos_center">मध्य</string>
+    <string name="watermark_pos_top_left">ऊपर बाएँ</string>
+    <string name="watermark_pos_top_right">ऊपर दाएँ</string>
+    <string name="watermark_pos_bottom_left">नीचे बाएँ</string>
+    <string name="watermark_pos_bottom_right">नीचे दाएँ</string>
+    <string name="watermark_pos_tile">टाइल</string>
+    <string name="watermark_pick_image">वॉटरमार्क इमेज चुनें</string>
+    <string name="watermark_change_image">इमेज बदलें</string>
+    <string name="watermark_image_selected">वॉटरमार्क इमेज चुनी गई</string>
+    <string name="watermark_image_scale_label">इमेज आकार</string>
+    <string name="watermark_scale_small">छोटा</string>
+    <string name="watermark_scale_medium">मध्यम</string>
+    <string name="watermark_scale_large">बड़ा</string>
+    <string name="watermark_pages_label">लागू करें</string>
+    <string name="watermark_pages_all">सभी पेज (%1$d)</string>
+    <string name="watermark_pages_selected">चुने हुए पेज</string>
+    <string name="watermark_pages_selected_hint">वॉटरमार्क लगाने के लिए पेजों पर टैप करें (%1$d चुने गए)</string>
+    <string name="watermark_preview_label">लाइव पूर्वावलोकन</string>
+    <string name="watermark_action_button">वॉटरमार्क लागू करें</string>
+    <string name="watermark_success_note">%1$d पेज पर वॉटरमार्क लगाकर फ़ाइलों में सहेजा गया।</string>
+
+    <!-- Page Numbers (Hindi) -->
+    <string name="page_numbers_empty_title">पेज नंबर जोड़ें</string>
+    <string name="page_numbers_empty_body">मूल फ़ाइल को बदले बिना अपने PDF के सभी पेजों पर साफ और कस्टमाइज़ करने योग्य पेज नंबर जोड़ें।</string>
+    <string name="page_numbers_position_label">स्थान</string>
+    <string name="page_numbers_pos_tl">ऊपर बाएँ</string>
+    <string name="page_numbers_pos_tc">ऊपर मध्य</string>
+    <string name="page_numbers_pos_tr">ऊपर दाएँ</string>
+    <string name="page_numbers_pos_bl">नीचे बाएँ</string>
+    <string name="page_numbers_pos_bc">नीचे मध्य</string>
+    <string name="page_numbers_pos_br">नीचे दाएँ</string>
+    <string name="page_numbers_start_label">प्रारंभिक संख्या</string>
+    <string name="page_numbers_format_label">नंबर फ़ॉर्मेट</string>
+    <string name="page_numbers_font_size_label">फ़ॉन्ट आकार</string>
+    <string name="page_numbers_of_word">का</string>
+    <string name="page_numbers_action_button">पेज नंबर जोड़ें</string>
+    <string name="page_numbers_success_note">%1$d पेज पर पेज नंबर जोड़कर फ़ाइलों में सहेजा गया।</string>
+    <string name="stamp_size_small">छोटा</string>
+    <string name="stamp_size_normal">सामान्य</string>
+    <string name="stamp_size_large">बड़ा</string>
+
+    <!-- Header & Footer (Hindi) -->
+    <string name="header_footer_empty_title">हेडर और फ़ुटर जोड़ें</string>
+    <string name="header_footer_empty_body">अपने PDF के हर पेज पर कस्टम हेडर और/या फ़ुटर टेक्स्ट जोड़ें। अंग्रेज़ी और हिंदी दोनों समर्थित हैं।</string>
+    <string name="header_footer_header_label">हेडर टेक्स्ट (वैकल्पिक)</string>
+    <string name="header_footer_header_hint">जैसे कंपनी का नाम या दस्तावेज़ शीर्षक</string>
+    <string name="header_footer_footer_label">फ़ुटर टेक्स्ट (वैकल्पिक)</string>
+    <string name="header_footer_footer_hint">जैसे निजी एवं गोपनीय</string>
+    <string name="header_footer_header_align">हेडर संरेखण</string>
+    <string name="header_footer_footer_align">फ़ुटर संरेखण</string>
+    <string name="align_left">बाएँ</string>
+    <string name="align_center">मध्य</string>
+    <string name="align_right">दाएँ</string>
+    <string name="header_footer_action_button">हेडर और फ़ुटर लागू करें</string>
+    <string name="header_footer_success_note">%1$d पेज पर हेडर और फ़ुटर लगाकर फ़ाइलों में सहेजा गया।</string>
+
+    <!-- Extract Images (Hindi) -->
+    <string name="extract_images_empty_title">एम्बेडेड इमेज निकालें</string>
+    <string name="extract_images_empty_body">PDF के अंदर मौजूद मूल इमेज खोजें और सीधे फ़ाइलों (JPEG/PNG) में सहेजें।</string>
+    <string name="extract_images_info_body">यह इस PDF के हर पेज को स्कैन करता है और एम्बेडेड फ़ोटो या ग्राफ़िक्स को अलग इमेज फ़ाइलों के रूप में सहेजता है।</string>
+    <string name="extract_images_action_button">इमेज निकालें</string>
+    <string name="extract_images_success_note">%1$d एम्बेडेड इमेज फ़ाइलों में सहेजी गईं।</string>
+    <string name="extract_images_none_title">कोई एम्बेडेड इमेज नहीं मिली</string>
+    <string name="extract_images_none_body">इस PDF में निकालने योग्य एम्बेडेड इमेज नहीं हैं (इसमें केवल वेक्टर टेक्स्ट या ड्रॉइंग हो सकती हैं)। पूरे पेजों को इमेज के रूप में सहेजने के लिए \"PDF से इमेज\" का उपयोग करें।</string>
+
+    <!-- Share as Long Image (Hindi) -->
+    <string name="long_image_empty_title">लॉन्ग इमेज के रूप में शेयर करें</string>
+    <string name="long_image_empty_body">कई PDF पेजों को ऊपर से नीचे एक लंबी स्क्रॉल करने योग्य इमेज में जोड़ें और सहेजें या शेयर करें।</string>
+    <string name="long_image_limit_warning_title">पेज सीमा: अधिकतम %1$d पेज</string>
+    <string name="long_image_limit_warning_body">इस PDF में %1$d पेज हैं। स्पष्ट गुणवत्ता बनाए रखने और मेमोरी त्रुटियों से बचने के लिए लॉन्ग इमेज एक बार में अधिकतम %2$d पेजों का समर्थन करता है। नीचे अधिकतम %2$d पेजों की रेंज चुनें, या सभी पेजों के लिए \"PDF से इमेज\" का उपयोग करें।</string>
+    <string name="long_image_range_label">जोड़ने के लिए पेज (%1$d चुने गए / अधिकतम %2$d)</string>
+    <string name="long_image_from_page">प्रारंभ पेज</string>
+    <string name="long_image_to_page">अंतिम पेज</string>
+    <string name="long_image_range_exceeded">चुने गए %1$d पेज %2$d पेजों की सुरक्षित सीमा से अधिक हैं। जारी रखने के लिए पेज रेंज कम करें।</string>
+    <string name="long_image_action_button">लॉन्ग इमेज बनाएँ (%1$d पेज)</string>
+    <string name="long_image_success_note">%1$d पेजों को एक लॉन्ग इमेज में जोड़कर फ़ाइलों में सहेजा गया।</string>
+
+    <!-- Print PDF (Hindi) -->
+    <string name="print_pdf_empty_title">PDF प्रिंट करें</string>
+    <string name="print_pdf_empty_body">एंड्रॉइड प्रिंट सर्विस के माध्यम से प्रिंट करने के लिए अपने डिवाइस या फ़ाइलों से कोई भी PDF चुनें।</string>
+    <string name="print_pdf_ready_note">आपके डिवाइस प्रिंटर या प्रिंट सर्विस पर भेजने के लिए तैयार। आपकी मूल फ़ाइल में कोई बदलाव नहीं होता।</string>
+    <string name="print_pdf_action_button">PDF प्रिंट करें</string>
+
+    <!-- Basic Office Conversions (Word / Excel / PPT) (Hindi) -->
+    <string name="office_basic_warning_title">बेसिक टेक्स्ट कन्वर्ज़न</string>
+    <string name="office_basic_warning_body">बेसिक कन्वर्ज़न। लेआउट, टेबल और इमेज सुरक्षित नहीं रह सकते।</string>
+    <string name="office_word_empty_title">PDF से Word (.docx)</string>
+    <string name="office_word_empty_body">PDF के टेक्स्ट लेयर (या स्कैन पेजों पर ऑफ़लाइन OCR) को .docx Word दस्तावेज़ में सरल पैराग्राफ़ के रूप में बदलें।</string>
+    <string name="office_excel_empty_title">PDF से Excel (.xlsx)</string>
+    <string name="office_excel_empty_body">PDF से टेक्स्ट पंक्तियाँ और पहचाने जा सकने वाले कॉलम निकालकर सरल .xlsx स्प्रेडशीट बनाएँ।</string>
+    <string name="office_ppt_empty_title">PDF से PowerPoint (.pptx)</string>
+    <string name="office_ppt_empty_body">PDF के प्रत्येक पेज के टेक्स्ट के साथ एक .pptx स्लाइड बनाएँ।</string>
+    <string name="office_ocr_fallback_title">स्कैन PDF होने पर हिंदी / अंग्रेज़ी OCR उपयोग करें</string>
+    <string name="office_ocr_fallback_desc">यदि PDF में टेक्स्ट लेयर नहीं है, तो स्कैन किए गए पेज पढ़ने के लिए स्वतः ऑफ़लाइन OCR चलाएँ।</string>
+    <string name="office_ocr_language_label">OCR भाषा (स्कैन किए गए PDF के लिए)</string>
+    <string name="office_action_word">Word (.docx) में बदलें</string>
+    <string name="office_action_excel">Excel (.xlsx) में बदलें</string>
+    <string name="office_action_ppt">PowerPoint (.pptx) में बदलें</string>
+    <string name="office_success_note_text_layer">टेक्स्ट लेयर से %1$d पेज बदलकर फ़ाइलों में सहेजे गए।</string>
+    <string name="office_success_note_ocr">ऑफ़लाइन OCR से %1$d स्कैन पेज बदलकर फ़ाइलों में सहेजे गए।</string>
+    <string name="office_slide_prefix">पेज</string>
+
+    <!-- Stage 4a: PDF Editor (Edit & Annotate) (Hindi) -->
+    <string name="home_more_tools_subtitle_stage4a">PDF संपादित करें, एनोटेट, वॉटरमार्क, पेज नंबर, कंप्रेस और कन्वर्ट</string>
+    <string name="tools_group_edit_annotate">संपादन और एनोटेट</string>
+    <string name="file_action_edit_pdf">PDF संपादित करें</string>
+    <string name="viewer_action_edit_pdf">PDF संपादित करें</string>
+
+    <string name="editor_empty_title">PDF संपादित और एनोटेट करें</string>
+    <string name="editor_empty_body">टेक्स्ट, ओवरले संपादन, इमेज, आकृतियाँ, हाइलाइट, ड्रॉइंग और टिप्पणी जोड़ने के लिए अपने डिवाइस या फ़ाइलों से कोई PDF चुनें। आपकी मूल फ़ाइल कभी ओवरराइट नहीं होती।</string>
+    <string name="editor_autosave_saved_badge">ऑटो-सेव्ड</string>
+
+    <string name="editor_action_undo">पूर्ववत करें</string>
+    <string name="editor_action_redo">पुनः करें</string>
+    <string name="editor_action_save">सहेजें</string>
+    <string name="editor_action_apply">लागू करें</string>
+    <string name="editor_action_delete_selected">हटाएँ</string>
+    <string name="editor_action_edit_content">बदलें</string>
+    <string name="editor_action_rotate">घुमाएँ</string>
+    <string name="editor_action_rotate_left">-15° घुमाएँ</string>
+    <string name="editor_action_rotate_right">+15° घुमाएँ</string>
+    <string name="editor_action_resize">आकार बदलें</string>
+    <string name="editor_action_place_center">मध्य में रखें</string>
+    <string name="editor_action_view_note">नोट देखें</string>
+    <string name="editor_action_save_as_new_pdf">नए PDF के रूप में सहेजें</string>
+
+    <string name="editor_tab_edit">संपादित</string>
+    <string name="editor_tab_page">पेज</string>
+    <string name="editor_tab_annotate">एनोटेट</string>
+    <string name="editor_tab_sign">हस्ताक्षर</string>
+    <string name="editor_tab_export">एक्सपोर्ट</string>
+
+    <string name="editor_tool_select">चुनें</string>
+    <string name="editor_tool_add_text">टेक्स्ट जोड़ें</string>
+    <string name="editor_tool_edit_text">टेक्स्ट संपादित</string>
+    <string name="editor_tool_image">इमेज</string>
+    <string name="editor_tool_highlight">हाइलाइट</string>
+    <string name="editor_tool_underline">अंडरलाइन</string>
+    <string name="editor_tool_strikethrough">स्ट्राइक</string>
+    <string name="editor_tool_draw">ड्रॉ करें</string>
+    <string name="editor_tool_eraser">इरेज़र</string>
+    <string name="editor_tool_comment">टिप्पणी</string>
+
+    <string name="editor_shape_arrow">तीर</string>
+    <string name="editor_shape_rect">आयत</string>
+    <string name="editor_shape_circle">वृत्त</string>
+    <string name="editor_shape_line">रेखा</string>
+
+    <string name="editor_edit_text_overlay_note">संपादन मूल टेक्स्ट के ऊपर रखे जाते हैं। मूल टेक्स्ट कवर के नीचे फ़ाइल में ही रहता है।</string>
+    <string name="editor_hint_tap_add_text">टेक्स्ट बॉक्स रखने के लिए पेज पर कहीं भी टैप करें (अंग्रेज़ी और हिंदी समर्थित)।</string>
+    <string name="editor_hint_tap_overlay_text">PDF में मौजूद टेक्स्ट को पहचानने और संपादित करने के लिए सीधे उस पर टैप करें (अंग्रेज़ी और हिंदी)।</string>
+    <string name="editor_detecting_text">टैप किए गए स्थान पर टेक्स्ट पहचाना जा रहा है…</string>
+    <string name="editor_no_text_at_tap_title">यहाँ कोई टेक्स्ट नहीं मिला</string>
+    <string name="editor_no_text_at_tap_body">इस स्थान पर कोई संपादन योग्य टेक्स्ट नहीं मिला। क्या आप इसके बजाय \"टेक्स्ट जोड़ें\" से नया टेक्स्ट रखना चाहते हैं?</string>
+    <string name="editor_hint_eraser">फ़्रीहैंड स्ट्रोक मिटाने के लिए उनके ऊपर उँगली खींचें।</string>
+    <string name="editor_hint_tap_comment">टिप्पणी पिन जोड़ने के लिए पेज पर कहीं भी टैप करें।</string>
+    <string name="editor_hint_select_annotation">चुनने, खिसकाने या हटाने के लिए किसी भी हाइलाइट, ड्रॉइंग, टिप्पणी या संपादन पर टैप करें।</string>
+    <string name="editor_selected_image_label">चुनी गई इमेज</string>
+    <string name="editor_selected_object_hint">खिसकाने के लिए खींचें, आकार बदलने के लिए कोना खींचें या हैंडल पर टैप करें।</string>
+    <string name="editor_selected_annotation_hint">समायोजित करने के लिए खींचें या हटाने के लिए \"हटाएँ\" पर टैप करें।</string>
+
+    <string name="editor_label_thickness">मोटाई</string>
+    <string name="editor_label_pen_size">पेन आकार</string>
+    <string name="editor_label_font_family">फ़ॉन्ट शैली</string>
+    <string name="editor_label_font_size">फ़ॉन्ट आकार</string>
+    <string name="editor_label_text_color">टेक्स्ट रंग</string>
+    <string name="editor_label_text_bg">टेक्स्ट पृष्ठभूमि</string>
+    <string name="editor_label_cover_color">कवर पृष्ठभूमि (नीचे का मूल टेक्स्ट छिपाती है)</string>
+
+    <string name="editor_font_sans">सैन्स</string>
+    <string name="editor_font_serif">सेरिफ़</string>
+    <string name="editor_font_mono">मोनो</string>
+    <string name="editor_bg_none">कोई नहीं</string>
+    <string name="editor_style_bold">बोल्ड</string>
+    <string name="editor_style_italic">इटैलिक</string>
+
+    <string name="editor_dialog_add_text_title">टेक्स्ट जोड़ें</string>
+    <string name="editor_dialog_update_text_title">टेक्स्ट अपडेट करें</string>
+    <string name="editor_dialog_edit_text_title">टेक्स्ट संपादित करें (ओवरले)</string>
+    <string name="editor_text_input_hint">अंग्रेज़ी या हिंदी टेक्स्ट लिखें…</string>
+
+    <string name="editor_comment_add_title">टिप्पणी नोट जोड़ें</string>
+    <string name="editor_comment_view_title">टिप्पणी नोट</string>
+    <string name="editor_comment_input_hint">इस पेज के लिए नोट या रिमाइंडर लिखें…</string>
+    <string name="editor_comment_pin_color">पिन रंग</string>
+    <string name="editor_notes_count_chip">नोट्स (%1$d)</string>
+    <string name="editor_notes_sheet_title">सभी टिप्पणी नोट्स (%1$d)</string>
+    <string name="editor_notes_empty">अभी कोई टिप्पणी नहीं जोड़ी गई है। नोट जोड़ने के लिए \"टिप्पणी\" चुनें और किसी भी पेज पर टैप करें।</string>
+
+    <string name="editor_preview_title">प्रीव्यू और नए PDF के रूप में सहेजें</string>
+    <string name="editor_export_baking_honest_note">स्पष्ट एक्सपोर्ट सूचना: आपका मूल PDF कभी नहीं बदला जाता। नए PDF में अंग्रेज़ी/लैटिन टेक्स्ट चयन योग्य PDF टेक्स्ट के रूप में लिखा जाता है; हिंदी/देवनागरी टेक्स्ट, इमेज, आकृतियाँ, हाइलाइट और ड्रॉइंग पेज पर विज़ुअल ओवरले/वेक्टर के रूप में बेक हो जाते हैं और बाद में दोबारा चुने नहीं जा सकते। टेक्स्ट संपादन ओवरले नीचे के मूल टेक्स्ट को केवल दृश्य रूप से ढँकते हैं। टिप्पणियाँ दृश्य पिन बैज के साथ PDF नोट एनोटेशन के रूप में सहेजी जाती हैं।</string>
+    <string name="editor_output_filename_label">नए PDF का नाम</string>
+
+    <string name="editor_recover_draft_title">असहेजा संपादन ड्राफ़्ट मिला</string>
+    <string name="editor_recover_draft_body">क्या “%1$s” के पिछले संपादन पुनर्प्राप्त करें (%2$d आइटम, अंतिम ऑटो-सेव %3$s)?</string>
+    <string name="editor_recover_resume">ड्राफ़्ट पुनर्प्राप्त करें</string>
+    <string name="editor_recover_discard">हटाएँ</string>
+
+    <string name="editor_exit_title">एडिटर छोड़ें?</string>
+    <string name="editor_exit_body">आपके संपादन स्थानीय रूप से ऑटो-सेव हैं ताकि अगली बार आप उन्हें पुनर्प्राप्त कर सकें, या आप अभी यह ड्राफ़्ट हटा सकते हैं।</string>
+    <string name="editor_exit_keep_draft">ड्राफ़्ट रखें और बाहर निकलें</string>
+    <string name="editor_exit_discard">ड्राफ़्ट हटाएँ</string>
+
+    <string name="editor_saving_progress">संपादित PDF सहेजा जा रहा है (पेज %1$d / %2$d)…</string>
+    <string name="editor_saved_success_note">%2$d पेज पर %1$d संपादन फ़ाइलों में नए PDF के रूप में सहेजे गए।</string>
+    <string name="editor_error_image_read">चुनी गई इमेज पढ़ी नहीं जा सकी।</string>
+    <string name="editor_draft_recovered_snackbar">पिछला संपादन ड्राफ़्ट पुनर्प्राप्त किया गया।</string>
+    <string name="editor_draft_autosaved_snackbar">संपादन ड्राफ़्ट स्थानीय रूप से ऑटो-सेव किया गया।</string>
+
+    <!-- सामान्य क्रियाएँ (Hindi) -->
+    <string name="action_back">वापस</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_rename">नाम बदलें</string>
+    <string name="action_delete">हटाएँ</string>
+
+    <!-- आईडी कार्ड कैमरा सहायक (Hindi) -->
+    <string name="scan_action_crop">क्रॉप</string>
+    <string name="scan_action_rotate">घुमाएँ</string>
+    <string name="scan_action_retake">फिर से लें</string>
+    <string name="scan_action_torch">फ़्लैशलाइट</string>
+    <string name="scan_camera_unavailable_title">कैमरा उपलब्ध नहीं</string>
+    <string name="scan_permission_title">कैमरा अनुमति आवश्यक है</string>
+    <string name="scan_permission_rationale">अपने आईडी कार्ड का अगला और पिछला हिस्सा इसी डिवाइस पर स्कैन करने के लिए कैमरा अनुमति दें।</string>
+    <string name="scan_permission_allow">कैमरा अनुमति दें</string>
+    <string name="scan_permission_open_settings">सेटिंग्स खोलें</string>
+
+    <!-- Stage 4b: हस्ताक्षर बनाएँ (Create Sign) (Hindi) -->
+    <string name="sign_create_new">हस्ताक्षर बनाएँ</string>
+    <string name="sign_local_only_note">केवल इसी डिवाइस पर स्थानीय रूप से सहेजा जाता है। पारदर्शी पृष्ठभूमि PNG किसी भी PDF पर लगाने के लिए तैयार।</string>
+    <string name="sign_tab_draw">ड्रॉ करें</string>
+    <string name="sign_tab_type">टाइप करें</string>
+    <string name="sign_tab_image">इमेज से</string>
+    <string name="sign_empty_title">अभी कोई सहेजा हस्ताक्षर नहीं</string>
+    <string name="sign_empty_body">पारदर्शी पृष्ठभूमि के साथ हस्ताक्षर ड्रॉ करें, टाइप करें या इमेज चुनें। PDF एडिटर में कभी भी इसका पुनः उपयोग करें।</string>
+    <string name="sign_saved_count">सहेजे गए हस्ताक्षर (%1$d)</string>
+    <string name="sign_save_signature">हस्ताक्षर सहेजें</string>
+    <string name="sign_rename_title">हस्ताक्षर का नाम बदलें</string>
+    <string name="sign_name_label">हस्ताक्षर का नाम</string>
+    <string name="sign_name_optional_label">हस्ताक्षर का नाम (वैकल्पिक)</string>
+    <string name="sign_delete_title">हस्ताक्षर हटाएँ?</string>
+    <string name="sign_delete_body">क्या “%1$s” को इस डिवाइस से स्थायी रूप से हटा दें?</string>
+    <string name="sign_draw_hint">अपनी उँगली से यहाँ हस्ताक्षर करें</string>
+    <string name="sign_clear_pad">साफ़ करें</string>
+    <string name="sign_type_input_label">अपना नाम लिखें</string>
+    <string name="sign_type_input_hint">जैसे Aarav Sharma / आरव शर्मा</string>
+    <string name="sign_type_preview_placeholder">आपके हस्ताक्षर का पूर्वावलोकन यहाँ दिखेगा</string>
+    <string name="sign_style_classic_script">क्लासिक स्क्रिप्ट</string>
+    <string name="sign_style_elegant_cursive">सुंदर कर्सिव</string>
+    <string name="sign_style_formal_serif">औपचारिक सेरिफ़</string>
+    <string name="sign_style_modern_clean">आधुनिक सरल</string>
+    <string name="sign_pick_image_button">गैलरी से हस्ताक्षर इमेज चुनें</string>
+    <string name="sign_image_placeholder">सादे कागज़ पर अपने हस्ताक्षर की फ़ोटो चुनें</string>
+    <string name="sign_remove_bg_toggle">हल्की पृष्ठभूमि हटाएँ</string>
+    <string name="sign_remove_bg_hint">सफ़ेद/कागज़ की पृष्ठभूमि को स्वतः पारदर्शी बनाता है।</string>
+    <string name="sign_bg_sensitivity">पृष्ठभूमि हटाने की संवेदनशीलता</string>
+    <string name="sign_saved_snackbar">हस्ताक्षर स्थानीय रूप से सहेजा गया।</string>
+    <string name="sign_deleted_snackbar">हस्ताक्षर हटाया गया।</string>
+    <string name="sign_error_empty">कृपया पहले हस्ताक्षर ड्रॉ करें, टाइप करें या इमेज चुनें।</string>
+
+    <!-- Stage 4b: आईडी कार्ड (ID Card) (Hindi) -->
+    <string name="id_card_privacy_note">केवल इसी डिवाइस पर सहेजा जाता है।</string>
+    <string name="id_card_front_label">आगे का हिस्सा</string>
+    <string name="id_card_back_label">पीछे का हिस्सा</string>
+    <string name="id_card_swap_sides">आगे और पीछे बदलें</string>
+    <string name="id_card_a4_preview_title">A4 पेज लेआउट पूर्वावलोकन</string>
+    <string name="id_card_full_preview">पूरा पूर्वावलोकन</string>
+    <string name="id_card_save_a4_pdf">A4 PDF सहेजें</string>
+    <string name="id_card_building_pdf">A4 आईडी कार्ड PDF बनाया जा रहा है…</string>
+    <string name="id_card_processing_image">आईडी कार्ड इमेज प्रोसेस हो रही है…</string>
+    <string name="id_card_saved_subtitle">आगे और पीछे दोनों एक ही A4 पेज पर सहेजे गए। केवल इसी डिवाइस पर सहेजा जाता है।</string>
+    <string name="id_card_scan_button">स्कैन</string>
+    <string name="id_card_gallery_button">गैलरी</string>
+    <string name="id_card_scan_front_title">आईडी का अगला हिस्सा स्कैन करें</string>
+    <string name="id_card_scan_back_title">आईडी का पिछला हिस्सा स्कैन करें</string>
+    <string name="id_card_camera_hint">आईडी कार्ड को हरे फ़्रेम के अंदर रखें</string>
+    <string name="id_card_error_missing_sides">सहेजने से पहले कृपया आगे और पीछे दोनों हिस्से जोड़ें।</string>
+
+    <!-- Stage 4b: एडिटर हस्ताक्षर टैब (Hindi) -->
+    <string name="editor_sign_hint">इस PDF पर हस्ताक्षर, दिनांक/समय स्टैम्प, रबर स्टैम्प या वॉटरमार्क जोड़ें।</string>
+    <string name="editor_sign_selected_signature_label">चुना गया हस्ताक्षर</string>
+    <string name="editor_sign_tool_signature">हस्ताक्षर</string>
+    <string name="editor_sign_tool_date_time">दिनांक / समय</string>
+    <string name="editor_sign_tool_stamps">स्टैम्प</string>
+    <string name="editor_sign_tool_watermark">वॉटरमार्क</string>
+    <string name="editor_sign_picker_title">हस्ताक्षर जोड़ें</string>
+    <string name="editor_sign_create_new_section">नया हस्ताक्षर बनाएँ</string>
+    <string name="editor_sign_save_for_reuse">मेरे हस्ताक्षर में स्थानीय रूप से भी सहेजें</string>
+    <string name="editor_sign_saved_section">सहेजे गए हस्ताक्षर (%1$d)</string>
+    <string name="editor_sign_saved_empty">अभी कोई सहेजा हस्ताक्षर नहीं है। ऊपर से नया बनाएँ या होम पर \"हस्ताक्षर बनाएँ\" का उपयोग करें।</string>
+    <string name="editor_sign_tap_to_place">पेज पर रखने के लिए टैप करें</string>
+    <string name="editor_sign_place_on_page">पेज पर रखें</string>
+    <string name="editor_sign_add_to_page">पेज पर जोड़ें</string>
+    <string name="editor_sign_datetime_title">दिनांक / समय स्टैम्प जोड़ें</string>
+    <string name="editor_sign_datetime_format_label">फ़ॉर्मेट चुनें</string>
+    <string name="editor_sign_datetime_border_toggle">बॉर्डर फ़्रेम दिखाएँ</string>
+    <string name="editor_stamp_dialog_title">स्टैम्प जोड़ें</string>
+    <string name="editor_stamp_approved">स्वीकृत</string>
+    <string name="editor_stamp_confidential">गोपनीय</string>
+    <string name="editor_stamp_draft">ड्राफ़्ट</string>
+    <string name="editor_stamp_custom">कस्टम टेक्स्ट</string>
+    <string name="editor_stamp_custom_label">कस्टम स्टैम्प टेक्स्ट</string>
+    <string name="editor_stamp_custom_hint">जैसे सत्यापित / PAID / VERIFIED</string>
+    <string name="editor_sign_watermark_text_active">वॉटरमार्क: %1$s</string>
+    <string name="editor_sign_watermark_image_active">इमेज वॉटरमार्क सक्रिय</string>
+    <string name="editor_sign_edit_watermark">संपादित</string>
+    <string name="editor_sign_remove_watermark">हटाएँ</string>
+
+    <!-- Stage 4b: एडिटर पेज टैब (Hindi) -->
+    <string name="editor_page_summary_title">पेज %1$d / %2$d</string>
+    <string name="editor_page_dimensions_fmt">%1$d × %2$d मिमी • %3$s</string>
+    <string name="editor_page_tool_crop">क्रॉप</string>
+    <string name="editor_page_tool_rotate_left">बाएँ घुमाएँ</string>
+    <string name="editor_page_tool_rotate_right">दाएँ घुमाएँ</string>
+    <string name="editor_page_tool_resize">आकार बदलें</string>
+    <string name="editor_page_tool_margins_bg">मार्जिन व रंग</string>
+    <string name="editor_page_tool_add_blank">खाली पेज</string>
+    <string name="editor_page_tool_add_gallery">गैलरी से</string>
+    <string name="editor_page_tool_duplicate">डुप्लिकेट</string>
+    <string name="editor_page_tool_reorder">क्रम बदलें</string>
+    <string name="editor_page_tool_extract">पेज निकालें</string>
+    <string name="editor_page_tool_delete">हटाएँ</string>
+    <string name="editor_page_crop_title">वर्तमान पेज क्रॉप करें</string>
+    <string name="editor_page_crop_hint">दृश्य पेज क्षेत्र चुनने के लिए हरे कोनों को खींचें।</string>
+    <string name="editor_page_crop_reset">रीसेट</string>
+    <string name="editor_page_resize_title">आकार और ओरिएंटेशन</string>
+    <string name="editor_page_size_label">पेज आकार</string>
+    <string name="editor_page_size_a4">A4</string>
+    <string name="editor_page_size_letter">लेटर</string>
+    <string name="editor_page_size_custom">कस्टम</string>
+    <string name="editor_page_custom_width_mm">चौड़ाई (मिमी)</string>
+    <string name="editor_page_custom_height_mm">ऊँचाई (मिमी)</string>
+    <string name="editor_page_orientation_label">ओरिएंटेशन</string>
+    <string name="editor_page_orientation_portrait">पोर्ट्रेट</string>
+    <string name="editor_page_orientation_landscape">लैंडस्केप</string>
+    <string name="editor_page_apply_all_pages">सभी पेजों पर लागू करें</string>
+    <string name="editor_page_margins_bg_title">मार्जिन और पेज रंग</string>
+    <string name="editor_page_margin_label">पेज मार्जिन</string>
+    <string name="editor_page_margin_none">कोई नहीं</string>
+    <string name="editor_page_margin_small">छोटा</string>
+    <string name="editor_page_margin_medium">मध्यम</string>
+    <string name="editor_page_margin_large">बड़ा</string>
+    <string name="editor_page_bg_color_label">पेज पृष्ठभूमि रंग</string>
+    <string name="editor_page_reorder_title">पेजों का क्रम बदलें</string>
+    <string name="editor_page_reorder_hint">क्रम बदलने के लिए हैंडल खींचें या तीरों का उपयोग करें।</string>
+    <string name="editor_page_position_label">स्थान %1$d</string>
+    <string name="editor_page_move_up">ऊपर ले जाएँ</string>
+    <string name="editor_page_move_down">नीचे ले जाएँ</string>
+    <string name="editor_page_apply_order">क्रम लागू करें</string>
+    <string name="editor_page_extract_title">पेज निकालें</string>
+    <string name="editor_page_extract_select_all">सभी चुनें</string>
+    <string name="editor_page_extract_current_only">केवल वर्तमान</string>
+    <string name="editor_page_extract_button">%1$d पेज नए PDF में निकालें</string>
+    <string name="editor_page_delete_confirm_title">पेज हटाएँ?</string>
+    <string name="editor_page_delete_confirm_body">क्या इस संपादन ड्राफ़्ट से पेज %1$d हटाएँ? आपका मूल PDF कभी ओवरराइट नहीं होता।</string>
+    <string name="editor_page_op_processing">PDF पेज अपडेट हो रहा है…</string>
+    <string name="editor_page_rotated_done">पेज घुमाया गया।</string>
+    <string name="editor_page_cropped_done">पेज क्रॉप किया गया।</string>
+    <string name="editor_page_layout_updated_done">पेज लेआउट अपडेट किया गया।</string>
+    <string name="editor_page_blank_added_done">खाली पेज जोड़ा गया।</string>
+    <string name="editor_page_gallery_added_done">गैलरी से पेज जोड़ा गया।</string>
+    <string name="editor_page_duplicated_done">पेज की प्रतिलिपि बनाई गई।</string>
+    <string name="editor_page_deleted_done">पेज हटाया गया।</string>
+    <string name="editor_page_reordered_done">पेज क्रम अपडेट किया गया।</string>
+    <string name="editor_page_extracted_snackbar">%1$d पेज %2$s में निकाले गए।</string>
+
+    <!-- Stage 4b: एडिटर एक्सपोर्ट टैब (Hindi) -->
+    <string name="editor_export_never_overwrites_note">हमेशा नए PDF के रूप में सहेजा जाता है। आपकी मूल फ़ाइल कभी ओवरराइट नहीं होती।</string>
+    <string name="editor_export_options_button">विकल्प</string>
+    <string name="editor_export_sheet_title">PDF एक्सपोर्ट विकल्प</string>
+    <string name="editor_export_action_preview">प्रीव्यू</string>
+    <string name="editor_export_action_compress">कंप्रेस</string>
+    <string name="editor_export_action_password">पासवर्ड</string>
+    <string name="editor_export_action_flatten">फ़्लैटन</string>
+    <string name="editor_export_badge_compress">कंप्रेस</string>
+    <string name="editor_export_badge_password">पासवर्ड सुरक्षित</string>
+    <string name="editor_export_badge_flatten">फ़्लैटन</string>
+    <string name="editor_export_compress_title">PDF कंप्रेस करें</string>
+    <string name="editor_export_compress_desc">एक्सपोर्ट के दौरान आउटपुट फ़ाइल का आकार कम करें।</string>
+    <string name="editor_export_password_title">पासवर्ड सुरक्षा</string>
+    <string name="editor_export_password_desc">नए PDF को खोलने के लिए पासवर्ड से एन्क्रिप्ट करें।</string>
+    <string name="editor_export_flatten_title">एनोटेशन फ़्लैटन करें</string>
+    <string name="editor_export_flatten_desc">सभी टिप्पणियों और इंटरैक्टिव PDF एनोटेशन को स्थायी रूप से पेज सामग्री में मिला दें।</string>
+
+    <!-- Stage 4b: एडिटर त्रुटियाँ (Hindi) -->
+    <string name="editor_error_cannot_delete_last_page">अंतिम शेष पेज को हटाया नहीं जा सकता।</string>
+    <string name="editor_error_invalid_page_selection">निकालने के लिए कम से कम एक पेज चुनें।</string>
+    <string name="editor_error_page_op_failed">PDF पेज अपडेट नहीं हो सका। पुनः प्रयास करें।</string>
+    <string name="editor_error_print_failed">एंड्रॉइड प्रिंट सर्विस शुरू नहीं हो सकी।</string>
+
+    <!-- Stage 5a: साझा और टूल लेबल (Hindi) -->
+    <string name="home_more_tools_subtitle_stage5a">PDF एडिट • फ़ॉर्म भरें • रिडैक्ट • बुकमार्क • मेटाडेटा • तुलना</string>
+    <string name="tools_group_stage5a_advanced">फ़ॉर्म, रिडैक्शन और जाँच</string>
+    <string name="tool_form_filler">PDF फ़ॉर्म फ़िलर</string>
+    <string name="tool_secure_redact">सुरक्षित रिडैक्ट</string>
+    <string name="tool_bookmarks_toc">बुकमार्क और विषय-सूची</string>
+    <string name="tool_metadata_editor">मेटाडेटा एडिटर</string>
+    <string name="tool_compare_pdf">PDF तुलना</string>
+    <string name="file_action_form_filler">PDF फ़ॉर्म भरें</string>
+    <string name="file_action_secure_redact">सुरक्षित रिडैक्ट</string>
+    <string name="file_action_bookmarks_toc">बुकमार्क और विषय-सूची</string>
+    <string name="file_action_metadata_editor">मेटाडेटा संपादित करें</string>
+    <string name="file_action_compare_pdf">अन्य PDF से तुलना करें</string>
+    <string name="stage5a_output_name_label">नई PDF फ़ाइल का नाम</string>
+    <string name="stage5a_never_overwrites_note">हमेशा फ़ाइलों में नए PDF के रूप में सहेजा जाता है। आपकी मूल फ़ाइल कभी नहीं बदलती।</string>
+    <string name="stage5a_page_badge">पेज %1$d</string>
+    <string name="stage5a_error_no_redactions">रिडैक्ट करने के लिए पहले कम से कम एक क्षेत्र या टेक्स्ट चुनें।</string>
+    <string name="stage5a_error_invalid_input">चुनी गई PDF फ़ील्ड प्रोसेस नहीं हो सकीं।</string>
+    <string name="stage5a_error_form_encoding">इस फ़ॉर्म फ़ील्ड में कुछ अक्षर एन्कोड नहीं हो सके।</string>
+
+    <!-- Stage 5a: PDF फ़ॉर्म फ़िलर (Hindi) -->
+    <string name="form_filler_empty_title">PDF फ़ॉर्म भरें</string>
+    <string name="form_filler_empty_body">भरने योग्य फ़ील्ड (टेक्स्ट, चेकबॉक्स, रेडियो बटन या ड्रॉपडाउन) वाला PDF चुनें और नए PDF के रूप में सहेजें।</string>
+    <string name="form_filler_no_fields_title">कोई भरने योग्य फ़ॉर्म फ़ील्ड नहीं मिली</string>
+    <string name="form_filler_no_fields_body">इस PDF में इंटरैक्टिव फ़ॉर्म फ़ील्ड नहीं हैं। इसके बजाय पेज पर टेक्स्ट, चिह्न या हस्ताक्षर जोड़ने के लिए इसे PDF एडिटर में खोलें।</string>
+    <string name="form_filler_open_in_editor">टेक्स्ट जोड़ने के लिए एडिटर में खोलें</string>
+    <string name="form_filler_detected_count">%1$d भरने योग्य फ़ील्ड मिलीं</string>
+    <string name="form_filler_detected_hint">नीचे दी गई फ़ील्ड भरें और नए PDF के रूप में सहेजें।</string>
+    <string name="form_filler_flatten_title">फ़ॉर्म फ़ील्ड फ़्लैटन करें</string>
+    <string name="form_filler_flatten_desc">भरे गए मानों को पेज में स्थायी रूप से मिला दें ताकि वे बाद में बदले न जा सकें।</string>
+    <string name="form_filler_save_action">भरा हुआ PDF सहेजें</string>
+    <string name="form_filler_success_note">नए PDF में %1$d फ़ॉर्म फ़ील्ड अपडेट की गईं</string>
+    <string name="form_field_type_text">टेक्स्ट</string>
+    <string name="form_field_type_checkbox">चेकबॉक्स</string>
+    <string name="form_field_type_radio">रेडियो</string>
+    <string name="form_field_type_dropdown">ड्रॉपडाउन</string>
+    <string name="form_field_readonly_note">केवल पढ़ने योग्य फ़ील्ड</string>
+    <string name="form_field_text_placeholder">मान दर्ज करें</string>
+    <string name="form_field_checked">चयनित</string>
+    <string name="form_field_unchecked">अचयनित</string>
+    <string name="form_field_dropdown_placeholder">विकल्प चुनें</string>
+
+    <!-- Stage 5a: सुरक्षित रिडैक्शन (Hindi) -->
+    <string name="redact_empty_title">सुरक्षित PDF रिडैक्शन</string>
+    <string name="redact_empty_body">रिडैक्ट किए गए पेजों को फ़्लैटन इमेज में बदलकर नए PDF से संवेदनशील टेक्स्ट या हिस्से स्थायी रूप से हटाएँ।</string>
+    <string name="redact_warning_title">स्थायी रिडैक्शन चेतावनी</string>
+    <string name="redact_warning_body">रिडैक्शन नए PDF में रिडैक्ट किए गए पेजों को फ़्लैटन इमेज बनाकर सामग्री को स्थायी रूप से हटा देता है। रिडैक्ट किए गए पेजों पर टेक्स्ट खोज और टेक्स्ट चयन काम नहीं करेगा। आपकी मूल फ़ाइल सुरक्षित रहती है।</string>
+    <string name="redact_search_title">रिडैक्ट करने के लिए टेक्स्ट खोजें</string>
+    <string name="redact_search_hint">शब्द, फ़ोन, ईमेल या नंबर…</string>
+    <string name="redact_search_action">खोजें</string>
+    <string name="redact_search_no_text_layer">कोई खोजने योग्य टेक्स्ट लेयर नहीं मिली (यह स्कैन PDF हो सकता है)। नीचे पेज पर मैन्युअल रूप से रिडैक्शन बॉक्स खींचें।</string>
+    <string name="redact_search_no_matches">इस PDF में कोई मिलता-जुलता टेक्स्ट नहीं मिला।</string>
+    <string name="redact_search_matches_found">%1$d मिलान मिले</string>
+    <string name="redact_add_all_matches">सभी रिडैक्ट करें</string>
+    <string name="redact_add_match_desc">मिलान के लिए रिडैक्शन बॉक्स जोड़ें</string>
+    <string name="redact_draw_title">रिडैक्शन क्षेत्र खींचें</string>
+    <string name="redact_draw_hint">स्थायी रूप से हटाने के लिए पेज के किसी भी हिस्से पर उंगली खींचें।</string>
+    <string name="redact_boxes_count">%1$d चिह्नित</string>
+    <string name="redact_prev_page">पिछला पेज</string>
+    <string name="redact_next_page">अगला पेज</string>
+    <string name="redact_page_indicator">पेज %1$d / %2$d</string>
+    <string name="redact_page_preview_desc">पेज %1$d का प्रीव्यू</string>
+    <string name="redact_action_undo">पूर्ववत</string>
+    <string name="redact_action_clear_page">पेज साफ़ करें</string>
+    <string name="redact_action_clear_all">सभी साफ़ करें</string>
+    <string name="redact_page_boxes_summary">इस पेज पर %1$d बॉक्स • %2$d पेज प्रभावित</string>
+    <string name="redact_box_text_label">टेक्स्ट: “%1$s”</string>
+    <string name="redact_box_area_label">चयनित क्षेत्र #%1$d</string>
+    <string name="redact_remove_box_desc">रिडैक्शन बॉक्स हटाएँ</string>
+    <string name="redact_apply_action">स्थायी रिडैक्शन लागू करें (%1$d)</string>
+    <string name="redact_confirm_title">स्थायी रिडैक्शन की पुष्टि करें</string>
+    <string name="redact_confirm_body">आप नए PDF में %2$d पेज पर %1$d क्षेत्र स्थायी रूप से हटाने जा रहे हैं।\n\n• रिडैक्ट की गई सामग्री नष्ट हो जाएगी और नई फ़ाइल से वापस नहीं लाई जा सकती।\n• रिडैक्ट किए गए पेज फ़्लैटन इमेज के रूप में सहेजे जाते हैं, इसलिए उन पेजों पर टेक्स्ट खोज और चयन काम नहीं करेगा।\n• आपकी मूल फ़ाइल में कोई बदलाव नहीं होगा।</string>
+    <string name="redact_confirm_proceed">स्थायी रूप से रिडैक्ट करें</string>
+    <string name="redact_searching_progress">टेक्स्ट खोजा जा रहा है (पेज %1$d / %2$d)…</string>
+    <string name="redact_applying_progress">फ़्लैटन और रिडैक्ट हो रहा है (पेज %1$d / %2$d)…</string>
+    <string name="redact_success_note">%1$d पेज पर %2$d क्षेत्र स्थायी रूप से रिडैक्ट किए गए</string>
+
+    <!-- Stage 5a: बुकमार्क और विषय-सूची (Hindi) -->
+    <string name="bookmarks_empty_title">बुकमार्क और विषय-सूची</string>
+    <string name="bookmarks_empty_body">मौजूदा PDF बुकमार्क देखें, नए जोड़ें, नाम बदलें, क्रम बदलें, हटाएँ या किसी पेज पर जाएँ और नए PDF के रूप में सहेजें।</string>
+    <string name="bookmarks_list_header">बुकमार्क (%1$d)</string>
+    <string name="bookmarks_tap_to_jump_hint">पेज देखने और उस पर जाने के लिए किसी भी बुकमार्क पर टैप करें।</string>
+    <string name="bookmarks_add_action">जोड़ें</string>
+    <string name="bookmarks_none_title">इस PDF में कोई बुकमार्क नहीं है</string>
+    <string name="bookmarks_none_body">इस दस्तावेज़ की विषय-सूची बनाने के लिए ऊपर “जोड़ें” पर टैप करें।</string>
+    <string name="bookmarks_jump_desc">पेज पर जाएँ</string>
+    <string name="bookmarks_edit_desc">बुकमार्क संपादित करें</string>
+    <string name="bookmarks_dialog_add_title">बुकमार्क जोड़ें</string>
+    <string name="bookmarks_dialog_edit_title">बुकमार्क संपादित करें</string>
+    <string name="bookmarks_field_title">बुकमार्क शीर्षक</string>
+    <string name="bookmarks_field_page_hint">लक्ष्य पेज (1–%1$d)</string>
+    <string name="bookmarks_level_main">मुख्य शीर्षक</string>
+    <string name="bookmarks_level_sub">उप-शीर्षक</string>
+    <string name="bookmarks_open_viewer_action">व्यूअर में खोलें</string>
+    <string name="bookmarks_save_action">बुकमार्क के साथ PDF सहेजें</string>
+    <string name="bookmarks_success_note">नए PDF में %1$d बुकमार्क सहेजे गए</string>
+
+    <!-- Stage 5a: मेटाडेटा एडिटर (Hindi) -->
+    <string name="metadata_empty_title">PDF मेटाडेटा एडिटर</string>
+    <string name="metadata_empty_body">दस्तावेज़ का शीर्षक, लेखक, विषय और कीवर्ड देखें और संपादित करें, फिर नए PDF के रूप में सहेजें।</string>
+    <string name="metadata_fields_section_title">दस्तावेज़ विवरण</string>
+    <string name="metadata_clear_all">सभी साफ़ करें</string>
+    <string name="metadata_field_title">शीर्षक (Title)</string>
+    <string name="metadata_field_author">लेखक (Author)</string>
+    <string name="metadata_field_subject">विषय (Subject)</string>
+    <string name="metadata_field_keywords">कीवर्ड (Keywords)</string>
+    <string name="metadata_keywords_hint">जैसे: बिल, 2026, अनुबंध</string>
+    <string name="metadata_creator_format">क्रिएटर: %1$s</string>
+    <string name="metadata_producer_format">प्रोड्यूसर: %1$s</string>
+    <string name="metadata_save_action">अपडेट मेटाडेटा के साथ PDF सहेजें</string>
+    <string name="metadata_success_note">नए PDF में मेटाडेटा अपडेट किया गया</string>
+
+    <!-- Stage 5a: PDF तुलना (Hindi) -->
+    <string name="compare_text_only_title">केवल बेसिक टेक्स्ट तुलना</string>
+    <string name="compare_text_only_body">यह टूल प्रति पेज निकाले गए टेक्स्ट की पंक्ति-दर-पंक्ति तुलना करता है। यह लेआउट, फ़ॉन्ट या छवियों की तुलना नहीं करता।</string>
+    <string name="compare_doc_a_label">दस्तावेज़ A (मूल)</string>
+    <string name="compare_doc_b_label">दस्तावेज़ B (संशोधित)</string>
+    <string name="compare_slot_empty_hint">अभी कोई PDF चयनित नहीं है।</string>
+    <string name="compare_swap_desc">दस्तावेज़ A और B की अदला-बदली करें</string>
+    <string name="compare_run_action">टेक्स्ट की तुलना करें</string>
+    <string name="compare_comparing_progress">पेजों की तुलना हो रही है (%1$d / %2$d)…</string>
+    <string name="compare_scanned_title">स्कैन किया गया PDF मिला</string>
+    <string name="compare_scanned_body">एक या दोनों PDF में बहुत कम या कोई चयन योग्य टेक्स्ट नहीं है। स्कैन किए गए पेजों से हिंदी/अंग्रेज़ी टेक्स्ट निकालने के लिए पहले OCR चलाएँ।</string>
+    <string name="compare_run_ocr_doc_a">दस्तावेज़ A पर OCR चलाएँ</string>
+    <string name="compare_run_ocr_doc_b">दस्तावेज़ B पर OCR चलाएँ</string>
+    <string name="compare_summary_title">तुलना सारांश</string>
+    <string name="compare_summary_pages">दस्तावेज़ A: %1$d पेज • दस्तावेज़ B: %2$d पेज</string>
+    <string name="compare_stat_added">+%1$d जोड़े गए</string>
+    <string name="compare_stat_removed">-%1$d हटाए गए</string>
+    <string name="compare_stat_pages_changed">%1$d पेज बदले</string>
+    <string name="compare_filter_all_pages">सभी पेज</string>
+    <string name="compare_filter_changed_only">केवल बदले हुए</string>
+    <string name="compare_no_text_differences">इन दोनों PDF के टेक्स्ट में कोई अंतर नहीं मिला।</string>
+    <string name="compare_page_identical">टेक्स्ट में कोई बदलाव नहीं</string>
+    <string name="compare_page_only_in_a">यह पेज केवल दस्तावेज़ A में मौजूद है।</string>
+    <string name="compare_page_only_in_b">यह पेज केवल दस्तावेज़ B में मौजूद है।</string>
+    <string name="compare_more_lines_truncated">इस पेज पर +%1$d और पंक्तियाँ (सभी देखने के लिए रिपोर्ट सहेजें)</string>
+    <string name="compare_show_unchanged">%1$d अपरिवर्तित पंक्तियाँ दिखाएँ</string>
+    <string name="compare_hide_unchanged">%1$d अपरिवर्तित पंक्तियाँ छिपाएँ</string>
+    <string name="compare_save_report_action">तुलना रिपोर्ट PDF के रूप में सहेजें</string>
+    <string name="compare_report_title">PDF टेक्स्ट तुलना रिपोर्ट</string>
+    <string name="compare_report_pages_format">पेज — दस्तावेज़ A: %1$d | दस्तावेज़ B: %2$d</string>
+    <string name="compare_report_changes_format">बदले पेज: %1$d | जोड़ी गई पंक्तियाँ: +%2$d | हटाई गई पंक्तियाँ: -%3$d</string>
+    <string name="compare_report_page_header_format">पेज %1$d (+%2$d जोड़ी, -%3$d हटाई)</string>
+    <string name="compare_report_success_note">तुलना रिपोर्ट नए PDF के रूप में सहेजी गई</string>
+
+    <!-- Stage 5b: अतिरिक्त टूल, फ़ाइल क्रियाएँ और साझा (Hindi) -->
+    <string name="home_more_tools_subtitle_stage5b">एडिट, पढ़कर सुनाएँ, स्मार्ट सर्च, बैच, वेब और HTML से PDF, फ़ॉर्म व अधिक</string>
+    <string name="tools_group_stage5b_utilities">पढ़ना, खोज, बैच और वेब</string>
+    <string name="tool_read_aloud">पढ़कर सुनाएँ</string>
+    <string name="tool_smart_search">स्मार्ट सर्च</string>
+    <string name="tool_batch_process">बैच प्रोसेस</string>
+    <string name="file_action_read_aloud">पढ़कर सुनाएँ</string>
+    <string name="file_action_batch_process">बैच प्रोसेस</string>
+    <string name="files_menu_smart_search">स्मार्ट सर्च (सभी दस्तावेज़)</string>
+
+    <string name="stage5b_error_no_internet">इंटरनेट कनेक्शन नहीं है। कृपया इंटरनेट से जुड़ें और फिर प्रयास करें।</string>
+    <string name="stage5b_error_invalid_url">कृपया एक मान्य http:// या https:// वेब पता दर्ज करें।</string>
+    <string name="stage5b_error_page_load_failed">यह वेब पेज लोड नहीं हो सका। वेब पता और इंटरनेट कनेक्शन जाँचें।</string>
+    <string name="stage5b_error_tts_init_failed">इस डिवाइस पर टेक्स्ट-टू-स्पीच इंजन शुरू नहीं हो सका।</string>
+    <string name="stage5b_error_no_readable_text">इस दस्तावेज़ में पढ़ने योग्य टेक्स्ट नहीं मिला। स्कैन किए गए पेजों के लिए पहले OCR चलाएँ।</string>
+    <string name="stage5b_error_no_files_selected">कृपया कम से कम एक PDF फ़ाइल चुनें।</string>
+    <string name="stage5b_error_passwords_mismatch">पासवर्ड मेल नहीं खाते।</string>
+    <string name="stage5b_error_empty_html">कृपया पहले कोई HTML फ़ाइल चुनें या HTML टेक्स्ट पेस्ट करें।</string>
+    <string name="stage5b_error_html_too_large">यह HTML फ़ाइल इस डिवाइस पर सुरक्षित रूप से रेंडर करने के लिए बहुत बड़ी है।</string>
+    <string name="stage5b_error_open_tts_settings_failed">इस डिवाइस पर सिस्टम TTS सेटिंग्स नहीं खोली जा सकीं।</string>
+
+    <!-- Stage 5b: 1. पढ़कर सुनाएँ (ऑफ़लाइन TTS) -->
+    <string name="read_aloud_empty_title">पढ़कर सुनाएँ (ऑफ़लाइन आवाज़)</string>
+    <string name="read_aloud_empty_body">अपने डिवाइस की बिल्ट-इन ऑफ़लाइन टेक्स्ट-टू-स्पीच आवाज़ से किसी भी PDF (टेक्स्ट या सहेजा गया OCR टेक्स्ट) या TXT फ़ाइल को सुनें।</string>
+    <string name="read_aloud_source_pdf_text">PDF टेक्स्ट लेयर</string>
+    <string name="read_aloud_source_ocr_text">सहेजा गया OCR टेक्स्ट</string>
+    <string name="read_aloud_source_txt_file">टेक्स्ट फ़ाइल</string>
+    <string name="read_aloud_source_toggle_pdf">PDF टेक्स्ट</string>
+    <string name="read_aloud_source_toggle_ocr">सहेजा OCR</string>
+    <string name="read_aloud_language_label">पढ़ने की भाषा</string>
+    <string name="read_aloud_lang_english">अंग्रेज़ी (English)</string>
+    <string name="read_aloud_lang_hindi">हिन्दी (Hindi)</string>
+    <string name="read_aloud_hindi_missing_title">हिन्दी ऑफ़लाइन आवाज़ इंस्टॉल नहीं है</string>
+    <string name="read_aloud_hindi_missing_body">इस डिवाइस में टेक्स्ट-टू-स्पीच के लिए हिन्दी आवाज़ इंस्टॉल नहीं है। हिन्दी वॉइस डेटा इंस्टॉल करने के लिए सिस्टम TTS सेटिंग्स खोलें।</string>
+    <string name="read_aloud_open_tts_settings">TTS सेटिंग्स खोलें</string>
+    <string name="read_aloud_recheck_voice">आवाज़ फिर जाँचें</string>
+    <string name="read_aloud_speed_label">पढ़ने की गति</string>
+    <string name="read_aloud_page_selector_label">पेज चयन</string>
+    <string name="read_aloud_page_indicator">पेज %1$d / %2$d</string>
+    <string name="read_aloud_prev_page_desc">पिछला पेज</string>
+    <string name="read_aloud_next_page_desc">अगला पेज</string>
+    <string name="read_aloud_auto_advance">अगले पेज पर स्वतः बढ़ें</string>
+    <string name="read_aloud_play">चलाएँ</string>
+    <string name="read_aloud_resume">जारी रखें</string>
+    <string name="read_aloud_pause">रोकें</string>
+    <string name="read_aloud_stop">बंद करें</string>
+    <string name="read_aloud_status_ready">ऑफ़लाइन पढ़ने के लिए तैयार</string>
+    <string name="read_aloud_status_playing">पेज %1$d पढ़ा जा रहा है (भाग %2$d / %3$d)…</string>
+    <string name="read_aloud_status_paused">पेज %1$d पर रुका हुआ (भाग %2$d / %3$d)</string>
+    <string name="read_aloud_status_finished">पढ़ना पूरा हुआ</string>
+    <string name="read_aloud_page_no_text">इस पेज पर कोई टेक्स्ट नहीं है।</string>
+    <string name="read_aloud_run_ocr_hint">स्कैन किए गए PDF में टेक्स्ट नहीं है? पहले OCR से टेक्स्ट निकालें, फिर यहाँ सुनें।</string>
+    <string name="read_aloud_run_ocr_action">अभी OCR चलाएँ</string>
+    <string name="read_aloud_loading_text">पढ़ने योग्य टेक्स्ट निकाला जा रहा है…</string>
+    <string name="read_aloud_pick_pdf_or_txt">PDF या TXT चुनें</string>
+    <string name="read_aloud_offline_badge">डिवाइस की इंस्टॉल आवाज़ों के साथ 100% ऑफ़लाइन चलता है</string>
+
+    <!-- Stage 5b: 2. स्मार्ट सर्च (सभी सहेजे गए दस्तावेज़ों में) -->
+    <string name="smart_search_title">स्मार्ट सर्च</string>
+    <string name="smart_search_subtitle">PDF Fleet में सहेजे गए PDF टेक्स्ट, OCR टेक्स्ट और TXT फ़ाइलों में खोजता है — 100% ऑन-डिवाइस।</string>
+    <string name="smart_search_hint">हिन्दी या अंग्रेज़ी में शब्द खोजें…</string>
+    <string name="smart_search_action">खोजें</string>
+    <string name="smart_search_scanning_progress">%2$d में से %1$d दस्तावेज़ जाँचे जा रहे हैं…</string>
+    <string name="smart_search_scanning_file">जाँच: %1$s</string>
+    <string name="smart_search_results_summary">%2$d दस्तावेज़(ों) में %1$d परिणाम मिले</string>
+    <string name="smart_search_skipped_locked">%1$d पासवर्ड-सुरक्षित PDF छोड़े गए</string>
+    <string name="smart_search_empty_prompt_title">अपने सभी दस्तावेज़ों के अंदर खोजें</string>
+    <string name="smart_search_empty_prompt_body">सहेजे गए सभी PDF और स्टेज 2c OCR टेक्स्ट में कोई भी शब्द खोजें। सीधे उस पेज पर जाने के लिए परिणाम पर टैप करें।</string>
+    <string name="smart_search_no_docs_title">अभी कोई सहेजा गया दस्तावेज़ नहीं है</string>
+    <string name="smart_search_no_docs_body">अंदर खोजने के लिए पहले PDF Fleet में दस्तावेज़ बनाएँ, स्कैन करें या जोड़ें।</string>
+    <string name="smart_search_no_results_title">कोई परिणाम नहीं मिला</string>
+    <string name="smart_search_no_results_body">“%1$s” किसी भी सहेजे गए PDF टेक्स्ट, OCR टेक्स्ट या TXT फ़ाइल में नहीं मिला। स्कैन किए गए PDF के लिए पहले OCR चलाकर सहेजें।</string>
+    <string name="smart_search_page_badge">पेज %1$d</string>
+    <string name="smart_search_source_pdf">PDF टेक्स्ट</string>
+    <string name="smart_search_source_ocr">OCR टेक्स्ट</string>
+    <string name="smart_search_source_txt">TXT फ़ाइल</string>
+    <string name="smart_search_matches_on_page">%1$d मिलान</string>
+
+    <!-- Stage 5b: 3. बैच प्रोसेसिंग -->
+    <string name="batch_title">बैच प्रोसेसिंग</string>
+    <string name="batch_subtitle">एक से अधिक PDF चुनें और सभी पर एक क्रिया लागू करें। हर परिणाम नई फ़ाइल के रूप में सहेजा जाएगा।</string>
+    <string name="batch_step_files">1. PDF फ़ाइलें चुनें (%1$d)</string>
+    <string name="batch_add_from_my_docs">मेरे दस्तावेज़ से जोड़ें</string>
+    <string name="batch_add_from_device">डिवाइस से जोड़ें</string>
+    <string name="batch_clear_all">साफ़ करें</string>
+    <string name="batch_no_files_hint">अभी कोई PDF फ़ाइल चयनित नहीं है। मेरे दस्तावेज़ या डिवाइस से चुनें।</string>
+    <string name="batch_step_action">2. एक क्रिया चुनें</string>
+    <string name="batch_action_compress">कम्प्रेस करें</string>
+    <string name="batch_action_rotate">घुमाएँ (रोटेट)</string>
+    <string name="batch_action_watermark">वॉटरमार्क जोड़ें</string>
+    <string name="batch_action_page_numbers">पेज नंबर जोड़ें</string>
+    <string name="batch_action_lock">PDF लॉक करें</string>
+    <string name="batch_step_options">3. क्रिया विकल्प</string>
+    <string name="batch_rotate_angle_label">घुमाने का कोण (सभी पेज)</string>
+    <string name="batch_rotate_90">90° दाएँ</string>
+    <string name="batch_rotate_180">180°</string>
+    <string name="batch_rotate_270">90° बाएँ</string>
+    <string name="batch_watermark_text_label">वॉटरमार्क टेक्स्ट</string>
+    <string name="batch_watermark_text_hint">जैसे: गोपनीय या CONFIDENTIAL</string>
+    <string name="batch_lock_password_label">सभी चयनित PDF के लिए पासवर्ड</string>
+    <string name="batch_lock_confirm_label">पासवर्ड की पुष्टि करें</string>
+    <string name="batch_run_action">%1$d फ़ाइल(ों) पर बैच चलाएँ</string>
+    <string name="batch_progress_format">%2$d में से %1$d प्रोसेस हो रही है: %3$s</string>
+    <string name="batch_summary_title">बैच प्रोसेसिंग पूरी हुई</string>
+    <string name="batch_summary_counts">सफल: %1$d • विफल: %2$d</string>
+    <string name="batch_status_done">सफल</string>
+    <string name="batch_status_failed">विफल</string>
+    <string name="batch_open_file_action">खोलें</string>
+    <string name="batch_share_all_done">सभी बनाई फ़ाइलें शेयर करें (%1$d)</string>
+    <string name="batch_mail_all_done">सभी मेल करें</string>
+    <string name="batch_success_screen_title">%1$d PDF फ़ाइल(ें) सफलतापूर्वक बन गईं!</string>
+    <string name="batch_success_screen_subtitle">बैच %1$s पूरा • %2$d सफल, %3$d विफल</string>
+    <string name="batch_pick_my_docs_title">मेरे दस्तावेज़ से PDF चुनें</string>
+    <string name="batch_pick_my_docs_confirm">चयनित जोड़ें (%1$d)</string>
+    <string name="batch_remove_file_desc">बैच से फ़ाइल हटाएँ</string>
+
+    <!-- Stage 5b: 4. वेब से PDF -->
+    <string name="web_to_pdf_title">वेब से PDF</string>
+    <string name="web_to_pdf_url_label">वेबसाइट URL</string>
+    <string name="web_to_pdf_url_hint">https://example.com</string>
+    <string name="web_to_pdf_load_action">लोड करें</string>
+    <string name="web_to_pdf_reload_desc">पेज फिर से लोड करें</string>
+    <string name="web_to_pdf_paste_desc">URL पेस्ट करें</string>
+    <string name="web_to_pdf_privacy_note">केवल वही URL लोड करता है जो आप दर्ज करते हैं। इंटरनेट आवश्यक है। कोई स्वचालित अपलोड नहीं।</string>
+    <string name="web_to_pdf_offline_title">आप ऑफ़लाइन हैं</string>
+    <string name="web_to_pdf_offline_body">वेब पेज लोड करने के लिए सक्रिय इंटरनेट कनेक्शन आवश्यक है। Wi-Fi या मोबाइल डेटा से जुड़ें और फिर प्रयास करें।</string>
+    <string name="web_to_pdf_retry_action">फिर प्रयास करें</string>
+    <string name="web_to_pdf_placeholder_title">ऊपर वेब पता दर्ज करें</string>
+    <string name="web_to_pdf_placeholder_body">कोई भी http:// या https:// URL टाइप या पेस्ट करें, प्रीव्यू लोड होने दें, फिर मल्टी-पेज PDF के रूप में सहेजें।</string>
+    <string name="web_to_pdf_loading_progress">पेज लोड हो रहा है (%1$d%%)…</string>
+    <string name="web_to_pdf_capturing_progress">वेब पेज PDF में सहेजा जा रहा है (पेज %1$d / %2$d)…</string>
+    <string name="web_to_pdf_save_action">पेज को PDF के रूप में सहेजें</string>
+    <string name="web_to_pdf_success_note">वेब पेज से %1$d पेज सहेजे गए</string>
+
+    <!-- Stage 5b: 5. HTML से PDF -->
+    <string name="html_to_pdf_title">HTML से PDF</string>
+    <string name="html_to_pdf_tab_edit">HTML इनपुट</string>
+    <string name="html_to_pdf_tab_preview">लाइव प्रीव्यू</string>
+    <string name="html_to_pdf_pick_file">.html फ़ाइल चुनें</string>
+    <string name="html_to_pdf_paste_action">पेस्ट करें</string>
+    <string name="html_to_pdf_sample_action">हिन्दी/अंग्रेज़ी नमूना</string>
+    <string name="html_to_pdf_clear_action">साफ़ करें</string>
+    <string name="html_to_pdf_input_label">HTML कोड (UTF-8, अंग्रेज़ी और हिन्दी समर्थित)</string>
+    <string name="html_to_pdf_input_hint">&lt;h1&gt;नमस्ते PDF Fleet&lt;/h1&gt;&lt;p&gt;HTML पेस्ट करें या .html फ़ाइल चुनें…&lt;/p&gt;</string>
+    <string name="html_to_pdf_loaded_file_format">लोड की गई फ़ाइल: %1$s</string>
+    <string name="html_to_pdf_offline_note">UTF-8 देवनागरी/हिन्दी समर्थन के साथ 100% स्थानीय रूप से ऑफ़लाइन रेंडर होता है; सुरक्षा के लिए स्क्रिप्ट बंद हैं।</string>
+    <string name="html_to_pdf_preview_action">HTML प्रीव्यू देखें</string>
+    <string name="html_to_pdf_save_action">HTML को PDF के रूप में सहेजें</string>
+    <string name="html_to_pdf_capturing_progress">HTML को PDF में रेंडर किया जा रहा है (पेज %1$d / %2$d)…</string>
+    <string name="html_to_pdf_success_note">HTML से %1$d पेज सहेजे गए</string>
+
+    <!-- Stage 6: AI सुविधाएँ (PDF से चैट और AI सारांश) -->
+    <string name="home_more_tools_subtitle_stage6">कन्वर्ट • सुरक्षित करें • फ़ॉर्म • बैच</string>
+    <string name="tools_group_stage6_ai">AI टूल्स (Gemini)</string>
+    <string name="cd_navigate_back">वापस जाएँ</string>
+    <string name="action_copy">कॉपी करें</string>
+    <string name="action_open">खोलें</string>
+    <string name="action_share">शेयर करें</string>
+    <string name="language_english">English (अंग्रेज़ी)</string>
+    <string name="language_hindi">हिन्दी</string>
+
+    <!-- Stage 6: सेटिंग्स में क्लाउड AI सहमति -->
+    <string name="settings_row_ai_consent">क्लाउड AI सहमति</string>
+    <string name="settings_ai_consent_allowed_desc">अनुमत — निकाले गए टेक्स्ट को केवल आपकी पुष्टि के बाद Gemini को भेजा जाता है</string>
+    <string name="settings_ai_consent_off_desc">बंद — AI सुविधाएँ उपयोग करने से पहले अनुमति पूछें</string>
+    <string name="settings_ai_withdraw_title">क्लाउड AI सहमति वापस लें?</string>
+    <string name="settings_ai_withdraw_body">इसे बंद करने से जब तक आप फिर से अनुमति नहीं देते, PDF से चैट और AI सारांश कोई टेक्स्ट नहीं भेजेंगे। आपका सहेजा गया स्थानीय चैट इतिहास इसी डिवाइस पर सुरक्षित रहेगा।</string>
+    <string name="settings_ai_withdraw_confirm">वापस लें</string>
+    <string name="settings_ai_consent_withdrawn_snackbar">क्लाउड AI सहमति वापस ले ली गई है।</string>
+
+    <!-- Stage 6: सहमति और प्रति-दस्तावेज़ पुष्टि संवाद -->
+    <string name="ai_consent_first_title">क्लाउड AI प्रोसेसिंग की अनुमति दें?</string>
+    <string name="ai_consent_first_intro">AI सुविधाओं का उपयोग करने से पहले, कृपया देखें कि आपका दस्तावेज़ टेक्स्ट कैसे प्रोसेस होता है:</string>
+    <string name="ai_consent_bullet_gemini">उत्तर या सारांश बनाने के लिए दस्तावेज़ का टेक्स्ट इंटरनेट के माध्यम से Google के Gemini AI को भेजा जाएगा।</string>
+    <string name="ai_consent_bullet_internet">AI उत्तरों के लिए सक्रिय इंटरनेट कनेक्शन आवश्यक है।</string>
+    <string name="ai_consent_bullet_text_only">केवल निकाला गया टेक्स्ट भेजा जाता है — आपकी मूल PDF फ़ाइल कभी अपलोड नहीं होती।</string>
+    <string name="ai_consent_bullet_withdraw">आप सेटिंग्स में कभी भी यह सहमति वापस ले सकते हैं।</string>
+    <string name="ai_consent_allow_action">अनुमति दें</string>
+
+    <string name="ai_doc_confirm_title">निकाला गया टेक्स्ट AI को भेजें?</string>
+    <string name="ai_doc_confirm_body">इस सत्र के लिए केवल इस PDF से निकाला गया टेक्स्ट Google के Gemini AI को भेजा जाएगा। आपकी मूल PDF फ़ाइल इसी डिवाइस पर रहती है।</string>
+    <string name="ai_doc_confirm_large_note">बड़ा PDF: फ़्री-टियर सीमा के भीतर %2$d में से %1$d पेज शामिल किए जाएँगे।</string>
+    <string name="ai_doc_confirm_send_action">जारी रखें</string>
+    <string name="ai_doc_page_count_format">%1$d पेज</string>
+    <string name="ai_doc_meta_format">%1$s • %2$d पेज</string>
+
+    <!-- Stage 6: टेक्स्ट निष्कर्षण, OCR और बड़े PDF सूचनाएँ -->
+    <string name="ai_extracting_text">PDF से स्थानीय रूप से टेक्स्ट निकाला जा रहा है…</string>
+    <string name="ai_change_pdf">PDF बदलें</string>
+    <string name="ai_source_text_layer">PDF टेक्स्ट लेयर</string>
+    <string name="ai_source_saved_ocr">सहेजा स्थानीय OCR</string>
+    <string name="ai_source_device_ocr">ऑन-डिवाइस OCR</string>
+    <string name="ai_source_scanned_needs_ocr">स्कैन PDF — OCR आवश्यक</string>
+    <string name="ai_source_empty">पठनीय टेक्स्ट नहीं मिला</string>
+    <string name="ai_large_pdf_truncated_notice">बड़ा PDF: सीमा के भीतर %2$d में से %1$d पेज (%3$s) शामिल किए गए।</string>
+    <string name="ai_large_pdf_chunked_notice">बड़ा PDF: %2$d में से %1$d पेज %3$d भागों में प्रोसेस किए जा रहे हैं।</string>
+    <string name="ai_scanned_pdf_title">स्कैन किया गया PDF मिला</string>
+    <string name="ai_scanned_pdf_body">इस PDF में केवल इमेज पेज हैं और टेक्स्ट नहीं है। AI द्वारा पढ़ने से पहले स्थानीय रूप से हिन्दी/अंग्रेज़ी OCR चलाएँ।</string>
+    <string name="ai_run_ocr_action">ऑन-डिवाइस OCR चलाएँ</string>
+    <string name="ai_ocr_progress_format">स्थानीय रूप से पेज %1$d / %2$d स्कैन हो रहा है…</string>
+
+    <!-- Stage 6: PDF से चैट -->
+    <string name="ai_chat_pick_title">किसी भी PDF से चैट करें</string>
+    <string name="ai_chat_pick_body">डिवाइस या फ़ाइलों से PDF चुनें और पेज संदर्भ व स्थानीय चैट इतिहास के साथ हिन्दी या अंग्रेज़ी में प्रश्न पूछें।</string>
+    <string name="ai_chat_suggested_title">सुझाए गए प्रश्न</string>
+    <string name="ai_chat_bilingual_hint">हिन्दी या अंग्रेज़ी में पूछें — Gemini उसी भाषा में उत्तर देगा।</string>
+    <string name="ai_chat_suggestion_1">इस दस्तावेज़ का मुख्य विषय क्या है?</string>
+    <string name="ai_chat_suggestion_2">पेज नंबर के साथ मुख्य बिंदु बताएं।</string>
+    <string name="ai_chat_suggestion_3">What is this document mainly about?</string>
+    <string name="ai_chat_suggestion_4">क्या इसमें कोई महत्वपूर्ण तारीखें, संख्याएँ या कार्य हैं?</string>
+    <string name="ai_chat_input_placeholder">हिन्दी या अंग्रेज़ी में प्रश्न लिखें…</string>
+    <string name="ai_send_question">प्रश्न भेजें</string>
+    <string name="ai_stop_generation">रोकें</string>
+    <string name="ai_thinking">उत्तर तैयार किया जा रहा है…</string>
+    <string name="ai_assistant_label">PDF Fleet AI</string>
+    <string name="ai_page_reference_format">पेज %1$d</string>
+    <string name="ai_clear_chat">चैट साफ़ करें</string>
+    <string name="ai_clear_chat_title">चैट इतिहास साफ़ करें?</string>
+    <string name="ai_clear_chat_body">इससे इस PDF के लिए सहेजे गए स्थानीय चैट संदेश हट जाएँगे। आपकी PDF फ़ाइल सुरक्षित रहेगी।</string>
+    <string name="ai_chat_cleared_snackbar">चैट इतिहास साफ़ किया गया।</string>
+    <string name="ai_copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया।</string>
+
+    <!-- Stage 6: AI सारांश -->
+    <string name="ai_summary_pick_title">किसी भी PDF का सारांश बनाएँ</string>
+    <string name="ai_summary_pick_body">हिन्दी या अंग्रेज़ी में संक्षिप्त, विस्तृत, मुख्य बिंदु या अध्याय-वार सारांश बनाने के लिए PDF चुनें।</string>
+    <string name="ai_summary_type_label">सारांश का प्रकार</string>
+    <string name="ai_summary_type_short">संक्षिप्त</string>
+    <string name="ai_summary_type_detailed">विस्तृत</string>
+    <string name="ai_summary_type_key_points">मुख्य बिंदु</string>
+    <string name="ai_summary_type_chapter_wise">अध्याय-वार</string>
+    <string name="ai_summary_language_label">आउटपुट भाषा</string>
+    <string name="ai_generate_summary_action">सारांश बनाएँ</string>
+    <string name="ai_generating_summary">सारांश तैयार किया जा रहा है…</string>
+    <string name="ai_summary_chunk_progress_format">भाग %1$d / %2$d प्रोसेस हो रहा है…</string>
+    <string name="ai_save_txt_action">TXT सहेजें</string>
+    <string name="ai_save_pdf_action">PDF सहेजें</string>
+    <string name="ai_summary_saved_snackbar">सारांश फ़ाइलों में सहेजा गया: %1$s</string>
+
+    <!-- Stage 6: सुरक्षा नोट और त्रुटि संदेश -->
+    <string name="ai_disclaimer_note">AI के उत्तर गलत हो सकते हैं। महत्वपूर्ण जानकारी की जाँच अवश्य करें।</string>
+    <string name="ai_error_no_internet">इंटरनेट कनेक्शन नहीं है। Wi-Fi या मोबाइल डेटा से जुड़ें और पुनः प्रयास करें।</string>
+    <string name="ai_error_rate_limit">फ़्री AI उपयोग सीमा या रेट लिमिट पूरी हो गई है। कृपया एक मिनट प्रतीक्षा करें और पुनः प्रयास करें।</string>
+    <string name="ai_error_empty_text">इस PDF में कोई पठनीय टेक्स्ट नहीं मिला।</string>
+    <string name="ai_error_scanned_needs_ocr">यह बिना OCR टेक्स्ट वाला स्कैन PDF लगता है। पहले \"ऑन-डिवाइस OCR चलाएँ\" पर टैप करें।</string>
+    <string name="ai_error_cancelled">AI अनुरोध रद्द किया गया।</string>
+    <string name="ai_error_timeout">AI अनुरोध का समय समाप्त हो गया। कृपया छोटे प्रश्न या बेहतर कनेक्शन के साथ पुनः प्रयास करें।</string>
+    <string name="ai_error_config">Firebase AI Logic / App Check कॉन्फ़िगरेशन सत्यापित नहीं हो सका। कृपया इंटरनेट और Firebase सेटअप जाँचें।</string>
+    <string name="ai_error_debug_token_hint">इस फ़ोन पर डीबग बिल्ड: इस डीबग टोकन को Firebase Console → App Check → Apps → Manage debug tokens में जोड़ें, फिर पुनः प्रयास करें।</string>
+    <string name="ai_copy_debug_token_action">डीबग टोकन कॉपी करें</string>
+    <string name="ai_debug_token_copied">डीबग टोकन कॉपी हो गया</string>
+    <string name="ai_error_server">अभी AI उत्तर नहीं मिल सका। कृपया थोड़ी देर बाद पुनः प्रयास करें।</string>
+
+    <!-- Stage 7: मेरे दस्तावेज़ (फ़ोल्डर, टैग, ट्रैश, डुप्लिकेट, स्टोरेज सारांश, पठन स्थिति) -->
+    <string name="files_tab_all">सभी</string>
+    <string name="filter_edited_pdf">एडिट किए PDF</string>
+    <string name="filter_ai_summaries">AI सारांश</string>
+    <string name="files_action_move_to_folder">फ़ोल्डर में ले जाएँ</string>
+    <string name="files_action_manage_tags">टैग प्रबंधित करें</string>
+    <string name="files_reading_progress_chip">पेज %1$d/%2$d</string>
+    <string name="files_section_all">सभी (%1$d)</string>
+    <string name="files_section_folders">फ़ोल्डर (%1$d)</string>
+    <string name="files_section_favourites">पसंदीदा (%1$d)</string>
+    <string name="files_section_trash">ट्रैश (%1$d)</string>
+    <string name="files_menu_find_duplicates">डुप्लिकेट खोजें</string>
+    <string name="files_storage_summary_line">%1$d फ़ाइल(ें) • %2$s उपयोग</string>
+    <string name="files_storage_summary_sub">ट्रैश: %1$s • कैश: %2$s</string>
+    <string name="files_duplicates_badge">%1$d डुप्लिकेट</string>
+    <string name="files_duplicates_title">डुप्लिकेट फ़ाइलें</string>
+    <string name="files_duplicates_subtitle">एक जैसी सामग्री वाली फ़ाइलें (SHA-256 जाँच द्वारा सत्यापित)। अतिरिक्त प्रतियाँ हटाने पर वे सुरक्षित रूप से ट्रैश में जाती हैं।</string>
+    <string name="files_duplicates_none">मेरे दस्तावेज़ में कोई डुप्लिकेट फ़ाइल नहीं मिली।</string>
+    <string name="files_duplicates_group_header">समूह %1$d • %2$d प्रतियाँ (प्रत्येक %3$s)</string>
+    <string name="files_duplicates_original_label">मूल फ़ाइल (सुरक्षित रखें)</string>
+    <string name="files_folder_create">नया फ़ोल्डर</string>
+    <string name="files_folder_create_confirm">बनाएँ</string>
+    <string name="files_folder_rename">फ़ोल्डर का नाम बदलें</string>
+    <string name="files_folder_name_hint">फ़ोल्डर का नाम लिखें…</string>
+    <string name="files_folder_delete_title">फ़ोल्डर हटाएँ?</string>
+    <string name="files_folder_delete_body">क्या “%1$s” फ़ोल्डर हटाएँ? इसकी %2$d फ़ाइल(ें) सभी फ़ाइलों में सुरक्षित रहेंगी।</string>
+    <string name="files_folder_unassigned">कोई फ़ोल्डर नहीं (सभी फ़ाइलें)</string>
+    <string name="files_folder_item_count">%1$d फ़ाइल(ें)</string>
+    <string name="files_folders_empty_title">अभी कोई फ़ोल्डर नहीं है</string>
+    <string name="files_folders_empty_body">अपने स्कैन, PDF, सारांश और ऑफिस फ़ाइलों को व्यवस्थित रखने के लिए फ़ोल्डर बनाएँ।</string>
+    <string name="files_move_to_folder_title">फ़ोल्डर में ले जाएँ</string>
+    <string name="files_folder_created_snackbar">“%1$s” फ़ोल्डर बन गया।</string>
+    <string name="files_folder_renamed_snackbar">फ़ोल्डर का नाम बदल दिया गया।</string>
+    <string name="files_folder_deleted_snackbar">फ़ोल्डर हटा दिया गया। फ़ाइलें सभी फ़ाइलों में सुरक्षित हैं।</string>
+    <string name="files_folder_moved_snackbar">फ़ाइल का फ़ोल्डर अपडेट किया गया।</string>
+    <string name="files_folder_error_snackbar">फ़ोल्डर अपडेट नहीं हो सका। जाँचें कि नाम खाली या डुप्लिकेट न हो।</string>
+    <string name="files_manage_tags_title">टैग प्रबंधित करें</string>
+    <string name="files_tag_input_hint">टैग जोड़ें (जैसे: बिल, पढ़ाई)…</string>
+    <string name="files_tag_add">टैग जोड़ें</string>
+    <string name="files_tags_assigned_label">जोड़े गए टैग (हटाने के लिए टैप करें)</string>
+    <string name="files_tags_suggestions_label">त्वरित टैग</string>
+    <string name="files_tag_preset_work">कार्य</string>
+    <string name="files_tag_preset_personal">व्यक्तिगत</string>
+    <string name="files_tag_preset_study">पढ़ाई</string>
+    <string name="files_tag_preset_receipts">रसीदें</string>
+    <string name="files_tag_preset_important">महत्वपूर्ण</string>
+    <string name="files_tags_saved_snackbar">टैग अपडेट किए गए।</string>
+    <string name="files_trash_info_banner">हटाई गई फ़ाइलें यहाँ रहती हैं जब तक आप उन्हें पुनर्स्थापित या स्थायी रूप से हटा नहीं देते।</string>
+    <string name="files_trash_restore">पुनर्स्थापित करें</string>
+    <string name="files_trash_delete_forever">स्थायी रूप से हटाएँ</string>
+    <string name="files_trash_delete_forever_title">स्थायी रूप से हटाएँ?</string>
+    <string name="files_trash_delete_forever_body">क्या “%1$s” को स्थायी रूप से हटाएँ? इसे वापस नहीं लाया जा सकेगा।</string>
+    <string name="files_trash_empty_action">ट्रैश खाली करें</string>
+    <string name="files_trash_empty_confirm_title">ट्रैश खाली करें?</string>
+    <string name="files_trash_empty_confirm_body">क्या ट्रैश की सभी %1$d फ़ाइल(ें) स्थायी रूप से हटाएँ? इसे वापस नहीं लाया जा सकेगा।</string>
+    <string name="files_trash_empty_title">ट्रैश खाली है</string>
+    <string name="files_trash_empty_body">जो फ़ाइलें आप हटाते हैं वे पहले यहाँ आती हैं ताकि ज़रूरत होने पर आप उन्हें वापस ला सकें।</string>
+    <string name="files_trash_restored_snackbar">“%1$s” को फ़ाइलों में वापस लाया गया।</string>
+    <string name="files_trash_restore_failed">यह फ़ाइल पुनर्स्थापित नहीं हो सकी।</string>
+    <string name="files_trash_deleted_forever_snackbar">फ़ाइल स्थायी रूप से हटाई गई।</string>
+    <string name="files_trash_emptied_snackbar">ट्रैश खाली किया गया।</string>
+    <string name="files_trash_already_empty_snackbar">ट्रैश पहले से खाली है।</string>
+    <string name="dialog_move_to_trash_title">ट्रैश में भेजें?</string>
+    <string name="dialog_move_to_trash_body">क्या “%1$s” को ट्रैश में भेजें? आप इसे कभी भी फ़ाइलें → ट्रैश से वापस ला सकते हैं।</string>
+    <string name="dialog_move_to_trash_confirm">ट्रैश में भेजें</string>
+    <string name="snackbar_file_moved_to_trash">ट्रैश में भेजा गया।</string>
+
+    <!-- Stage 7: सेटिंग्स (सिस्टम थीम, गोपनीयता व सुरक्षा, स्टोरेज, फ़ीडबैक) -->
+    <string name="settings_section_privacy_security">गोपनीयता और सुरक्षा</string>
+    <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_clear_ai_chat_title">AI चैट इतिहास साफ़ करें</string>
+    <string name="settings_clear_ai_chat_confirm_body">क्या सभी सहेजी गई स्थानीय AI चैट बातचीत हटाएँ? आपकी PDF फ़ाइलें सुरक्षित रहेंगी।</string>
+    <string name="settings_clear_all_ai_data_title">सभी सहेजा AI डेटा साफ़ करें</string>
+    <string name="settings_clear_all_ai_data_confirm_body">क्या सभी सहेजा AI चैट इतिहास, अस्थायी AI फ़ाइलें और सहेजी AI सारांश फ़ाइलें हटाएँ? अन्य दस्तावेज़ सुरक्षित रहेंगे।</string>
+    <string name="settings_clear_action">साफ़ करें</string>
+    <string name="settings_ai_chat_cleared_snackbar">सभी AI चैट इतिहास साफ़ किया गया।</string>
+    <string name="settings_ai_chat_empty_snackbar">साफ़ करने के लिए कोई सहेजा AI चैट इतिहास नहीं है।</string>
+    <string name="settings_all_ai_data_cleared_snackbar">सभी सहेजा AI डेटा साफ़ किया गया।</string>
+    <string name="settings_all_ai_data_empty_snackbar">साफ़ करने के लिए कोई सहेजा AI डेटा नहीं है।</string>
+    <string name="settings_privacy_note_title">लोकल-फर्स्ट गोपनीयता नोट</string>
+    <string name="settings_privacy_note_body">सभी स्कैन, एडिट, OCR, फ़ोल्डर और PDF टूल्स आपके डिवाइस पर स्थानीय रूप से चलते हैं। जब तक आप सहमति देकर स्वयं कोई AI क्रिया (PDF से चैट / AI सारांश) नहीं चुनते, कुछ भी क्लाउड पर नहीं जाता—और तब भी केवल निकाला गया टेक्स्ट भेजा जाता है, मूल PDF फ़ाइल नहीं।</string>
+    <string name="settings_storage_documents_label">दस्तावेज़ (%1$d)</string>
+    <string name="settings_storage_trash_label">ट्रैश (%1$d)</string>
+    <string name="settings_storage_ai_data_label">AI चैट डेटा</string>
+    <string name="settings_storage_cache_label">अस्थायी कैश</string>
+    <string name="settings_clear_trash_title">ट्रैश साफ़ करें</string>
+    <string name="settings_feedback_email_subject">PDF Fleet फ़ीडबैक (v%1$s)</string>
+    <string name="settings_feedback_email_body">ऐप संस्करण: %1$s\n\nकृपया अपना सुझाव या समस्या नीचे लिखें:\n</string>
+    <string name="settings_feedback_chooser_title">ईमेल से फ़ीडबैक भेजें</string>
+    <string name="settings_feedback_no_email_app">इस डिवाइस पर कोई ईमेल ऐप नहीं मिला।</string>
+
+    <!-- स्थानीय क्रैश लॉगर -->
+    <string name="crash_dialog_title">पिछली बार ऐप अप्रत्याशित रूप से बंद हो गया था।</string>
+    <string name="crash_dialog_body">क्रैश रिपोर्ट इस डिवाइस पर निजी रूप से सहेजी गई है। कुछ भी अपने आप अपलोड या भेजा नहीं जाता।</string>
+    <string name="crash_action_copy_details">विवरण कॉपी करें</string>
+    <string name="crash_action_share_details">विवरण साझा करें</string>
+    <string name="crash_action_dismiss">खारिज करें</string>
+    <string name="crash_details_copied_snackbar">क्रैश विवरण क्लिपबोर्ड पर कॉपी हो गया।</string>
+    <string name="crash_share_subject">PDF Fleet क्रैश रिपोर्ट (v%1$s)</string>
+    <string name="crash_share_chooser_title">क्रैश विवरण साझा करें</string>
+    <string name="crash_log_route_label">स्क्रीन: %1$s</string>
+    <string name="settings_row_view_crash_logs">क्रैश लॉग देखें</string>
+    <string name="settings_row_clear_crash_logs">क्रैश लॉग साफ़ करें</string>
+    <string name="settings_crash_logs_title">क्रैश लॉग</string>
+    <string name="crash_logs_viewer_subtitle">इस डिवाइस पर स्थानीय रूप से सहेजे गए (अंतिम 5 क्रैश)।</string>
+    <string name="crash_logs_empty_title">कोई क्रैश लॉग नहीं</string>
+    <string name="crash_logs_empty_body">ऐप सुचारू रूप से चल रहा है। भविष्य की कोई भी क्रैश रिपोर्ट यहाँ दिखाई देगी।</string>
+    <string name="settings_clear_crash_logs_confirm_body">क्या इस डिवाइस से सभी %1$d सहेजे गए स्थानीय क्रैश लॉग हटाएँ?</string>
+    <string name="settings_crash_logs_cleared_snackbar">क्रैश लॉग साफ़ किए गए।</string>
+    <string name="settings_crash_logs_empty_snackbar">साफ़ करने के लिए कोई क्रैश लॉग नहीं है।</string>
+
+    <!-- Open with और Share to -->
+    <string name="incoming_image_choice_title_single">इमेज प्राप्त हुई</string>
+    <string name="incoming_image_choice_title_multiple">%1$d इमेज प्राप्त हुईं</string>
+    <string name="incoming_image_choice_subtitle">चुनें कि आप साझा की गई इमेज के साथ क्या करना चाहते हैं:</string>
+    <string name="incoming_action_convert_to_pdf">PDF में बदलें</string>
+    <string name="incoming_action_convert_to_pdf_desc">क्रमबद्ध करें, क्रॉप करें और PDF दस्तावेज़ के रूप में सहेजें</string>
+    <string name="incoming_action_extract_ocr">टेक्स्ट निकालें (OCR)</string>
+    <string name="incoming_action_extract_ocr_desc">डिवाइस पर अंग्रेज़ी और हिंदी टेक्स्ट पहचानें</string>
+    <string name="incoming_multiple_pdfs_first_opened">पहली PDF को व्यूअर में खोला गया (मूल फ़ाइलें अपरिवर्तित हैं)।</string>
+    <string name="incoming_images_skipped_snackbar">%1$d अपठनीय या असमर्थित फ़ाइल(ें) छोड़ी गईं।</string>
+    <string name="incoming_error_unreadable_title">फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="incoming_error_unreadable_body">PDF Fleet चयनित फ़ाइल को नहीं पढ़ सका। संभव है कि फ़ाइल हटा दी गई हो, स्थानांतरित हो गई हो, या भेजने वाले ऐप ने पढ़ने की अनुमति न दी हो।</string>
+    <string name="incoming_error_unsupported_title">असमर्थित फ़ाइल प्रकार</string>
+    <string name="incoming_error_unsupported_body">PDF Fleet “Open with” और “Share to” के लिए केवल PDF दस्तावेज़ और सामान्य इमेज फ़ाइलों (JPG, PNG, WebP, BMP, HEIC) का समर्थन करता है।</string>
+    <string name="incoming_error_too_large_title">फ़ाइल बहुत बड़ी है</string>
+    <string name="incoming_error_too_large_body">यह फ़ाइल डिवाइस की सुरक्षित मेमोरी सीमा (PDF के लिए 250 MB, प्रति इमेज 50 MB) से अधिक है और खोली नहीं जा सकती।</string>
+
+    <!-- UI पुनर्गठन: होम + मेनू, लॉक/अनलॉक, अधिक टूल, कन्वर्ट और एडिटर पेज टैब -->
+    <string name="home_tool_edit_pdf">PDF एडिट</string>
+    <string name="home_tool_compress_pdf">PDF कंप्रेस</string>
+    <string name="home_popup_title">दस्तावेज़ जोड़ें</string>
+    <string name="home_popup_scan_section">स्कैन</string>
+    <string name="home_popup_scan_auto">स्कैन (ऑटो)</string>
+    <string name="home_popup_scan_auto_desc">दस्तावेज़ के किनारे अपने आप पहचानें</string>
+    <string name="home_popup_scan_manual">स्कैन (मैनुअल)</string>
+    <string name="home_popup_scan_manual_desc">कैमरे से मैनुअल कैप्चर करें</string>
+    <string name="home_popup_gallery_desc">इमेज से PDF</string>
+    <string name="home_popup_import">इम्पोर्ट</string>
+    <string name="home_popup_import_desc">डिवाइस से PDF खोलें</string>
+
+    <string name="locked_pdf_screen_title_both">PDF लॉक और अनलॉक</string>
+    <string name="locked_pdf_unlock_a_pdf">PDF अनलॉक करें</string>
+    <string name="locked_pdf_unlock_from_my_docs">मेरी फ़ाइलों से लॉक PDF चुनें</string>
+    <string name="locked_pdf_unlock_note">PDF लॉक करने के लिए पासवर्ड सेट करें, या केवल सही पासवर्ड से पासवर्ड हटाएँ।</string>
+
+    <string name="more_tools_search_hint">टूल खोजें (हिंदी / English)…</string>
+    <string name="more_tools_search_clear">खोज साफ़ करें</string>
+    <string name="more_tools_no_results">कोई मिलता-जुलता टूल नहीं मिला</string>
+    <string name="more_tools_section_convert">कन्वर्ट</string>
+    <string name="more_tools_section_protect">सुरक्षित करें</string>
+    <string name="more_tools_section_extra">अतिरिक्त</string>
+    <string name="more_tools_tile_convert">कन्वर्ट</string>
+
+    <string name="unified_convert_title">कन्वर्ट</string>
+    <string name="unified_convert_source_label">स्रोत</string>
+    <string name="unified_convert_output_label">आउटपुट फ़ॉर्मेट</string>
+    <string name="unified_convert_src_pdf">PDF</string>
+    <string name="unified_convert_src_images">इमेज</string>
+    <string name="unified_convert_src_text">टेक्स्ट</string>
+    <string name="unified_convert_src_html">HTML</string>
+    <string name="unified_convert_src_web">वेब URL</string>
+    <string name="unified_convert_out_pdf">PDF</string>
+    <string name="unified_convert_out_jpg">JPG</string>
+    <string name="unified_convert_out_png">PNG</string>
+    <string name="unified_convert_out_txt">TXT</string>
+    <string name="unified_convert_out_word">Word</string>
+    <string name="unified_convert_out_excel">Excel</string>
+    <string name="unified_convert_out_ppt">PowerPoint</string>
+    <string name="unified_convert_action">कन्वर्ट करें</string>
+    <string name="unified_convert_images_selected_fmt">कन्वर्ट के लिए %1$d इमेज तैयार</string>
+    <string name="unified_convert_images_empty">PDF में बदलने के लिए गैलरी से इमेज चुनें।</string>
+    <string name="unified_convert_images_pick_btn">इमेज चुनें</string>
+    <string name="unified_convert_images_manage_btn">क्रम बदलें व क्रॉप</string>
+    <string name="unified_convert_images_clear_btn">साफ़ करें</string>
+    <string name="unified_convert_web_load_hint">URL दर्ज करें और लोड करें, फिर PDF के रूप में सहेजने के लिए कन्वर्ट पर टैप करें।</string>
+    <string name="unified_convert_html_hint">HTML पेस्ट या इम्पोर्ट करें, ऑफ़लाइन प्रीव्यू देखें और फिर कन्वर्ट पर टैप करें।</string>
+    <string name="unified_convert_pdf_to_txt_hint">टेक्स्ट निकालने और TXT फ़ाइल के रूप में सहेजने के लिए PDF चुनें।</string>
+
+    <string name="editor_page_tool_margins">मार्जिन</string>
+    <string name="editor_page_tool_background">पृष्ठभूमि</string>
+    <string name="editor_page_tool_watermark">वॉटरमार्क</string>
+    <string name="editor_page_tool_page_numbers">पेज नंबर</string>
+    <string name="editor_page_tool_header_footer">हेडर और फ़ुटर</string>
+    <string name="editor_page_numbers_applied_done">पेज नंबर लागू किए गए।</string>
+    <string name="editor_page_numbers_removed_done">पेज नंबर हटाए गए।</string>
+    <string name="editor_header_footer_applied_done">हेडर और फ़ुटर लागू किए गए।</string>
+    <string name="editor_header_footer_removed_done">हेडर और फ़ुटर हटाए गए।</string>
+    <string name="editor_page_remove_overlay">हटाएँ</string>
+    <string name="editor_page_active_decorations">सक्रिय: %1$s</string>
+</resources>

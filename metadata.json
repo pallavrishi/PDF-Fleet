@@ -1,0 +1,6 @@
+{
+  "name": "PDF Fleet",
+  "description": "Your Documents. Smarter. All-in-one privacy-first Android PDF viewer, scanner, OCR, editor, converter, and AI assistant supporting English and Hindi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

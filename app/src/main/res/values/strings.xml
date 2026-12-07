@@ -1,0 +1,1803 @@
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">PDF Fleet</string>
+    <string name="app_tagline">Your Documents. Smarter.</string>
+    <string name="app_logo_content_description">PDF Fleet logo</string>
+
+    <!-- Bottom Navigation Tabs -->
+    <string name="nav_home">Home</string>
+    <string name="nav_ai">AI</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Badges & Actions -->
+    <string name="badge_coming_soon">Coming soon</string>
+    <string name="badge_privacy_on_device">On-device • Private</string>
+    <string name="badge_stage_zero">Stage 0 • Foundation</string>
+    <string name="action_close">Close</string>
+    <string name="action_ok">OK</string>
+    <string name="action_clear_cache">Clear cache</string>
+    <string name="snackbar_coming_soon_format">%1$s — Coming soon in %2$s</string>
+    <string name="stage_1_label">Stage 1 (PDF Viewer)</string>
+    <string name="stage_2_label">Stage 2 (Scanner &amp; OCR)</string>
+    <string name="stage_3_label">Stage 3 (PDF Tools)</string>
+    <string name="stage_4_label">Stage 4 (PDF Editor)</string>
+    <string name="stage_5_label">Stage 5 (Advanced &amp; AI)</string>
+
+    <!-- Home Screen -->
+    <string name="home_quick_actions_title">Quick Actions</string>
+    <string name="home_quick_open_pdf">Open PDF</string>
+    <string name="home_quick_scan_doc">Quick Scan</string>
+    <string name="home_main_workspace_title">Workspace</string>
+    <string name="home_main_workspace_subtitle">6 core document workflows</string>
+
+    <!-- 6 Main Dashboard Options -->
+    <string name="feature_chat_pdf_title">Chat with PDF</string>
+    <string name="feature_chat_pdf_desc">Ask document-grounded questions in Hindi &amp; English</string>
+    <string name="feature_ai_summary_title">AI Summary</string>
+    <string name="feature_ai_summary_desc">Short, detailed &amp; key takeaways</string>
+    <string name="feature_gallery_pdf_title">Gallery to PDF</string>
+    <string name="feature_gallery_pdf_desc">Convert photos via Android Photo Picker</string>
+    <string name="feature_scan_pdf_title">Scan to PDF</string>
+    <string name="feature_scan_pdf_desc">Auto &amp; manual document scan to PDF / JPEG</string>
+    <string name="feature_pdf_viewer_title">PDF Viewer</string>
+    <string name="feature_pdf_viewer_desc">Smooth reading, zoom, search &amp; print</string>
+    <string name="feature_edit_pdf_title">Edit PDF</string>
+    <string name="feature_edit_pdf_desc">Text, pages, annotate, sign &amp; export</string>
+
+    <!-- PDF Tools Section (Home) -->
+    <string name="home_pdf_tools_title">PDF Tools</string>
+    <string name="home_pdf_tools_subtitle">Organize, convert &amp; polish on-device</string>
+    <string name="tools_group_manage">Manage PDF</string>
+    <string name="tools_group_convert">Convert PDF</string>
+    <string name="tools_group_additional">Additional Tools</string>
+
+    <string name="tool_merge_pdf">Merge PDF</string>
+    <string name="tool_split_pdf">Split PDF</string>
+    <string name="tool_compress_pdf">Compress PDF</string>
+    <string name="tool_rotate_pages">Rotate Pages</string>
+    <string name="tool_delete_pages">Delete Pages</string>
+    <string name="tool_reorder_pages">Reorder Pages</string>
+    <string name="tool_extract_pages">Extract Pages</string>
+    <string name="tool_password_protect">Protect PDF</string>
+    <string name="tool_remove_password">Unlock PDF</string>
+
+    <string name="tool_pdf_to_jpg">PDF to JPG</string>
+    <string name="tool_pdf_to_png">PDF to PNG</string>
+    <string name="tool_pdf_to_txt">PDF to TXT</string>
+    <string name="tool_text_to_pdf">Text to PDF</string>
+    <string name="tool_pdf_to_docx">PDF to Word</string>
+    <string name="tool_pdf_to_xlsx">PDF to Excel</string>
+    <string name="tool_pdf_to_pptx">PDF to PPT</string>
+
+    <string name="tool_long_image">Long Image</string>
+    <string name="tool_watermark">Watermark</string>
+    <string name="tool_page_numbers">Page Numbers</string>
+    <string name="tool_flatten_pdf">Flatten PDF</string>
+    <string name="tool_print_pdf">Print PDF</string>
+    <string name="tool_header_footer">Header &amp; Footer</string>
+    <string name="tool_extract_images">Extract Images</string>
+    <string name="tool_web_to_pdf">Web to PDF</string>
+    <string name="tool_html_to_pdf">HTML to PDF</string>
+
+    <!-- Recent Documents Section (Home) -->
+    <string name="home_recent_docs_title">Recent Documents</string>
+    <string name="home_recent_empty_title">No recent documents yet</string>
+    <string name="home_recent_empty_body">Documents you open, scan, or create will appear here once the PDF Viewer is added in Stage 1.</string>
+
+    <!-- AI Screen -->
+    <string name="ai_screen_title">Smart AI</string>
+    <string name="ai_screen_subtitle">Document Q&amp;A &amp; summaries in Hindi and English</string>
+    <string name="ai_privacy_card_title">Privacy-First Cloud AI</string>
+    <string name="ai_privacy_card_body">Your documents stay on your device by default. Nothing is ever uploaded automatically. Cloud AI only processes content after your explicit consent.</string>
+    <string name="ai_qa_card_title">Document Q&amp;A</string>
+    <string name="ai_qa_card_desc">Ask follow-up questions with source references and local chat history.</string>
+    <string name="ai_bilingual_card_title">Hindi &amp; English Output</string>
+    <string name="ai_bilingual_card_desc">Switch between English and Hindi answers anytime, with copy &amp; share controls.</string>
+
+    <!-- Documents Screen -->
+    <string name="documents_screen_title">My Documents</string>
+    <string name="documents_screen_subtitle">Offline library stored safely on this device</string>
+    <string name="documents_search_placeholder">Search documents &amp; OCR text (Coming soon)</string>
+    <string name="documents_filter_all">All</string>
+    <string name="documents_filter_recent">Recent</string>
+    <string name="documents_filter_folders">Folders</string>
+    <string name="documents_filter_favorites">Favorites</string>
+    <string name="documents_filter_trash">Trash</string>
+    <string name="documents_empty_title">Library ready for Stage 1</string>
+    <string name="documents_empty_all">Your created, scanned, and opened PDFs will be listed here with thumbnails and quick search.</string>
+    <string name="documents_empty_recent">Recently viewed documents and reading positions will appear here.</string>
+    <string name="documents_empty_folders">Organize PDFs into custom folders and tags once document storage is enabled.</string>
+    <string name="documents_empty_favorites">Star important PDFs for instant offline access.</string>
+    <string name="documents_empty_trash">Deleted files will stay in Trash briefly before permanent removal.</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_screen_title">Settings</string>
+    <string name="settings_screen_subtitle">Personalize language, theme &amp; privacy</string>
+
+    <string name="settings_section_general">Language &amp; Appearance</string>
+    <string name="settings_language_title">App Language</string>
+    <string name="settings_language_desc">Switch all menus and labels between English and Hindi</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_language_hindi">हिन्दी (Hindi)</string>
+
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_desc_dark">Black, White &amp; Green dark theme (Default)</string>
+    <string name="settings_theme_desc_light">White, Black &amp; Green light theme</string>
+
+    <string name="settings_section_privacy">Privacy &amp; Security</string>
+    <string name="settings_on_device_title">On-Device Processing</string>
+    <string name="settings_on_device_desc">Active by default. No login required and zero background uploads.</string>
+    <string name="settings_cloud_ai_consent_title">Ask Before Cloud AI Upload</string>
+    <string name="settings_cloud_ai_consent_desc">Always show what document text will be sent before using AI features</string>
+    <string name="settings_clear_chat_title">Clear Local AI Chat History</string>
+    <string name="settings_clear_chat_desc">No local AI chats stored yet</string>
+
+    <string name="settings_section_storage">Storage</string>
+    <string name="settings_storage_usage_title">App Storage Used</string>
+    <string name="settings_storage_usage_desc">Documents: %1$s • Cache: %2$s</string>
+    <string name="settings_cache_cleared">App cache cleared</string>
+    <string name="settings_cache_empty">Cache is already empty</string>
+
+    <string name="settings_section_about">App Info</string>
+    <string name="settings_about_privacy_title">Privacy Commitment</string>
+    <string name="settings_about_privacy_desc">Review how PDF Fleet protects your files</string>
+    <string name="settings_version_title">App Version</string>
+    <string name="settings_version_value">v%1$s (Build %2$d) • Stage 0</string>
+    <string name="settings_feedback_title">Feedback</string>
+    <string name="settings_feedback_desc">Share suggestions for upcoming stages</string>
+    <string name="settings_feedback_dialog_title">Feedback</string>
+    <string name="settings_feedback_dialog_body">PDF Fleet is currently in Stage 0 (Foundation). No external analytics or tracking services are active. Share your feedback directly during development reviews.</string>
+
+    <!-- Privacy Dialog -->
+    <string name="privacy_dialog_title">Privacy Policy (Placeholder)</string>
+    <string name="privacy_dialog_body">PDF Fleet is a free, local-first document utility.\n\n1. Local-First Storage: Your scans, PDFs, edits, folders, tags, reading positions, and Trash stay on your device inside app-private storage. No account, login, or subscription is required.\n\n2. Minimal Permissions: Only Camera (for scanning), Internet, Network State, and Advertising ID (for optional AI features, Web to PDF, and Google AdMob ads) are requested. No broad storage permissions are used.\n\n3. Advertising: Non-intrusive Google AdMob ads help keep this app free. Google AdMob may use device identifiers to serve and measure ads in accordance with Google\'s Privacy Policy and your consent choices. Your PDF files and document contents are never shared with ad networks.\n\n4. When Document Data Leaves Your Device: Only when you explicitly use Web to PDF (to load a URL you type) or opt-in AI features (Chat with PDF / AI Summary / AI Translate), and only extracted text is sent to Gemini after your confirmation.\n\n5. Your Control: You can withdraw AI consent, manage ad consent where applicable, clear AI chat history, clear saved AI data, clear cache, or empty Trash anytime in Settings.\n\n[Placeholder Note: Replace this draft policy with your published Privacy Policy URL and contact details before public release.]</string>
+    <string name="settings_row_ad_privacy">Ad Privacy Settings</string>
+
+    <!-- Error Messages (Stage 0 Error Handling Foundation) -->
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_file_corrupted">This file appears damaged or unreadable.</string>
+    <string name="error_file_password_protected">This PDF is password-protected.</string>
+    <string name="error_permission_denied">Required permission was not granted.</string>
+    <string name="error_operation_cancelled">Action was cancelled.</string>
+
+    <!-- Stage 1: PDF Viewer & Sharing -->
+    <string name="badge_ready">Ready</string>
+    <string name="viewer_screen_title">PDF Viewer</string>
+    <string name="viewer_back_desc">Back</string>
+    <string name="viewer_open_pdf">Open PDF</string>
+    <string name="viewer_open_another">Open another PDF</string>
+    <string name="viewer_empty_title">Open a PDF document</string>
+    <string name="viewer_empty_body">Choose any PDF from your device using Android\'s secure document picker. Files stay private on your device.</string>
+    <string name="viewer_loading">Opening document…</string>
+    <string name="viewer_large_file_banner">Large PDF (%1$d pages) — rendering pages on demand</string>
+    <string name="viewer_page_indicator">%1$d / %2$d</string>
+    <string name="viewer_page_number_label">Page %1$d</string>
+
+    <!-- Viewer Controls -->
+    <string name="viewer_action_search">Search text</string>
+    <string name="viewer_action_thumbnails">Page thumbnails</string>
+    <string name="viewer_action_go_to_page">Go to page</string>
+    <string name="viewer_action_continuous_mode">Continuous scroll</string>
+    <string name="viewer_action_single_page_mode">Single-page view</string>
+    <string name="viewer_action_fit_width">Fit width</string>
+    <string name="viewer_action_fit_page">Fit page</string>
+    <string name="viewer_action_zoom_in">Zoom in</string>
+    <string name="viewer_action_zoom_out">Zoom out</string>
+    <string name="viewer_action_reset_zoom">Reset zoom (%1$d%%)</string>
+    <string name="viewer_action_prev_page">Previous page</string>
+    <string name="viewer_action_next_page">Next page</string>
+    <string name="viewer_action_share">Share PDF</string>
+    <string name="viewer_action_print">Print PDF</string>
+    <string name="viewer_action_save_copy">Save a copy</string>
+    <string name="viewer_action_more">More options</string>
+    <string name="viewer_action_open_chat">Open in Chat with PDF</string>
+    <string name="viewer_action_open_summary">Open in AI Summary</string>
+
+    <!-- Viewer Search -->
+    <string name="viewer_search_hint">Search inside this PDF…</string>
+    <string name="viewer_search_clear">Clear search</string>
+    <string name="viewer_search_close">Close search</string>
+    <string name="viewer_search_prev">Previous match</string>
+    <string name="viewer_search_next">Next match</string>
+    <string name="viewer_search_progress">Searching pages (%1$d/%2$d)…</string>
+    <string name="viewer_search_results_count">%1$d / %2$d matches</string>
+    <string name="viewer_search_no_matches">No matches found for \"%1$s\".</string>
+    <string name="viewer_search_no_text_layer">This PDF has no searchable text layer (it may be a scanned image). OCR is planned for Stage 2.</string>
+    <string name="viewer_search_match_page">Match on page %1$d</string>
+
+    <!-- Thumbnails & Go To Page -->
+    <string name="viewer_thumbnails_title">Pages (%1$d)</string>
+    <string name="viewer_goto_title">Go to page</string>
+    <string name="viewer_goto_hint">Enter page number (1–%1$d)</string>
+    <string name="viewer_goto_action">Jump</string>
+    <string name="viewer_goto_invalid">Enter a page number between 1 and %1$d.</string>
+
+    <!-- Password Dialog -->
+    <string name="viewer_password_title">Password required</string>
+    <string name="viewer_password_body">\"%1$s\" is password-protected. Enter the password to unlock and view it.</string>
+    <string name="viewer_password_hint">Document password</string>
+    <string name="viewer_password_unlock">Unlock</string>
+    <string name="viewer_password_cancel">Cancel</string>
+    <string name="viewer_password_wrong">Incorrect password. Please try again.</string>
+    <string name="viewer_password_empty">Please enter a password.</string>
+    <string name="viewer_password_toggle_visibility">Toggle password visibility</string>
+
+    <!-- Share, Print, Save Copy & Errors -->
+    <string name="viewer_share_chooser_title">Share PDF via</string>
+    <string name="viewer_copy_saved">Saved a copy successfully.</string>
+    <string name="viewer_copy_cancelled">Save cancelled.</string>
+    <string name="viewer_copy_failed">Could not save a copy. Please try again.</string>
+    <string name="viewer_print_started">Opening print preview…</string>
+    <string name="viewer_print_failed">Could not start printing on this device.</string>
+    <string name="viewer_share_failed">Could not share this PDF.</string>
+    <string name="viewer_picker_cancelled">Document selection cancelled.</string>
+    <string name="viewer_error_unsupported">Unsupported file format. Please choose a valid PDF document.</string>
+    <string name="viewer_error_corrupted">Unable to open this PDF. It may be corrupted, empty, or use an unsupported format.</string>
+    <string name="viewer_error_too_large">This file could not be loaded because it exceeds safe device memory limits.</string>
+    <string name="viewer_error_read_failed">Could not read the selected file. It may have been moved or removed.</string>
+
+    <!-- Home Recent Documents (Stage 1 Opened PDFs) -->
+    <string name="home_recent_empty_body_stage1">PDFs you open in the viewer will appear here for quick access.</string>
+    <string name="home_recent_pages_format">%1$d pages • %2$s</string>
+
+    <!-- Stage 2a: Gallery to PDF -->
+    <string name="gallery_screen_title">Gallery to PDF</string>
+    <string name="gallery_empty_title">Convert photos into a PDF</string>
+    <string name="gallery_empty_body">Pick one or more images safely with Android Photo Picker. Reorder, crop, rotate, adjust page layout, and preview before saving.</string>
+    <string name="gallery_pick_photos">Select Photos</string>
+    <string name="gallery_add_photos">Add Photos</string>
+    <string name="gallery_photos_count">%1$d photos selected</string>
+    <string name="gallery_reorder_hint">Drag handle or long-press a card to reorder</string>
+    <string name="gallery_page_badge">Page %1$d</string>
+    <string name="gallery_rotate_left">Rotate left</string>
+    <string name="gallery_rotate_right">Rotate right</string>
+    <string name="gallery_crop_action">Crop</string>
+    <string name="gallery_remove_action">Remove</string>
+    <string name="gallery_drag_handle_desc">Drag to reorder</string>
+    <string name="gallery_cropped_tag">Cropped</string>
+    <string name="gallery_importing_photos">Importing photos…</string>
+
+    <!-- Gallery Crop Dialog -->
+    <string name="gallery_crop_title">Crop Photo</string>
+    <string name="gallery_crop_reset">Reset</string>
+    <string name="gallery_crop_apply">Apply Crop</string>
+    <string name="gallery_crop_ratio_free">Free</string>
+    <string name="gallery_crop_ratio_original">Original</string>
+    <string name="gallery_crop_ratio_square">1:1</string>
+    <string name="gallery_crop_ratio_4_3">4:3</string>
+    <string name="gallery_crop_ratio_a4">A4</string>
+
+    <!-- Page Settings & Compression -->
+    <string name="gallery_settings_title">PDF Layout &amp; Quality</string>
+    <string name="gallery_setting_page_size">Page Size</string>
+    <string name="gallery_size_a4">A4</string>
+    <string name="gallery_size_letter">Letter</string>
+    <string name="gallery_size_original">Original</string>
+    <string name="gallery_setting_orientation">Orientation</string>
+    <string name="gallery_orientation_portrait">Portrait</string>
+    <string name="gallery_orientation_landscape">Landscape</string>
+    <string name="gallery_orientation_original_note">Original size follows each photo\'s orientation</string>
+    <string name="gallery_setting_margins">Margins</string>
+    <string name="gallery_margin_none">None</string>
+    <string name="gallery_margin_small">Small</string>
+    <string name="gallery_margin_large">Large</string>
+    <string name="gallery_setting_quality">Quality &amp; Compression</string>
+    <string name="gallery_quality_high">High</string>
+    <string name="gallery_quality_medium">Medium</string>
+    <string name="gallery_quality_low">Low</string>
+    <string name="gallery_quality_high_hint">Best clarity, larger file</string>
+    <string name="gallery_quality_medium_hint">Balanced size &amp; clarity</string>
+    <string name="gallery_quality_low_hint">Smallest file size</string>
+
+    <!-- Actions, Preview, Save & Share -->
+    <string name="gallery_preview_pdf">Preview PDF</string>
+    <string name="gallery_create_save">Save PDF</string>
+    <string name="gallery_building_title">Creating PDF…</string>
+    <string name="gallery_building_progress">Processing page %1$d of %2$d…</string>
+    <string name="gallery_building_cancel">Cancel</string>
+    <string name="gallery_preview_title">PDF Preview</string>
+    <string name="gallery_preview_meta">%1$d pages • %2$s</string>
+    <string name="gallery_save_options_title">Save PDF</string>
+    <string name="gallery_filename_label">File name</string>
+    <string name="gallery_save_to_device">Save to Device (Files / Downloads)</string>
+    <string name="gallery_save_to_my_docs">Save to My Documents (App Storage)</string>
+    <string name="gallery_share_pdf">Share PDF</string>
+    <string name="gallery_saved_title">PDF Saved</string>
+    <string name="gallery_saved_body">Saved \"%1$s\" (%2$s). You can open it directly in the PDF Viewer or share it.</string>
+    <string name="gallery_open_in_viewer">Open in Viewer</string>
+    <string name="gallery_done">Done</string>
+
+    <!-- Gallery Errors & Notices -->
+    <string name="gallery_picker_cancelled">Photo selection cancelled.</string>
+    <string name="gallery_error_unreadable_some">%1$d unreadable or corrupted image(s) were skipped.</string>
+    <string name="gallery_error_unreadable_all">None of the selected images could be read.</string>
+    <string name="gallery_error_low_storage">Not enough free storage space to process images or create this PDF.</string>
+    <string name="gallery_error_build_failed">Could not create the PDF. Please try again or reduce quality.</string>
+    <string name="gallery_error_save_failed">Could not save the PDF file. Please try again.</string>
+    <string name="gallery_save_cancelled">Save cancelled.</string>
+    <string name="gallery_build_cancelled">PDF creation cancelled.</string>
+
+    <!-- Stage 2b: Scan to PDF (Auto + Manual) -->
+    <string name="scan_screen_title">Scan to PDF</string>
+    <string name="scan_mode_auto">Auto Scan</string>
+    <string name="scan_mode_manual">Manual Scan</string>
+    <string name="scan_flash_toggle">Toggle flash</string>
+    <string name="scan_auto_fallback_banner">Auto edge scanner unavailable on this device. Switched to Manual Scan.</string>
+    <string name="scan_status_capturing">Capturing &amp; processing…</string>
+    <string name="scan_status_hold_steady">Document detected — hold steady…</string>
+    <string name="scan_status_align_auto">Point camera at a document for auto-capture</string>
+    <string name="scan_status_align_manual">Align document and tap Capture</string>
+    <string name="scan_pages_badge">%1$d pages</string>
+    <string name="scan_capture_action">Capture</string>
+    <string name="scan_permission_rationale_title">Camera access needed</string>
+    <string name="scan_permission_rationale_body">PDF Fleet uses your camera only to scan paper documents offline on your device. Scans are never uploaded automatically.</string>
+    <string name="scan_permission_denied_title">Camera permission denied</string>
+    <string name="scan_permission_denied_body">Camera access is required to scan documents. Enable Camera permission in Settings or try again.</string>
+    <string name="scan_grant_camera_action">Allow Camera Access</string>
+    <string name="scan_open_settings_action">Open App Settings</string>
+    <string name="scan_camera_error_title">Camera unavailable</string>
+    <string name="scan_camera_error_body">Could not start camera: %1$s</string>
+    <string name="scan_camera_retry">Retry Camera</string>
+    <string name="scan_error_no_camera_hardware">No camera hardware detected on this device.</string>
+    <string name="scan_crop_title">Adjust 4 Corners</string>
+    <string name="scan_crop_hint">Drag the 4 green corner handles to fit the document edges.</string>
+    <string name="scan_crop_auto_detect">Auto Detect</string>
+    <string name="scan_crop_auto_detect_found">Document edges detected</string>
+    <string name="scan_crop_auto_detect_not_found">No clear edges found — drag the 4 corners manually.</string>
+    <string name="scan_crop_4_corners">Adjust corners</string>
+    <string name="scan_single_preview_title">Review Scan</string>
+    <string name="scan_auto_cropped_badge">Auto-cropped &amp; straightened</string>
+    <string name="scan_retake_action">Retake</string>
+    <string name="scan_accept_add_next">Add Next</string>
+    <string name="scan_accept_page">Accept</string>
+    <string name="scan_add_pages">Add Page</string>
+    <string name="scan_save_export">Save / Export</string>
+    <string name="scan_pages_count">%1$d scanned page(s)</string>
+    <string name="scan_filter_all_label">Tap to apply to all pages</string>
+    <string name="scan_filter_colour">Colour</string>
+    <string name="scan_filter_grayscale">Grayscale</string>
+    <string name="scan_filter_bw">B&amp;W</string>
+    <string name="scan_processing_jpegs_title">Exporting JPEG images…</string>
+    <string name="scan_save_sheet_title">Save Scan</string>
+    <string name="scan_format_pdf">PDF (.pdf)</string>
+    <string name="scan_format_jpeg">JPEG (.jpg)</string>
+    <string name="scan_save_all_jpegs_my_docs">Save All JPEGs to My Documents</string>
+    <string name="scan_share_jpegs">Share JPEG</string>
+    <string name="scan_saved_title">Scan Saved</string>
+    <string name="scan_saved_jpeg_body">Saved %1$d JPEG file(s) (%2$s) in My Documents.</string>
+    <string name="scan_error_capture_failed">Could not capture photo. Please try again.</string>
+    <string name="scan_error_capture_cancelled">Photo capture cancelled.</string>
+    <string name="scan_error_camera_unavailable">Camera could not be started on this device.</string>
+    <string name="scan_error_process_failed">Could not process the scanned image. Please retake.</string>
+    <string name="scan_error_save_failed">Could not save the scanned file. Please try again.</string>
+    <string name="scan_share_chooser_title">Share Scan via</string>
+
+    <!-- Stage 2c: Hindi + English OCR (On-Device) -->
+    <string name="ocr_extract_action">Extract Text (OCR)</string>
+    <string name="ocr_home_quick_subtitle">Hindi &amp; English • On-device</string>
+    <string name="ocr_badge_saved_short">OCR</string>
+    <string name="ocr_screen_title">Extract Text (OCR)</string>
+    <string name="ocr_on_device_subtitle">On-device OCR • No cloud upload</string>
+    <string name="ocr_pick_gallery_images">Pick Gallery Images</string>
+    <string name="ocr_rerun_action">Re-run OCR</string>
+    <string name="ocr_copy_all">Copy All</string>
+    <string name="ocr_share_text">Share</string>
+    <string name="ocr_save_action">Save / TXT</string>
+    <string name="ocr_separate_storage_notice">OCR text is saved separately with your document in My Documents. Original PDFs are not modified into searchable PDFs.</string>
+    <string name="ocr_saved_with_doc_badge">OCR text saved with document in My Documents</string>
+    <string name="ocr_warning_blurry_partial">One or more pages look blurry. Check and edit the extracted text if needed.</string>
+    <string name="ocr_language_section_title">OCR Language (On-Device)</string>
+    <string name="ocr_language_section_subtitle">Reads printed script in the image offline (does not translate).</string>
+    <string name="ocr_lang_auto_both">Auto (EN + HI)</string>
+    <string name="ocr_lang_english">English</string>
+    <string name="ocr_lang_hindi">Hindi</string>
+    <string name="ocr_translate_section_title">Translate Extracted Text</string>
+    <string name="ocr_translate_mode_original">Original</string>
+    <string name="ocr_translate_mode_hindi">Hindi</string>
+    <string name="ocr_translate_mode_english">English</string>
+    <string name="ocr_translating_downloading_pack">Downloading offline translation pack (one-time)…</string>
+    <string name="ocr_translating_page_hindi">Translating page %1$d to Hindi…</string>
+    <string name="ocr_translating_page_english">Translating page %1$d to English…</string>
+    <string name="ocr_translated_badge_hindi">Translated: Hindi</string>
+    <string name="ocr_translated_badge_english">Translated: English</string>
+    <string name="ocr_hindi_translate_hint">Only English text was found in this image. Tap Translate to Hindi to convert it into Hindi.</string>
+    <string name="ocr_translate_to_hindi_cta">Translate to Hindi</string>
+    <string name="ocr_translate_retry">Retry</string>
+    <string name="ocr_translate_error_no_internet">No internet connection. Connect once to download the offline translation pack.</string>
+    <string name="ocr_translate_error_timeout">Translation timed out. Please try again.</string>
+    <string name="ocr_translate_error_quota">Translation limit reached right now. Please try again in a moment.</string>
+    <string name="ocr_translate_error_generic">Could not translate text right now. Please try again.</string>
+    <string name="ocr_processing_title">Recognizing text on device…</string>
+    <string name="ocr_processing_progress">Processing page %1$d of %2$d…</string>
+    <string name="ocr_empty_title">Hindi &amp; English Text Recognition</string>
+    <string name="ocr_empty_body">Pick one or more photos from your gallery, or extract text directly from scanned pages and image-only PDFs — 100% offline on your device.</string>
+    <string name="ocr_error_no_text_found">No readable text was found. Try switching language or choosing a clearer image.</string>
+    <string name="ocr_error_blurry_image">Image appears too blurry to read text reliably. Please retake or pick a sharper photo.</string>
+    <string name="ocr_error_model_unavailable">On-device OCR model could not be initialized on this device. Please try again later.</string>
+    <string name="ocr_error_cancelled">Text extraction cancelled.</string>
+    <string name="ocr_error_low_memory">Low memory while processing image. Close other apps or try fewer pages at once.</string>
+    <string name="ocr_error_unreadable">Could not read the selected file. Please pick it again.</string>
+    <string name="ocr_error_permission_lost">Permission lost. Please pick the image or file again.</string>
+    <string name="ocr_error_image_too_large">Image too large to process. Try a smaller image.</string>
+    <string name="ocr_error_unsupported_format">Unsupported format. Choose a JPG, PNG, WebP, HEIC, or PDF file.</string>
+    <string name="ocr_error_file_not_found">File not found or empty. Please pick it again.</string>
+    <string name="ocr_error_corrupted_file">Corrupted or damaged image or PDF file.</string>
+    <string name="ocr_error_pdf_password_protected">PDF is password-protected. Unlock it first to extract text.</string>
+    <string name="ocr_error_save_failed">Could not save the extracted text. Please try again.</string>
+    <string name="ocr_pick_another_image">Pick Image</string>
+    <string name="ocr_badge_blurry">Blurry</string>
+    <string name="ocr_done_editing">Done editing</string>
+    <string name="ocr_edit_text">Edit text</string>
+    <string name="ocr_copy_page">Copy page text</string>
+    <string name="ocr_share_page">Share page text</string>
+    <string name="ocr_edit_placeholder">Edit or type extracted text…</string>
+    <string name="ocr_page_no_text_blurry">No text detected on this page (image appears blurry).</string>
+    <string name="ocr_page_no_text">No text detected on this page.</string>
+    <string name="ocr_save_sheet_title">Save Extracted Text</string>
+    <string name="ocr_action_save_with_doc">Save OCR with %1$s</string>
+    <string name="ocr_action_save_txt_my_docs">Save as TXT in My Documents</string>
+    <string name="ocr_action_save_txt_device">Save as TXT to Device (Files)</string>
+    <string name="ocr_action_share_txt_file">Share as .TXT File</string>
+    <string name="ocr_copied_all">All extracted text copied to clipboard.</string>
+    <string name="ocr_copied_page">Page text copied to clipboard.</string>
+    <string name="ocr_saved_txt_snackbar">Saved \"%1$s\" (%2$s).</string>
+    <string name="ocr_saved_with_doc_snackbar">OCR text saved with \"%1$s\" in My Documents.</string>
+    <string name="ocr_share_chooser_title">Share Extracted Text via</string>
+    <string name="ocr_page_header_word">Page</string>
+
+    <!-- UI Update: PDF Fleet Reference Design Strings (English) -->
+    <!-- Home 4x2 Tools + More Tools + Recent + FAB Popup -->
+    <string name="home_tool_extract_text">Extract Text</string>
+    <string name="home_tool_scan_doc">Scan Doc</string>
+    <string name="home_tool_image_to_pdf">Image to PDF</string>
+    <string name="home_tool_id_card">ID Card</string>
+    <string name="home_tool_create_sign">Create Sign</string>
+    <string name="home_tool_merge_pdf">Merge PDF</string>
+    <string name="home_tool_split_pdf">Split PDF</string>
+    <string name="home_tool_lock_pdf">Lock PDF</string>
+    <string name="home_more_tools">More Tools</string>
+    <string name="home_more_tools_subtitle">Chat with PDF, AI Summary, Edit, Compress, Convert, PDF Viewer</string>
+    <string name="home_tool_compress">Compress</string>
+    <string name="home_tool_convert">Convert</string>
+    <string name="home_recent_label">Recent</string>
+    <string name="home_all_files">All Files</string>
+    <string name="home_recent_empty_hint">No recent files yet. Tap + to scan or import.</string>
+    <string name="home_fab_add_desc">Add document</string>
+    <string name="home_popup_gallery">Gallery</string>
+    <string name="home_popup_camera">Camera</string>
+    <string name="home_settings_desc">Settings</string>
+
+    <!-- Files Screen, Tabs, Menu, Filter, Sort, Actions -->
+    <string name="files_screen_title">Files</string>
+    <string name="files_tab_pdf">PDF</string>
+    <string name="files_tab_jpeg">JPEG</string>
+    <string name="files_search_hint">Search files…</string>
+    <string name="files_search_desc">Search</string>
+    <string name="files_menu_filter">Filter</string>
+    <string name="files_menu_sort_by">Sort by</string>
+    <string name="files_menu_grid">Grid</string>
+    <string name="files_menu_list">List</string>
+    <string name="files_empty_title">No files found</string>
+    <string name="files_empty_body">Scan a document or convert images to PDF and they will appear here.</string>
+    <string name="files_filter_clear">Clear filter</string>
+    <string name="files_action_share">Share</string>
+    <string name="files_action_rename">Rename</string>
+
+    <!-- Filter Sheet Items -->
+    <string name="filter_title">Filter</string>
+    <string name="filter_all">All Files</string>
+    <string name="filter_extracted_text">Extracted Text</string>
+    <string name="filter_scanned_documents">Scanned Documents</string>
+    <string name="filter_image_to_pdf">Image to PDF</string>
+    <string name="filter_id_cards">ID Cards</string>
+    <string name="filter_merged_pdf">Merged PDF</string>
+    <string name="filter_split_pdf">Split PDF</string>
+    <string name="filter_signatures">Signatures</string>
+    <string name="filter_lock_pdf">Lock PDF</string>
+
+    <!-- Sort By Sheet Items -->
+    <string name="sort_title">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_file_size">File Size</string>
+    <string name="sort_new_to_old">From new to old</string>
+    <string name="sort_old_to_new">From old to new</string>
+
+    <!-- File Actions Bottom Sheet -->
+    <string name="file_action_add_favourite">Add to Favourite</string>
+    <string name="file_action_remove_favourite">Remove from Favourite</string>
+    <string name="file_action_merge_pdf">Merge PDF</string>
+    <string name="file_action_split_pdf">Split PDF</string>
+    <string name="file_action_lock_pdf">Lock PDF</string>
+    <string name="file_action_delete">Delete</string>
+    <string name="file_action_share">Share</string>
+    <string name="file_added_favourite">Added to Favourites</string>
+    <string name="file_removed_favourite">Removed from Favourites</string>
+
+    <!-- Rename, Delete, Save As, Password & Loading Dialogs -->
+    <string name="dialog_rename_title">Rename</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="dialog_okay">Okay</string>
+    <string name="dialog_delete_title">Delete file?</string>
+    <string name="dialog_delete_body">Are you sure you want to permanently delete \"%1$s\" from this device?</string>
+    <string name="dialog_delete_confirm">Delete</string>
+    <string name="snackbar_file_renamed">Renamed to \"%1$s\"</string>
+    <string name="snackbar_file_rename_failed">Could not rename file. Name may already exist.</string>
+    <string name="snackbar_file_deleted">File deleted</string>
+    <string name="snackbar_file_delete_failed">Could not delete file</string>
+
+    <string name="dialog_save_as_title">Save As</string>
+    <string name="dialog_file_type">File Type</string>
+    <string name="dialog_type_pdf">PDF</string>
+    <string name="dialog_type_jpg">JPG</string>
+    <string name="dialog_save_to_device_also">Save copy to Device (Files)</string>
+
+    <string name="dialog_enter_password">Enter Password</string>
+    <string name="dialog_set_password">Set Password</string>
+    <string name="dialog_confirm_password">Confirm Password</string>
+    <string name="dialog_password_mismatch">Passwords do not match.</string>
+    <string name="dialog_loading_label">Loading</string>
+
+    <!-- PDF Created Success Screen -->
+    <string name="success_pdf_created_title">PDF File Created Successfully!</string>
+    <string name="success_jpeg_created_title">JPEG File Created Successfully!</string>
+    <string name="success_action_open">Open</string>
+    <string name="success_action_mail">Mail</string>
+    <string name="success_action_share">Share</string>
+    <string name="success_mail_chooser_title">Send via Mail</string>
+    <string name="success_mail_failed">Could not open mail app.</string>
+
+    <!-- Favourites & Locked PDF Screens -->
+    <string name="favourites_screen_title">Favourites</string>
+    <string name="favourites_empty_title">No favourites yet</string>
+    <string name="favourites_empty_body">Tap the 3-dot menu on any file and select \"Add to Favourite\" to pin it here.</string>
+
+    <string name="locked_pdf_screen_title">Locked PDF</string>
+    <string name="locked_pdf_coming_soon_title">Password Protection — Coming soon</string>
+    <string name="locked_pdf_coming_soon_body">On-device PDF encryption and locked file management are coming in an upcoming update. Your existing password-protected PDFs can already be opened in the PDF Viewer.</string>
+    <string name="locked_pdf_preview_enter_pwd">Preview Enter Password Dialog</string>
+    <string name="locked_pdf_preview_set_pwd">Preview Set Password Dialog</string>
+    <string name="locked_pdf_dialog_coming_soon_note">Coming soon — PDF locking is not active yet.</string>
+
+    <!-- Text Extracted (OCR) Screen Reference Labels -->
+    <string name="ocr_reference_title">Text Extracted</string>
+    <string name="ocr_action_copy_short">Copy</string>
+    <string name="ocr_action_share_short">Share</string>
+    <string name="ocr_action_save_short">Save</string>
+
+    <!-- Settings Reference Items -->
+    <string name="settings_row_favourites">Favourites</string>
+    <string name="settings_row_language">Language</string>
+    <string name="settings_row_theme">Theme</string>
+    <string name="settings_row_lock_pdf">Lock PDF</string>
+    <string name="settings_row_send_feedback">Send Feedback</string>
+    <string name="settings_row_privacy_policy">Privacy Policy</string>
+    <string name="settings_row_version">Version</string>
+    <string name="settings_row_storage">Storage &amp; Cache</string>
+    <string name="settings_theme_dialog_title">Choose Theme</string>
+    <string name="settings_language_dialog_title">Choose Language</string>
+    <string name="settings_feedback_body_clean">PDF Fleet is 100% free, ad-free, and local-first. Your documents stay private on your device with no auto-uploads or accounts required.</string>
+
+    <!-- Coming Soon Dedicated Tool Screens -->
+    <string name="coming_soon_screen_subtitle">This tool is under development and will run privately on your device.</string>
+    <string name="coming_soon_back_home">Back to Home</string>
+    <string name="coming_soon_desc_id_card">Scan front and back of ID cards onto a single clean A4 page locally on your device.</string>
+    <string name="coming_soon_desc_create_sign">Draw or import your handwritten signature and place it onto PDF pages offline.</string>
+    <string name="coming_soon_desc_merge_pdf">Combine multiple PDF documents into one organized file on your device.</string>
+    <string name="coming_soon_desc_split_pdf">Split a PDF into separate files or extract chosen page ranges locally.</string>
+    <string name="coming_soon_desc_chat_pdf">Ask questions about your PDF documents in Hindi and English with explicit privacy consent.</string>
+    <string name="coming_soon_desc_ai_summary">Generate concise summaries and key takeaways from your documents in Hindi and English.</string>
+    <string name="coming_soon_desc_edit_pdf">Annotate, highlight, reorder pages, and edit PDF content on-device.</string>
+    <string name="coming_soon_desc_compress">Reduce PDF file size cleanly on-device while preserving readability.</string>
+    <string name="coming_soon_desc_convert">Convert PDFs to Word, Excel, PowerPoint, or convert web pages to PDF locally in a future update.</string>
+
+    <!-- Stage 3a: Manage PDF Tools -->
+    <string name="home_more_tools_subtitle_stage3a">Compress, PDF to Image/TXT, Text to PDF, Page Tools &amp; Viewer</string>
+    <string name="tools_group_more_coming_soon">Coming Soon</string>
+    <string name="file_action_unlock_pdf">Unlock PDF</string>
+    <string name="file_action_rotate_pages">Rotate Pages</string>
+    <string name="file_action_delete_pages">Delete Pages</string>
+    <string name="file_action_reorder_pages">Reorder Pages</string>
+    <string name="file_action_extract_pages">Extract Pages</string>
+
+    <string name="manage_pick_from_device">Pick PDF from Device</string>
+    <string name="manage_pick_from_my_docs">Pick from Files</string>
+    <string name="manage_my_docs_sheet_title">Choose PDF from Files</string>
+    <string name="manage_no_my_docs_pdfs">No PDFs in Files yet. Pick a PDF from your device.</string>
+    <string name="manage_output_filename_label">New file name</string>
+    <string name="manage_pages_count_format">%1$d pages • %2$s</string>
+    <string name="manage_processing_progress">Processing %1$d of %2$d…</string>
+    <string name="manage_change_pdf">Change PDF</string>
+    <string name="manage_new_file_note">Always saves as a new PDF — your original file is never modified.</string>
+    <string name="manage_error_corrupted">This PDF appears damaged or unreadable.</string>
+    <string name="manage_error_password_protected">This PDF is password-protected. Unlock it first using Unlock PDF.</string>
+    <string name="manage_error_low_storage">Not enough free storage space to complete this operation.</string>
+    <string name="manage_error_save_failed">Could not save the new PDF file. Please try again.</string>
+    <string name="manage_error_read_failed">Could not read the selected PDF file.</string>
+    <string name="manage_error_cancelled">Operation cancelled.</string>
+    <string name="manage_error_empty_result">At least one page must remain in the PDF.</string>
+
+    <!-- Merge PDF -->
+    <string name="merge_empty_title">Merge Multiple PDFs</string>
+    <string name="merge_empty_body">Pick 2 or more PDFs from your device or Files, drag to reorder them, and combine into a single new PDF.</string>
+    <string name="merge_add_pdfs">Add PDFs</string>
+    <string name="merge_need_two_hint">Pick at least 2 PDFs to merge (%1$d selected)</string>
+    <string name="merge_reorder_hint">Drag handle or long-press a PDF card to reorder</string>
+    <string name="merge_action_button">Merge %1$d PDFs</string>
+    <string name="merge_total_pages">%1$d total pages</string>
+
+    <!-- Split PDF -->
+    <string name="split_empty_title">Split PDF Document</string>
+    <string name="split_empty_body">Choose a PDF to split by custom page ranges or split every page into a separate PDF file.</string>
+    <string name="split_mode_range">Page Range</string>
+    <string name="split_mode_single">Single Pages</string>
+    <string name="split_range_label">Page ranges (e.g. 1-3, 5, 7-9)</string>
+    <string name="split_range_helper">Each comma-separated range saves as a separate PDF in Files.</string>
+    <string name="split_range_invalid">Enter valid page numbers between 1 and %1$d (e.g. 1-3, 4-5).</string>
+    <string name="split_preset_first_half">First Half</string>
+    <string name="split_preset_second_half">Second Half</string>
+    <string name="split_single_info">This will create %1$d separate single-page PDFs in Files.</string>
+    <string name="split_action_button">Split PDF</string>
+    <string name="split_multi_created_note">%1$d PDF files created and saved to Files.</string>
+
+    <!-- Page Tools: Rotate, Delete, Reorder, Extract -->
+    <string name="pages_empty_body_rotate">Pick a PDF to rotate individual pages left or right with live page thumbnails.</string>
+    <string name="pages_empty_body_delete">Pick a PDF and tap pages you want to remove before saving a new PDF.</string>
+    <string name="pages_empty_body_reorder">Pick a PDF and drag and drop page thumbnails to rearrange their order.</string>
+    <string name="pages_empty_body_extract">Pick a PDF and select pages to extract into a new PDF.</string>
+    <string name="pages_rotate_all_left">All Left</string>
+    <string name="pages_rotate_all_right">All Right</string>
+    <string name="pages_reset_action">Reset</string>
+    <string name="pages_save_rotated">Save Rotated PDF</string>
+    <string name="pages_delete_selected_count">%1$d marked for deletion • %2$d remaining</string>
+    <string name="pages_save_deleted">Delete %1$d Page(s)</string>
+    <string name="pages_delete_select_hint">Tap pages to mark them for deletion</string>
+    <string name="pages_delete_none_selected">Select at least 1 page to delete.</string>
+    <string name="pages_reorder_hint">Drag handle or long-press a page card to reorder</string>
+    <string name="pages_save_reordered">Save Reordered PDF</string>
+    <string name="pages_extract_selected_count">%1$d of %2$d pages selected</string>
+    <string name="pages_extract_select_hint">Tap pages to extract into a new PDF</string>
+    <string name="pages_select_all">Select All</string>
+    <string name="pages_clear_selection">Clear</string>
+    <string name="pages_save_extracted">Extract %1$d Page(s)</string>
+    <string name="pages_marked_deleted_badge">Delete</string>
+    <string name="pages_original_page_label">Original page %1$d</string>
+
+    <!-- Lock & Unlock PDF -->
+    <string name="locked_pdf_lock_a_pdf">Lock PDF</string>
+    <string name="locked_pdf_unlock_from_device">Unlock from Device</string>
+    <string name="locked_pdf_list_header">Locked PDFs (%1$d)</string>
+    <string name="locked_pdf_empty_title">No locked PDFs in Files</string>
+    <string name="locked_pdf_empty_body">Tap \"Lock PDF\" to protect a PDF with a password, or unlock a password-protected PDF from your device.</string>
+    <string name="locked_pdf_unlock_action">Unlock</string>
+    <string name="locked_pdf_badge">Locked</string>
+    <string name="locked_pdf_already_encrypted">This PDF is already password-protected.</string>
+    <string name="locked_pdf_not_encrypted">This PDF is not password-protected.</string>
+    <string name="locked_pdf_unlock_subtitle">Enter the password for \"%1$s\" to save a new unlocked PDF.</string>
+    <string name="locked_pdf_set_subtitle">Set a password for \"%1$s\". A new locked PDF will be saved without altering the original.</string>
+    <string name="dialog_password_empty_error">Password cannot be empty.</string>
+
+    <!-- Stage 3b: Compress PDF, PDF to Image, PDF to TXT, Text to PDF -->
+    <string name="tools_group_convert_compress">Compress &amp; Convert</string>
+    <string name="tools_group_manage_pages">Page Tools &amp; Viewer</string>
+    <string name="tool_pdf_to_image">PDF to Image</string>
+    <string name="file_action_compress_pdf">Compress PDF</string>
+    <string name="file_action_pdf_to_image">PDF to Image</string>
+    <string name="file_action_pdf_to_txt">PDF to TXT</string>
+    <string name="file_action_text_to_pdf">Convert to PDF</string>
+
+    <string name="files_tab_txt">TXT</string>
+    <string name="success_txt_created_title">TXT File Created Successfully!</string>
+    <string name="success_png_created_title">PNG File Created Successfully!</string>
+    <string name="success_images_created_title">Images Created Successfully!</string>
+
+    <string name="convert_error_oom">Page is too large for device memory. Try a lower quality or fewer pages.</string>
+    <string name="convert_error_empty_input">Please enter text or select at least one page first.</string>
+    <string name="convert_error_save_failed">Could not save the new file. Please try again.</string>
+    <string name="convert_error_read_failed">Could not read the selected file.</string>
+    <string name="convert_new_file_note">Always saves as a new file in Files — your original is never modified.</string>
+
+    <!-- Compress PDF -->
+    <string name="compress_empty_title">Compress PDF</string>
+    <string name="compress_empty_body">Choose a PDF to shrink its file size on your device using High, Balanced, or Low compression.</string>
+    <string name="compress_original_size_label">Original Size</string>
+    <string name="compress_new_size_label">New Size</string>
+    <string name="compress_saved_label">Saved</string>
+    <string name="compress_level_section_title">Compression Level</string>
+    <string name="compress_level_high">High Compression</string>
+    <string name="compress_level_high_desc">Smallest file size. Strongest image optimization.</string>
+    <string name="compress_level_balanced">Balanced Compression</string>
+    <string name="compress_level_balanced_desc">Recommended. Good size savings with clear readability.</string>
+    <string name="compress_level_low">Low Compression</string>
+    <string name="compress_level_low_desc">Highest clarity with gentle image optimization.</string>
+    <string name="compress_recommended_badge">Recommended</string>
+    <string name="compress_action_button">Compress PDF</string>
+    <string name="compress_success_subtitle">%1$s → %2$s (%3$d%% saved)</string>
+    <string name="compress_unreduced_title">Already Well Optimized (0%% saved)</string>
+    <string name="compress_unreduced_body">This PDF could not be reduced further at this level (Original: %1$s, Best result: %2$s). Text-only or already-compressed PDFs often cannot be shrunk more.</string>
+    <string name="compress_try_higher_button">Try Higher Compression</string>
+    <string name="compress_save_copy_anyway">Save Copy Anyway</string>
+    <string name="compress_unreduced_copy_note">Saved as a new copy (%1$s — 0%% size reduction).</string>
+
+    <!-- PDF to Image -->
+    <string name="pdf_to_img_empty_title">PDF to Image</string>
+    <string name="pdf_to_img_empty_body">Convert all pages or selected pages of a PDF into high-clarity JPG or PNG images in Files.</string>
+    <string name="pdf_to_img_pages_mode_label">Pages to Convert</string>
+    <string name="pdf_to_img_mode_all">All Pages (%1$d)</string>
+    <string name="pdf_to_img_mode_selected">Selected Pages</string>
+    <string name="pdf_to_img_format_label">Image Format</string>
+    <string name="pdf_to_img_format_jpg">JPG</string>
+    <string name="pdf_to_img_format_png">PNG</string>
+    <string name="pdf_to_img_quality_label">Image Quality</string>
+    <string name="pdf_to_img_quality_high">High</string>
+    <string name="pdf_to_img_quality_medium">Balanced</string>
+    <string name="pdf_to_img_quality_standard">Compact</string>
+    <string name="pdf_to_img_png_note">PNG is lossless; quality controls page render resolution.</string>
+    <string name="pdf_to_img_select_hint">Tap page thumbnails to include them (%1$d selected)</string>
+    <string name="pdf_to_img_action_button">Convert %1$d Page(s) to %2$s</string>
+    <string name="pdf_to_img_multi_note">%1$d %2$s images saved to Files.</string>
+
+    <!-- PDF to TXT -->
+    <string name="pdf_to_txt_empty_title">PDF to TXT</string>
+    <string name="pdf_to_txt_empty_body">Extract selectable text directly from a PDF file. For scanned PDFs, you can switch to Hindi/English OCR in one tap.</string>
+    <string name="pdf_to_txt_scanned_title">Scanned PDF Detected (No Text Layer)</string>
+    <string name="pdf_to_txt_scanned_body">This %1$d-page PDF has no selectable text layer, so it appears to be scanned or image-based. Run our on-device Hindi / English OCR to extract its text instead.</string>
+    <string name="pdf_to_txt_run_ocr_button">Run Hindi / English OCR</string>
+    <string name="pdf_to_txt_partial_scanned_note">%1$d page(s) had no text layer. You can run OCR to read scanned pages too.</string>
+    <string name="pdf_to_txt_extracted_stats">%1$d pages • %2$d words</string>
+    <string name="pdf_to_txt_preview_label">Extracted Text</string>
+    <string name="pdf_to_txt_save_button">Save as TXT</string>
+    <string name="pdf_to_txt_copy_button">Copy Text</string>
+
+    <!-- Text to PDF -->
+    <string name="text_to_pdf_title">Text to PDF</string>
+    <string name="text_to_pdf_open_txt_device">Open .TXT</string>
+    <string name="text_to_pdf_pick_txt_files">From Files</string>
+    <string name="text_to_pdf_clear_button">Clear</string>
+    <string name="text_to_pdf_input_hint">Type or paste your text here…\nहिंदी (देवनागरी) और English दोनों सही से रेंडर होते हैं।</string>
+    <string name="text_to_pdf_devanagari_ready">English &amp; Hindi (Devanagari) supported</string>
+    <string name="text_to_pdf_char_word_count">%1$d words • %2$d chars</string>
+    <string name="text_to_pdf_imported_chip">Loaded: %1$s</string>
+    <string name="text_to_pdf_font_size_label">Font Size</string>
+    <string name="text_to_pdf_page_size_label">Page Size</string>
+    <string name="text_to_pdf_page_a4">A4</string>
+    <string name="text_to_pdf_page_letter">Letter</string>
+    <string name="text_to_pdf_action_button">Create PDF</string>
+    <string name="text_to_pdf_pages_created_note">Created %1$d-page PDF saved to Files.</string>
+    <string name="text_to_pdf_my_docs_txt_title">Choose .TXT from Files</string>
+    <string name="text_to_pdf_no_my_docs_txt">No .TXT files in Files yet. Open a .TXT file from your device or type text directly.</string>
+
+    <!-- Image Viewer -->
+    <string name="image_viewer_title">Image Viewer</string>
+    <string name="image_viewer_page_counter">%1$d / %2$d</string>
+    <string name="image_viewer_extract_ocr">Extract Text (OCR)</string>
+    <string name="image_viewer_load_error">Could not display this image.</string>
+
+    <!-- Stage 3c: Additional Tools & Basic Office Conversions -->
+    <string name="home_more_tools_subtitle_stage3c">Watermark, Page Numbers, Header/Footer, Extract, Print, Word/Excel/PPT</string>
+    <string name="tools_group_additional_tools">Additional PDF Tools</string>
+    <string name="tools_group_basic_office">Basic Office Conversions</string>
+    <string name="files_tab_office">DOCS</string>
+
+    <string name="tool_watermark_pdf">Watermark</string>
+    <string name="tool_pdf_to_word">PDF to Word</string>
+    <string name="tool_pdf_to_excel">PDF to Excel</string>
+    <string name="tool_pdf_to_ppt">PDF to PPT</string>
+
+    <string name="file_action_watermark">Add Watermark</string>
+    <string name="file_action_page_numbers">Add Page Numbers</string>
+    <string name="file_action_header_footer">Header &amp; Footer</string>
+    <string name="file_action_extract_images">Extract Images</string>
+    <string name="file_action_long_image">Share as Long Image</string>
+    <string name="file_action_print_pdf">Print PDF</string>
+    <string name="file_action_pdf_to_word">PDF to Word (.docx)</string>
+    <string name="file_action_pdf_to_excel">PDF to Excel (.xlsx)</string>
+    <string name="file_action_pdf_to_ppt">PDF to PowerPoint (.pptx)</string>
+
+    <!-- Stage 3c Success & Error Messages -->
+    <string name="success_docx_created_title">Word File Created Successfully!</string>
+    <string name="success_xlsx_created_title">Excel File Created Successfully!</string>
+    <string name="success_pptx_created_title">PowerPoint File Created Successfully!</string>
+    <string name="success_long_image_created_title">Long Image Created Successfully!</string>
+    <string name="office_open_chooser_title">Open With</string>
+    <string name="office_open_no_app">No app installed to open this file type. Use Share or Mail to send it.</string>
+    <string name="stage3c_ocr_progress">Running on-device OCR (%1$d / %2$d)…</string>
+    <string name="stage3c_error_no_images">No embedded images were found in this PDF.</string>
+    <string name="stage3c_error_no_text">No text could be extracted from this PDF.</string>
+    <string name="stage3c_error_page_limit">Long Image supports up to %1$d pages at once for memory safety.</string>
+    <string name="stage3c_error_invalid_pages">Please select at least one page.</string>
+
+    <!-- Watermark -->
+    <string name="watermark_empty_title">Add Watermark to PDF</string>
+    <string name="watermark_empty_body">Place a custom text or image watermark with control over size, colour, opacity, position, and target pages.</string>
+    <string name="watermark_tab_text">Text</string>
+    <string name="watermark_tab_image">Image</string>
+    <string name="watermark_text_label">Watermark Text</string>
+    <string name="watermark_text_hint">e.g. CONFIDENTIAL, DRAFT, या हिंदी टेक्स्ट</string>
+    <string name="watermark_size_label">Text Size (%1$d pt)</string>
+    <string name="watermark_color_label">Colour</string>
+    <string name="watermark_opacity_label">Opacity (%1$d%%)</string>
+    <string name="watermark_position_label">Position</string>
+    <string name="watermark_pos_diagonal">Diagonal</string>
+    <string name="watermark_pos_center">Center</string>
+    <string name="watermark_pos_top_left">Top Left</string>
+    <string name="watermark_pos_top_right">Top Right</string>
+    <string name="watermark_pos_bottom_left">Bottom Left</string>
+    <string name="watermark_pos_bottom_right">Bottom Right</string>
+    <string name="watermark_pos_tile">Tile</string>
+    <string name="watermark_pick_image">Pick Watermark Image</string>
+    <string name="watermark_change_image">Change Image</string>
+    <string name="watermark_image_selected">Watermark image selected</string>
+    <string name="watermark_image_scale_label">Image Size</string>
+    <string name="watermark_scale_small">Small</string>
+    <string name="watermark_scale_medium">Medium</string>
+    <string name="watermark_scale_large">Large</string>
+    <string name="watermark_pages_label">Apply To</string>
+    <string name="watermark_pages_all">All Pages (%1$d)</string>
+    <string name="watermark_pages_selected">Selected Pages</string>
+    <string name="watermark_pages_selected_hint">Tap pages to apply watermark (%1$d selected)</string>
+    <string name="watermark_preview_label">Live Preview</string>
+    <string name="watermark_action_button">Apply Watermark</string>
+    <string name="watermark_success_note">Watermark applied to %1$d page(s) and saved to Files.</string>
+
+    <!-- Page Numbers -->
+    <string name="page_numbers_empty_title">Add Page Numbers</string>
+    <string name="page_numbers_empty_body">Stamp clean, customizable page numbers across all pages of your PDF without changing the original file.</string>
+    <string name="page_numbers_position_label">Position</string>
+    <string name="page_numbers_pos_tl">Top Left</string>
+    <string name="page_numbers_pos_tc">Top Center</string>
+    <string name="page_numbers_pos_tr">Top Right</string>
+    <string name="page_numbers_pos_bl">Bottom Left</string>
+    <string name="page_numbers_pos_bc">Bottom Center</string>
+    <string name="page_numbers_pos_br">Bottom Right</string>
+    <string name="page_numbers_start_label">Start Number</string>
+    <string name="page_numbers_format_label">Number Format</string>
+    <string name="page_numbers_font_size_label">Font Size</string>
+    <string name="page_numbers_of_word">of</string>
+    <string name="page_numbers_action_button">Add Page Numbers</string>
+    <string name="page_numbers_success_note">Added page numbers to %1$d page(s) in Files.</string>
+    <string name="stamp_size_small">Small</string>
+    <string name="stamp_size_normal">Normal</string>
+    <string name="stamp_size_large">Large</string>
+
+    <!-- Header & Footer -->
+    <string name="header_footer_empty_title">Add Header &amp; Footer</string>
+    <string name="header_footer_empty_body">Add custom header and/or footer text on every page of your PDF. Supports English and Hindi.</string>
+    <string name="header_footer_header_label">Header Text (optional)</string>
+    <string name="header_footer_header_hint">e.g. Company Name or Document Title</string>
+    <string name="header_footer_footer_label">Footer Text (optional)</string>
+    <string name="header_footer_footer_hint">e.g. Private &amp; Confidential</string>
+    <string name="header_footer_header_align">Header Alignment</string>
+    <string name="header_footer_footer_align">Footer Alignment</string>
+    <string name="align_left">Left</string>
+    <string name="align_center">Center</string>
+    <string name="align_right">Right</string>
+    <string name="header_footer_action_button">Apply Header &amp; Footer</string>
+    <string name="header_footer_success_note">Header &amp; footer applied to %1$d page(s) in Files.</string>
+
+    <!-- Extract Images -->
+    <string name="extract_images_empty_title">Extract Embedded Images</string>
+    <string name="extract_images_empty_body">Find and save original images embedded inside a PDF directly into Files (JPEG/PNG).</string>
+    <string name="extract_images_info_body">Scans every page of this PDF and saves embedded photos or graphics as separate image files in Files.</string>
+    <string name="extract_images_action_button">Extract Images</string>
+    <string name="extract_images_success_note">%1$d embedded image(s) saved to Files.</string>
+    <string name="extract_images_none_title">No Embedded Images Found</string>
+    <string name="extract_images_none_body">This PDF does not contain extractable embedded images (it may contain only vector text or drawings). To save full pages as images, use PDF to Image.</string>
+
+    <!-- Share as Long Image -->
+    <string name="long_image_empty_title">Share as Long Image</string>
+    <string name="long_image_empty_body">Stitch multiple PDF pages vertically into one continuous scrollable image ready to save or share.</string>
+    <string name="long_image_limit_warning_title">Page Limit: Up to %1$d Pages</string>
+    <string name="long_image_limit_warning_body">This PDF has %1$d pages. To keep image quality clear and prevent out-of-memory errors, Long Image supports up to %2$d pages at once. Choose a range of up to %2$d pages below, or use PDF to Image for all pages.</string>
+    <string name="long_image_range_label">Pages to Stitch (%1$d selected / max %2$d)</string>
+    <string name="long_image_from_page">From Page</string>
+    <string name="long_image_to_page">To Page</string>
+    <string name="long_image_range_exceeded">Selected %1$d pages exceeds the safe limit of %2$d pages. Reduce the page range to continue.</string>
+    <string name="long_image_action_button">Create Long Image (%1$d Pages)</string>
+    <string name="long_image_success_note">Stitched %1$d page(s) into one long image in Files.</string>
+
+    <!-- Print PDF -->
+    <string name="print_pdf_empty_title">Print PDF</string>
+    <string name="print_pdf_empty_body">Pick any PDF from your device or Files to print via Android Print Service or save as PDF through a printer.</string>
+    <string name="print_pdf_ready_note">Ready to send to your device printer or print service. Your original file is not modified.</string>
+    <string name="print_pdf_action_button">Print PDF</string>
+
+    <!-- Basic Office Conversions (Word / Excel / PPT) -->
+    <string name="office_basic_warning_title">Basic Text Conversion</string>
+    <string name="office_basic_warning_body">Basic conversion. Layout, tables and images may not be preserved.</string>
+    <string name="office_word_empty_title">PDF to Word (.docx)</string>
+    <string name="office_word_empty_body">Convert a PDF’s text layer (or scanned pages via on-device OCR) into plain paragraphs in a .docx Word document.</string>
+    <string name="office_excel_empty_title">PDF to Excel (.xlsx)</string>
+    <string name="office_excel_empty_body">Extract text rows and detectable columns from a PDF into a simple .xlsx spreadsheet.</string>
+    <string name="office_ppt_empty_title">PDF to PowerPoint (.pptx)</string>
+    <string name="office_ppt_empty_body">Create one .pptx slide per PDF page containing that page’s extracted text.</string>
+    <string name="office_ocr_fallback_title">Use Hindi / English OCR if scanned</string>
+    <string name="office_ocr_fallback_desc">If the PDF has no selectable text layer, automatically run on-device OCR to read scanned pages.</string>
+    <string name="office_ocr_language_label">OCR Language (for scanned PDFs)</string>
+    <string name="office_action_word">Convert to Word (.docx)</string>
+    <string name="office_action_excel">Convert to Excel (.xlsx)</string>
+    <string name="office_action_ppt">Convert to PowerPoint (.pptx)</string>
+    <string name="office_success_note_text_layer">Converted %1$d page(s) from text layer to Files.</string>
+    <string name="office_success_note_ocr">Converted %1$d scanned page(s) using on-device OCR to Files.</string>
+    <string name="office_slide_prefix">Page</string>
+
+    <!-- Stage 4a: PDF Editor (Edit & Annotate) -->
+    <string name="home_more_tools_subtitle_stage4a">Edit PDF, Annotate, Watermark, Page Numbers, Compress &amp; Convert</string>
+    <string name="tools_group_edit_annotate">Edit &amp; Annotate</string>
+    <string name="file_action_edit_pdf">Edit PDF</string>
+    <string name="viewer_action_edit_pdf">Edit PDF</string>
+
+    <string name="editor_empty_title">Edit &amp; Annotate PDF</string>
+    <string name="editor_empty_body">Pick a PDF from your device or Files to add text, overlay edits, images, shapes, highlights, drawings, and comments. Your original file is never overwritten.</string>
+    <string name="editor_autosave_saved_badge">Autosaved</string>
+
+    <string name="editor_action_undo">Undo</string>
+    <string name="editor_action_redo">Redo</string>
+    <string name="editor_action_save">Save</string>
+    <string name="editor_action_apply">Apply</string>
+    <string name="editor_action_delete_selected">Delete</string>
+    <string name="editor_action_edit_content">Edit</string>
+    <string name="editor_action_rotate">Rotate</string>
+    <string name="editor_action_rotate_left">Rotate -15°</string>
+    <string name="editor_action_rotate_right">Rotate +15°</string>
+    <string name="editor_action_resize">Resize</string>
+    <string name="editor_action_place_center">Place at Center</string>
+    <string name="editor_action_view_note">View Note</string>
+    <string name="editor_action_save_as_new_pdf">Save as new PDF</string>
+
+    <string name="editor_tab_edit">Edit</string>
+    <string name="editor_tab_page">Page</string>
+    <string name="editor_tab_annotate">Annotate</string>
+    <string name="editor_tab_sign">Sign</string>
+    <string name="editor_tab_export">Export</string>
+
+    <string name="editor_tool_select">Select</string>
+    <string name="editor_tool_add_text">Add Text</string>
+    <string name="editor_tool_edit_text">Edit Text</string>
+    <string name="editor_tool_image">Image</string>
+    <string name="editor_tool_highlight">Highlight</string>
+    <string name="editor_tool_underline">Underline</string>
+    <string name="editor_tool_strikethrough">Strike</string>
+    <string name="editor_tool_draw">Draw</string>
+    <string name="editor_tool_eraser">Eraser</string>
+    <string name="editor_tool_comment">Comment</string>
+
+    <string name="editor_shape_arrow">Arrow</string>
+    <string name="editor_shape_rect">Rect</string>
+    <string name="editor_shape_circle">Circle</string>
+    <string name="editor_shape_line">Line</string>
+
+    <string name="editor_edit_text_overlay_note">Edits are placed on top of the original text. The original text stays in the file under the cover.</string>
+    <string name="editor_hint_tap_add_text">Tap anywhere on the page to place a text box (supports English &amp; Hindi).</string>
+    <string name="editor_hint_tap_overlay_text">Tap directly on existing text in the PDF to detect and edit it (English &amp; Hindi).</string>
+    <string name="editor_detecting_text">Detecting text under tap…</string>
+    <string name="editor_no_text_at_tap_title">No text found here</string>
+    <string name="editor_no_text_at_tap_body">No editable text was detected at that spot. Would you like to use Add Text to place new text there instead?</string>
+    <string name="editor_hint_eraser">Drag across freehand strokes to erase them.</string>
+    <string name="editor_hint_tap_comment">Tap anywhere on the page to drop a comment note pin.</string>
+    <string name="editor_hint_select_annotation">Tap any highlight, drawing, comment, or edit to select, move, or delete it.</string>
+    <string name="editor_selected_image_label">Selected image</string>
+    <string name="editor_selected_object_hint">Drag to move, drag corner to resize, or tap handles.</string>
+    <string name="editor_selected_annotation_hint">Drag to adjust or tap Delete to remove this annotation.</string>
+
+    <string name="editor_label_thickness">Thickness</string>
+    <string name="editor_label_pen_size">Pen Size</string>
+    <string name="editor_label_font_family">Font Family</string>
+    <string name="editor_label_font_size">Font Size</string>
+    <string name="editor_label_text_color">Text Colour</string>
+    <string name="editor_label_text_bg">Text Background</string>
+    <string name="editor_label_cover_color">Cover Background (hides original text underneath)</string>
+
+    <string name="editor_font_sans">Sans</string>
+    <string name="editor_font_serif">Serif</string>
+    <string name="editor_font_mono">Mono</string>
+    <string name="editor_bg_none">None</string>
+    <string name="editor_style_bold">Bold</string>
+    <string name="editor_style_italic">Italic</string>
+
+    <string name="editor_dialog_add_text_title">Add Text</string>
+    <string name="editor_dialog_update_text_title">Update Text</string>
+    <string name="editor_dialog_edit_text_title">Edit Text (Overlay)</string>
+    <string name="editor_text_input_hint">Type English or Hindi text…</string>
+
+    <string name="editor_comment_add_title">Add Comment Note</string>
+    <string name="editor_comment_view_title">Comment Note</string>
+    <string name="editor_comment_input_hint">Write a note or reminder for this page…</string>
+    <string name="editor_comment_pin_color">Pin Colour</string>
+    <string name="editor_notes_count_chip">Notes (%1$d)</string>
+    <string name="editor_notes_sheet_title">All Comment Notes (%1$d)</string>
+    <string name="editor_notes_empty">No comments added yet. Select Comment and tap on any page to add a note.</string>
+
+    <string name="editor_preview_title">Preview &amp; Save as New PDF</string>
+    <string name="editor_export_baking_honest_note">Honest export note: Your original PDF is never modified. In the new PDF, English/Latin text is written as selectable PDF text; Hindi/Devanagari text, images, shapes, highlights, and drawings are baked onto the page as visual overlays/vectors and cannot be re-selected later. Edit Text overlays cover original text visually underneath. Comments are saved as PDF note annotations with a visible pin badge.</string>
+    <string name="editor_output_filename_label">New PDF file name</string>
+
+    <string name="editor_recover_draft_title">Unsaved Edit Draft Found</string>
+    <string name="editor_recover_draft_body">Recover previous edits for “%1$s” (%2$d items, last autosaved %3$s)?</string>
+    <string name="editor_recover_resume">Recover Draft</string>
+    <string name="editor_recover_discard">Discard</string>
+
+    <string name="editor_exit_title">Leave Editor?</string>
+    <string name="editor_exit_body">Your edits are autosaved locally so you can recover them next time, or you can discard this draft now.</string>
+    <string name="editor_exit_keep_draft">Keep Draft &amp; Exit</string>
+    <string name="editor_exit_discard">Discard Draft</string>
+
+    <string name="editor_saving_progress">Saving edited PDF (page %1$d of %2$d)…</string>
+    <string name="editor_saved_success_note">Saved %1$d edit(s) across %2$d page(s) as a new PDF in Files.</string>
+    <string name="editor_error_image_read">Could not read the selected image.</string>
+    <string name="editor_draft_recovered_snackbar">Previous edit draft recovered.</string>
+    <string name="editor_draft_autosaved_snackbar">Edit draft autosaved locally.</string>
+
+    <!-- Shared Common Actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Scanner / Camera Helpers for ID Card -->
+    <string name="scan_action_crop">Crop</string>
+    <string name="scan_action_rotate">Rotate</string>
+    <string name="scan_action_retake">Retake</string>
+    <string name="scan_action_torch">Flashlight</string>
+    <string name="scan_camera_unavailable_title">Camera Unavailable</string>
+    <string name="scan_permission_title">Camera Permission Needed</string>
+    <string name="scan_permission_rationale">Allow camera access to scan the front and back of your ID card locally on this device.</string>
+    <string name="scan_permission_allow">Allow Camera</string>
+    <string name="scan_permission_open_settings">Open Settings</string>
+
+    <!-- Stage 4b: Create Sign (Home Tool) -->
+    <string name="sign_create_new">Create Signature</string>
+    <string name="sign_local_only_note">Stored locally on this device only. Transparent background PNGs ready to place on any PDF.</string>
+    <string name="sign_tab_draw">Draw</string>
+    <string name="sign_tab_type">Type</string>
+    <string name="sign_tab_image">From Image</string>
+    <string name="sign_empty_title">No Saved Signatures Yet</string>
+    <string name="sign_empty_body">Draw, type, or import a signature image with transparent background. Reuse your saved signatures anytime in the PDF Editor.</string>
+    <string name="sign_saved_count">Saved Signatures (%1$d)</string>
+    <string name="sign_save_signature">Save Signature</string>
+    <string name="sign_rename_title">Rename Signature</string>
+    <string name="sign_name_label">Signature name</string>
+    <string name="sign_name_optional_label">Signature name (optional)</string>
+    <string name="sign_delete_title">Delete Signature?</string>
+    <string name="sign_delete_body">Permanently delete “%1$s” from this device?</string>
+    <string name="sign_draw_hint">Sign here with your finger</string>
+    <string name="sign_clear_pad">Clear</string>
+    <string name="sign_type_input_label">Type your name</string>
+    <string name="sign_type_input_hint">e.g. Aarav Sharma / आरव शर्मा</string>
+    <string name="sign_type_preview_placeholder">Your signature preview appears here</string>
+    <string name="sign_style_classic_script">Classic Script</string>
+    <string name="sign_style_elegant_cursive">Elegant Cursive</string>
+    <string name="sign_style_formal_serif">Formal Serif</string>
+    <string name="sign_style_modern_clean">Modern Clean</string>
+    <string name="sign_pick_image_button">Pick Signature Image from Gallery</string>
+    <string name="sign_image_placeholder">Choose a photo of your signature on plain paper</string>
+    <string name="sign_remove_bg_toggle">Remove light background</string>
+    <string name="sign_remove_bg_hint">Makes white/paper background transparent automatically.</string>
+    <string name="sign_bg_sensitivity">Background removal sensitivity</string>
+    <string name="sign_saved_snackbar">Signature saved locally.</string>
+    <string name="sign_deleted_snackbar">Signature deleted.</string>
+    <string name="sign_error_empty">Please draw, type, or pick a signature first.</string>
+
+    <!-- Stage 4b: ID Card (Home Tool) -->
+    <string name="id_card_privacy_note">Stored only on this device.</string>
+    <string name="id_card_front_label">Front Side</string>
+    <string name="id_card_back_label">Back Side</string>
+    <string name="id_card_swap_sides">Swap Front &amp; Back</string>
+    <string name="id_card_a4_preview_title">A4 Page Layout Preview</string>
+    <string name="id_card_full_preview">Full Preview</string>
+    <string name="id_card_save_a4_pdf">Save A4 PDF</string>
+    <string name="id_card_building_pdf">Creating A4 ID Card PDF…</string>
+    <string name="id_card_processing_image">Processing ID card image…</string>
+    <string name="id_card_saved_subtitle">Front and back placed cleanly on one A4 page. Stored only on this device.</string>
+    <string name="id_card_scan_button">Scan</string>
+    <string name="id_card_gallery_button">Gallery</string>
+    <string name="id_card_scan_front_title">Scan ID Front</string>
+    <string name="id_card_scan_back_title">Scan ID Back</string>
+    <string name="id_card_camera_hint">Align the ID card inside the green frame</string>
+    <string name="id_card_error_missing_sides">Please add both Front and Back sides before saving.</string>
+
+    <!-- Stage 4b: Editor Sign Tab -->
+    <string name="editor_sign_hint">Add a signature, date/time stamp, rubber stamp, or watermark to this PDF.</string>
+    <string name="editor_sign_selected_signature_label">Selected signature</string>
+    <string name="editor_sign_tool_signature">Signature</string>
+    <string name="editor_sign_tool_date_time">Date / Time</string>
+    <string name="editor_sign_tool_stamps">Stamps</string>
+    <string name="editor_sign_tool_watermark">Watermark</string>
+    <string name="editor_sign_picker_title">Add Signature</string>
+    <string name="editor_sign_create_new_section">Create New Signature</string>
+    <string name="editor_sign_save_for_reuse">Also save to My Signatures locally</string>
+    <string name="editor_sign_saved_section">Saved Signatures (%1$d)</string>
+    <string name="editor_sign_saved_empty">No saved signatures yet. Create one above or from Create Sign on Home.</string>
+    <string name="editor_sign_tap_to_place">Tap to place on page</string>
+    <string name="editor_sign_place_on_page">Place on Page</string>
+    <string name="editor_sign_add_to_page">Add to Page</string>
+    <string name="editor_sign_datetime_title">Add Date / Time Stamp</string>
+    <string name="editor_sign_datetime_format_label">Choose Format</string>
+    <string name="editor_sign_datetime_border_toggle">Show border frame</string>
+    <string name="editor_stamp_dialog_title">Add Stamp</string>
+    <string name="editor_stamp_approved">Approved</string>
+    <string name="editor_stamp_confidential">Confidential</string>
+    <string name="editor_stamp_draft">Draft</string>
+    <string name="editor_stamp_custom">Custom Text</string>
+    <string name="editor_stamp_custom_label">Custom stamp text</string>
+    <string name="editor_stamp_custom_hint">e.g. VERIFIED / PAID / सत्यापित</string>
+    <string name="editor_sign_watermark_text_active">Watermark: %1$s</string>
+    <string name="editor_sign_watermark_image_active">Image watermark active</string>
+    <string name="editor_sign_edit_watermark">Edit</string>
+    <string name="editor_sign_remove_watermark">Remove</string>
+
+    <!-- Stage 4b: Editor Page Tab -->
+    <string name="editor_page_summary_title">Page %1$d of %2$d</string>
+    <string name="editor_page_dimensions_fmt">%1$d × %2$d mm • %3$s</string>
+    <string name="editor_page_tool_crop">Crop</string>
+    <string name="editor_page_tool_rotate_left">Rotate Left</string>
+    <string name="editor_page_tool_rotate_right">Rotate Right</string>
+    <string name="editor_page_tool_resize">Resize</string>
+    <string name="editor_page_tool_margins_bg">Margins &amp; BG</string>
+    <string name="editor_page_tool_add_blank">Add Blank</string>
+    <string name="editor_page_tool_add_gallery">From Gallery</string>
+    <string name="editor_page_tool_duplicate">Duplicate</string>
+    <string name="editor_page_tool_reorder">Reorder</string>
+    <string name="editor_page_tool_extract">Extract</string>
+    <string name="editor_page_tool_delete">Delete</string>
+    <string name="editor_page_crop_title">Crop Current Page</string>
+    <string name="editor_page_crop_hint">Drag the green corners to adjust the visible page area.</string>
+    <string name="editor_page_crop_reset">Reset</string>
+    <string name="editor_page_resize_title">Resize &amp; Orientation</string>
+    <string name="editor_page_size_label">Page Size</string>
+    <string name="editor_page_size_a4">A4</string>
+    <string name="editor_page_size_letter">Letter</string>
+    <string name="editor_page_size_custom">Custom</string>
+    <string name="editor_page_custom_width_mm">Width (mm)</string>
+    <string name="editor_page_custom_height_mm">Height (mm)</string>
+    <string name="editor_page_orientation_label">Orientation</string>
+    <string name="editor_page_orientation_portrait">Portrait</string>
+    <string name="editor_page_orientation_landscape">Landscape</string>
+    <string name="editor_page_apply_all_pages">Apply to all pages</string>
+    <string name="editor_page_margins_bg_title">Margins &amp; Page Colour</string>
+    <string name="editor_page_margin_label">Page Margins</string>
+    <string name="editor_page_margin_none">None</string>
+    <string name="editor_page_margin_small">Small</string>
+    <string name="editor_page_margin_medium">Medium</string>
+    <string name="editor_page_margin_large">Large</string>
+    <string name="editor_page_bg_color_label">Page Background Colour</string>
+    <string name="editor_page_reorder_title">Reorder Pages</string>
+    <string name="editor_page_reorder_hint">Drag the handle or use arrows to reorder pages.</string>
+    <string name="editor_page_position_label">Position %1$d</string>
+    <string name="editor_page_move_up">Move up</string>
+    <string name="editor_page_move_down">Move down</string>
+    <string name="editor_page_apply_order">Apply Order</string>
+    <string name="editor_page_extract_title">Extract Pages</string>
+    <string name="editor_page_extract_select_all">Select All</string>
+    <string name="editor_page_extract_current_only">Current Only</string>
+    <string name="editor_page_extract_button">Extract %1$d Page(s) as New PDF</string>
+    <string name="editor_page_delete_confirm_title">Delete Page?</string>
+    <string name="editor_page_delete_confirm_body">Remove page %1$d from this editing draft? Your original PDF is never overwritten.</string>
+    <string name="editor_page_op_processing">Updating PDF page…</string>
+    <string name="editor_page_rotated_done">Page rotated.</string>
+    <string name="editor_page_cropped_done">Page cropped.</string>
+    <string name="editor_page_layout_updated_done">Page layout updated.</string>
+    <string name="editor_page_blank_added_done">Blank page added.</string>
+    <string name="editor_page_gallery_added_done">Page added from gallery.</string>
+    <string name="editor_page_duplicated_done">Page duplicated.</string>
+    <string name="editor_page_deleted_done">Page deleted.</string>
+    <string name="editor_page_reordered_done">Page order updated.</string>
+    <string name="editor_page_extracted_snackbar">Extracted %1$d page(s) to %2$s.</string>
+
+    <!-- Stage 4b: Editor Export Tab -->
+    <string name="editor_export_never_overwrites_note">Always saves as a new PDF. Your original file is never overwritten.</string>
+    <string name="editor_export_options_button">Options</string>
+    <string name="editor_export_sheet_title">Export PDF Options</string>
+    <string name="editor_export_action_preview">Preview</string>
+    <string name="editor_export_action_compress">Compress</string>
+    <string name="editor_export_action_password">Password</string>
+    <string name="editor_export_action_flatten">Flatten</string>
+    <string name="editor_export_badge_compress">Compress</string>
+    <string name="editor_export_badge_password">Protected</string>
+    <string name="editor_export_badge_flatten">Flattened</string>
+    <string name="editor_export_compress_title">Compress PDF</string>
+    <string name="editor_export_compress_desc">Reduce output file size during export.</string>
+    <string name="editor_export_password_title">Password Protect</string>
+    <string name="editor_export_password_desc">Encrypt the new PDF with a password to open.</string>
+    <string name="editor_export_flatten_title">Flatten Annotations</string>
+    <string name="editor_export_flatten_desc">Bake all comments and interactive PDF annotations permanently into the page content.</string>
+
+    <!-- Stage 4b: Editor Errors -->
+    <string name="editor_error_cannot_delete_last_page">Cannot delete the last remaining page.</string>
+    <string name="editor_error_invalid_page_selection">Select at least one page to extract.</string>
+    <string name="editor_error_page_op_failed">Could not update the PDF page. Try again.</string>
+    <string name="editor_error_print_failed">Could not start Android Print Service.</string>
+
+    <!-- Stage 5a: Shared & Tool Labels -->
+    <string name="home_more_tools_subtitle_stage5a">Edit PDF • Fill Form • Redact • Bookmarks • Metadata • Compare</string>
+    <string name="tools_group_stage5a_advanced">Forms, Redaction &amp; Inspect</string>
+    <string name="tool_form_filler">PDF Form Filler</string>
+    <string name="tool_secure_redact">Secure Redact</string>
+    <string name="tool_bookmarks_toc">Bookmarks &amp; TOC</string>
+    <string name="tool_metadata_editor">Metadata Editor</string>
+    <string name="tool_compare_pdf">Compare PDF</string>
+    <string name="file_action_form_filler">Fill PDF Form</string>
+    <string name="file_action_secure_redact">Secure Redact</string>
+    <string name="file_action_bookmarks_toc">Bookmarks &amp; Table of Contents</string>
+    <string name="file_action_metadata_editor">Edit Metadata</string>
+    <string name="file_action_compare_pdf">Compare with Another PDF</string>
+    <string name="stage5a_output_name_label">New PDF File Name</string>
+    <string name="stage5a_never_overwrites_note">Always saves as a new PDF in Files. Your original file is never modified.</string>
+    <string name="stage5a_page_badge">Page %1$d</string>
+    <string name="stage5a_error_no_redactions">Mark at least one area or text match to redact first.</string>
+    <string name="stage5a_error_invalid_input">Could not process the selected PDF fields.</string>
+    <string name="stage5a_error_form_encoding">Some characters could not be encoded in this form field.</string>
+
+    <!-- Stage 5a: PDF Form Filler -->
+    <string name="form_filler_empty_title">Fill PDF Forms</string>
+    <string name="form_filler_empty_body">Pick a PDF with fillable fields (text, checkboxes, radio buttons, or dropdowns) to fill and save as a new PDF.</string>
+    <string name="form_filler_no_fields_title">No Fillable Form Fields Found</string>
+    <string name="form_filler_no_fields_body">This PDF does not contain interactive form fields. You can open it in the PDF Editor to place text, checkmarks, or signatures anywhere on the page instead.</string>
+    <string name="form_filler_open_in_editor">Open in PDF Editor to Add Text</string>
+    <string name="form_filler_detected_count">%1$d fillable field(s) detected</string>
+    <string name="form_filler_detected_hint">Fill the fields below and save as a brand-new PDF.</string>
+    <string name="form_filler_flatten_title">Flatten Form Fields</string>
+    <string name="form_filler_flatten_desc">Bake filled values into the page so they cannot be edited later.</string>
+    <string name="form_filler_save_action">Save Filled PDF</string>
+    <string name="form_filler_success_note">Updated %1$d form field(s) in new PDF</string>
+    <string name="form_field_type_text">Text</string>
+    <string name="form_field_type_checkbox">Checkbox</string>
+    <string name="form_field_type_radio">Radio</string>
+    <string name="form_field_type_dropdown">Dropdown</string>
+    <string name="form_field_readonly_note">Read-only field</string>
+    <string name="form_field_text_placeholder">Enter value</string>
+    <string name="form_field_checked">Checked</string>
+    <string name="form_field_unchecked">Unchecked</string>
+    <string name="form_field_dropdown_placeholder">Select an option</string>
+
+    <!-- Stage 5a: Secure Redaction -->
+    <string name="redact_empty_title">Secure PDF Redaction</string>
+    <string name="redact_empty_body">Permanently remove sensitive text or areas from a PDF by rasterizing redacted pages into flattened images in a new PDF.</string>
+    <string name="redact_warning_title">Permanent Redaction Warning</string>
+    <string name="redact_warning_body">Redaction permanently removes underlying content in the new PDF by flattening redacted pages into images. Text search and text selection will NOT work on redacted pages. Your original file stays untouched.</string>
+    <string name="redact_search_title">Search Text to Redact</string>
+    <string name="redact_search_hint">Word, phone, email, or number…</string>
+    <string name="redact_search_action">Search</string>
+    <string name="redact_search_no_text_layer">No searchable text layer found (this may be a scanned PDF). Draw redaction boxes manually on the page below.</string>
+    <string name="redact_search_no_matches">No matching text found in this PDF.</string>
+    <string name="redact_search_matches_found">%1$d match(es) found</string>
+    <string name="redact_add_all_matches">Redact All</string>
+    <string name="redact_add_match_desc">Add redaction box for match</string>
+    <string name="redact_draw_title">Draw Redaction Areas</string>
+    <string name="redact_draw_hint">Drag your finger over any area on the page to mark it for permanent removal.</string>
+    <string name="redact_boxes_count">%1$d marked</string>
+    <string name="redact_prev_page">Previous page</string>
+    <string name="redact_next_page">Next page</string>
+    <string name="redact_page_indicator">Page %1$d of %2$d</string>
+    <string name="redact_page_preview_desc">Preview of page %1$d</string>
+    <string name="redact_action_undo">Undo</string>
+    <string name="redact_action_clear_page">Clear Page</string>
+    <string name="redact_action_clear_all">Clear All</string>
+    <string name="redact_page_boxes_summary">%1$d box(es) on this page • %2$d page(s) affected</string>
+    <string name="redact_box_text_label">Text: “%1$s”</string>
+    <string name="redact_box_area_label">Selected Area #%1$d</string>
+    <string name="redact_remove_box_desc">Remove redaction box</string>
+    <string name="redact_apply_action">Apply Permanent Redaction (%1$d)</string>
+    <string name="redact_confirm_title">Confirm Permanent Redaction</string>
+    <string name="redact_confirm_body">You are about to permanently remove %1$d area(s) across %2$d page(s) in a new PDF.\n\n• Redacted content is destroyed and cannot be recovered from the new file.\n• Redacted pages are saved as flattened images, so text search and text selection will not work on those pages.\n• Your original file will not be modified.</string>
+    <string name="redact_confirm_proceed">Redact Permanently</string>
+    <string name="redact_searching_progress">Searching text (page %1$d of %2$d)…</string>
+    <string name="redact_applying_progress">Flattening &amp; redacting (page %1$d of %2$d)…</string>
+    <string name="redact_success_note">Permanently redacted %2$d area(s) on %1$d page(s)</string>
+
+    <!-- Stage 5a: Bookmarks & Table of Contents -->
+    <string name="bookmarks_empty_title">Bookmarks &amp; Table of Contents</string>
+    <string name="bookmarks_empty_body">View existing PDF bookmarks, add new entries, rename, reorder, delete, or jump to any page, then save as a new PDF.</string>
+    <string name="bookmarks_list_header">Bookmarks (%1$d)</string>
+    <string name="bookmarks_tap_to_jump_hint">Tap any bookmark to preview and jump to its page.</string>
+    <string name="bookmarks_add_action">Add</string>
+    <string name="bookmarks_none_title">No Bookmarks in This PDF</string>
+    <string name="bookmarks_none_body">Tap “Add” above to create a table of contents for this document.</string>
+    <string name="bookmarks_jump_desc">Jump to page</string>
+    <string name="bookmarks_edit_desc">Edit bookmark</string>
+    <string name="bookmarks_dialog_add_title">Add Bookmark</string>
+    <string name="bookmarks_dialog_edit_title">Edit Bookmark</string>
+    <string name="bookmarks_field_title">Bookmark Title</string>
+    <string name="bookmarks_field_page_hint">Target Page (1–%1$d)</string>
+    <string name="bookmarks_level_main">Main Heading</string>
+    <string name="bookmarks_level_sub">Sub-Heading</string>
+    <string name="bookmarks_open_viewer_action">Open in Viewer</string>
+    <string name="bookmarks_save_action">Save PDF with Bookmarks</string>
+    <string name="bookmarks_success_note">Saved %1$d bookmark(s) in new PDF</string>
+
+    <!-- Stage 5a: Metadata Editor -->
+    <string name="metadata_empty_title">PDF Metadata Editor</string>
+    <string name="metadata_empty_body">Inspect and edit document Title, Author, Subject, and Keywords, then save cleanly as a new PDF.</string>
+    <string name="metadata_fields_section_title">Document Properties</string>
+    <string name="metadata_clear_all">Clear All</string>
+    <string name="metadata_field_title">Title</string>
+    <string name="metadata_field_author">Author</string>
+    <string name="metadata_field_subject">Subject</string>
+    <string name="metadata_field_keywords">Keywords</string>
+    <string name="metadata_keywords_hint">e.g. invoice, 2026, contract</string>
+    <string name="metadata_creator_format">Creator: %1$s</string>
+    <string name="metadata_producer_format">Producer: %1$s</string>
+    <string name="metadata_save_action">Save PDF with Updated Metadata</string>
+    <string name="metadata_success_note">Metadata updated in new PDF</string>
+
+    <!-- Stage 5a: Compare PDF -->
+    <string name="compare_text_only_title">Basic Text Comparison Only</string>
+    <string name="compare_text_only_body">This tool compares extracted text line-by-line per page. It does not compare visual layout, fonts, or images.</string>
+    <string name="compare_doc_a_label">Document A (Original)</string>
+    <string name="compare_doc_b_label">Document B (Revised)</string>
+    <string name="compare_slot_empty_hint">No PDF selected yet.</string>
+    <string name="compare_swap_desc">Swap Document A and Document B</string>
+    <string name="compare_run_action">Compare Text</string>
+    <string name="compare_comparing_progress">Comparing pages (%1$d of %2$d)…</string>
+    <string name="compare_scanned_title">Scanned PDF Detected</string>
+    <string name="compare_scanned_body">One or both PDFs contain little or no selectable text. Run OCR first to extract Hindi/English text from scanned pages.</string>
+    <string name="compare_run_ocr_doc_a">Run OCR on Doc A</string>
+    <string name="compare_run_ocr_doc_b">Run OCR on Doc B</string>
+    <string name="compare_summary_title">Comparison Summary</string>
+    <string name="compare_summary_pages">Doc A: %1$d page(s) • Doc B: %2$d page(s)</string>
+    <string name="compare_stat_added">+%1$d added</string>
+    <string name="compare_stat_removed">-%1$d removed</string>
+    <string name="compare_stat_pages_changed">%1$d page(s) changed</string>
+    <string name="compare_filter_all_pages">All Pages</string>
+    <string name="compare_filter_changed_only">Changed Only</string>
+    <string name="compare_no_text_differences">No text differences found between these two PDFs.</string>
+    <string name="compare_page_identical">No text changes</string>
+    <string name="compare_page_only_in_a">This page exists only in Document A.</string>
+    <string name="compare_page_only_in_b">This page exists only in Document B.</string>
+    <string name="compare_more_lines_truncated">+ %1$d more lines on this page (export report to see all)</string>
+    <string name="compare_show_unchanged">Show %1$d unchanged line(s)</string>
+    <string name="compare_hide_unchanged">Hide %1$d unchanged line(s)</string>
+    <string name="compare_save_report_action">Save Comparison Report as PDF</string>
+    <string name="compare_report_title">PDF Text Comparison Report</string>
+    <string name="compare_report_pages_format">Pages — Document A: %1$d | Document B: %2$d</string>
+    <string name="compare_report_changes_format">Changed pages: %1$d | Added lines: +%2$d | Removed lines: -%3$d</string>
+    <string name="compare_report_page_header_format">Page %1$d (+%2$d added, -%3$d removed)</string>
+    <string name="compare_report_success_note">Comparison report saved as new PDF</string>
+
+    <!-- Stage 5b: More Tools, File Actions & Shared -->
+    <string name="home_more_tools_subtitle_stage5b">Edit, Read Aloud, Smart Search, Batch, Web &amp; HTML to PDF, Forms &amp; more</string>
+    <string name="tools_group_stage5b_utilities">Read, Search, Batch &amp; Web</string>
+    <string name="tool_read_aloud">Read Aloud</string>
+    <string name="tool_smart_search">Smart Search</string>
+    <string name="tool_batch_process">Batch Process</string>
+    <string name="file_action_read_aloud">Read Aloud</string>
+    <string name="file_action_batch_process">Batch Process</string>
+    <string name="files_menu_smart_search">Smart Search (All Docs)</string>
+
+    <string name="stage5b_error_no_internet">No internet connection. Please connect to the internet and try again.</string>
+    <string name="stage5b_error_invalid_url">Please enter a valid http:// or https:// web address.</string>
+    <string name="stage5b_error_page_load_failed">Could not load this web page. Check the address and your internet connection.</string>
+    <string name="stage5b_error_tts_init_failed">Text-to-Speech engine could not be initialized on this device.</string>
+    <string name="stage5b_error_no_readable_text">No readable text found in this document. Run OCR first for scanned pages.</string>
+    <string name="stage5b_error_no_files_selected">Please select at least one PDF file.</string>
+    <string name="stage5b_error_passwords_mismatch">Passwords do not match.</string>
+    <string name="stage5b_error_empty_html">Please pick an HTML file or paste HTML content first.</string>
+    <string name="stage5b_error_html_too_large">HTML file is too large to render safely on this device.</string>
+    <string name="stage5b_error_open_tts_settings_failed">Could not open system Text-to-Speech settings on this device.</string>
+
+    <!-- Stage 5b: 1. Read Aloud (Offline TTS) -->
+    <string name="read_aloud_empty_title">Read Aloud (Offline Voice)</string>
+    <string name="read_aloud_empty_body">Listen to any PDF (embedded text or saved OCR text) or TXT file using your device\'s built-in offline Text-to-Speech voices.</string>
+    <string name="read_aloud_source_pdf_text">PDF Text Layer</string>
+    <string name="read_aloud_source_ocr_text">Saved OCR Text</string>
+    <string name="read_aloud_source_txt_file">Text File</string>
+    <string name="read_aloud_source_toggle_pdf">PDF Text</string>
+    <string name="read_aloud_source_toggle_ocr">Saved OCR</string>
+    <string name="read_aloud_language_label">Reading Voice Language</string>
+    <string name="read_aloud_lang_english">English</string>
+    <string name="read_aloud_lang_hindi">Hindi (हिन्दी)</string>
+    <string name="read_aloud_hindi_missing_title">Hindi Offline Voice Not Installed</string>
+    <string name="read_aloud_hindi_missing_body">This device does not have an offline Hindi voice installed for Text-to-Speech. Open system TTS settings to install Hindi voice data.</string>
+    <string name="read_aloud_open_tts_settings">Open TTS Settings</string>
+    <string name="read_aloud_recheck_voice">Recheck Voices</string>
+    <string name="read_aloud_speed_label">Reading Speed</string>
+    <string name="read_aloud_page_selector_label">Page Selection</string>
+    <string name="read_aloud_page_indicator">Page %1$d of %2$d</string>
+    <string name="read_aloud_prev_page_desc">Previous page</string>
+    <string name="read_aloud_next_page_desc">Next page</string>
+    <string name="read_aloud_auto_advance">Auto-advance to next page</string>
+    <string name="read_aloud_play">Play</string>
+    <string name="read_aloud_resume">Resume</string>
+    <string name="read_aloud_pause">Pause</string>
+    <string name="read_aloud_stop">Stop</string>
+    <string name="read_aloud_status_ready">Ready to read offline</string>
+    <string name="read_aloud_status_playing">Reading page %1$d (part %2$d of %3$d)…</string>
+    <string name="read_aloud_status_paused">Paused on page %1$d (part %2$d of %3$d)</string>
+    <string name="read_aloud_status_finished">Finished reading</string>
+    <string name="read_aloud_page_no_text">No text on this page.</string>
+    <string name="read_aloud_run_ocr_hint">Scanned PDF with no text layer? Extract text with OCR first, then return here to listen.</string>
+    <string name="read_aloud_run_ocr_action">Run OCR Now</string>
+    <string name="read_aloud_loading_text">Extracting readable text…</string>
+    <string name="read_aloud_pick_pdf_or_txt">Pick PDF or TXT</string>
+    <string name="read_aloud_offline_badge">Runs 100% offline with installed device voices</string>
+
+    <!-- Stage 5b: 2. Smart Search (On-Device Across All Saved Docs) -->
+    <string name="smart_search_title">Smart Search</string>
+    <string name="smart_search_subtitle">Searches PDF text layers, saved OCR text, and TXT files stored in PDF Fleet — 100% on-device.</string>
+    <string name="smart_search_hint">Search words in English or Hindi…</string>
+    <string name="smart_search_action">Search</string>
+    <string name="smart_search_scanning_progress">Scanning %1$d of %2$d documents…</string>
+    <string name="smart_search_scanning_file">Checking: %1$s</string>
+    <string name="smart_search_results_summary">%1$d match(es) across %2$d document(s)</string>
+    <string name="smart_search_skipped_locked">%1$d password-protected PDF(s) skipped</string>
+    <string name="smart_search_empty_prompt_title">Search Inside All Your Documents</string>
+    <string name="smart_search_empty_prompt_body">Find any word or phrase across all saved PDFs and saved Stage 2c OCR text. Tap a match to jump straight to that page in the PDF Viewer.</string>
+    <string name="smart_search_no_docs_title">No Saved Documents Yet</string>
+    <string name="smart_search_no_docs_body">Create, scan, or import documents into PDF Fleet first to search inside them.</string>
+    <string name="smart_search_no_results_title">No Matches Found</string>
+    <string name="smart_search_no_results_body">No saved PDF text, OCR text, or TXT file matched “%1$s”. For scanned PDFs, run OCR and save it with the document first.</string>
+    <string name="smart_search_page_badge">Page %1$d</string>
+    <string name="smart_search_source_pdf">PDF Text</string>
+    <string name="smart_search_source_ocr">OCR Text</string>
+    <string name="smart_search_source_txt">TXT File</string>
+    <string name="smart_search_matches_on_page">%1$d hit(s)</string>
+
+    <!-- Stage 5b: 3. Batch Processing -->
+    <string name="batch_title">Batch Processing</string>
+    <string name="batch_subtitle">Select multiple PDFs and apply one action to all of them. Each result is saved as a new file.</string>
+    <string name="batch_step_files">1. Select PDF Files (%1$d)</string>
+    <string name="batch_add_from_my_docs">Add from My Docs</string>
+    <string name="batch_add_from_device">Add from Device</string>
+    <string name="batch_clear_all">Clear</string>
+    <string name="batch_no_files_hint">No PDF files selected yet. Pick files from My Documents or Device.</string>
+    <string name="batch_step_action">2. Choose One Action</string>
+    <string name="batch_action_compress">Compress</string>
+    <string name="batch_action_rotate">Rotate</string>
+    <string name="batch_action_watermark">Add Watermark</string>
+    <string name="batch_action_page_numbers">Add Page Numbers</string>
+    <string name="batch_action_lock">Lock PDF</string>
+    <string name="batch_step_options">3. Action Options</string>
+    <string name="batch_rotate_angle_label">Rotation Angle (All Pages)</string>
+    <string name="batch_rotate_90">90° CW</string>
+    <string name="batch_rotate_180">180°</string>
+    <string name="batch_rotate_270">90° CCW</string>
+    <string name="batch_watermark_text_label">Watermark Text</string>
+    <string name="batch_watermark_text_hint">e.g. CONFIDENTIAL or गोपनीय</string>
+    <string name="batch_lock_password_label">Password for All Selected PDFs</string>
+    <string name="batch_lock_confirm_label">Confirm Password</string>
+    <string name="batch_run_action">Run Batch on %1$d File(s)</string>
+    <string name="batch_progress_format">Processing %1$d of %2$d: %3$s</string>
+    <string name="batch_summary_title">Batch Processing Complete</string>
+    <string name="batch_summary_counts">Done: %1$d • Failed: %2$d</string>
+    <string name="batch_status_done">Done</string>
+    <string name="batch_status_failed">Failed</string>
+    <string name="batch_open_file_action">Open</string>
+    <string name="batch_share_all_done">Share All Created (%1$d)</string>
+    <string name="batch_mail_all_done">Mail All Created</string>
+    <string name="batch_success_screen_title">%1$d PDF File(s) Created Successfully!</string>
+    <string name="batch_success_screen_subtitle">Batch %1$s complete • %2$d done, %3$d failed</string>
+    <string name="batch_pick_my_docs_title">Select PDFs from My Documents</string>
+    <string name="batch_pick_my_docs_confirm">Add Selected (%1$d)</string>
+    <string name="batch_remove_file_desc">Remove file from batch</string>
+
+    <!-- Stage 5b: 4. Web to PDF -->
+    <string name="web_to_pdf_title">Web to PDF</string>
+    <string name="web_to_pdf_url_label">Website URL</string>
+    <string name="web_to_pdf_url_hint">https://example.com</string>
+    <string name="web_to_pdf_load_action">Load</string>
+    <string name="web_to_pdf_reload_desc">Reload page</string>
+    <string name="web_to_pdf_paste_desc">Paste URL</string>
+    <string name="web_to_pdf_privacy_note">Loads only the URL you enter. Needs internet. No automatic uploads.</string>
+    <string name="web_to_pdf_offline_title">You Are Offline</string>
+    <string name="web_to_pdf_offline_body">Web to PDF needs an active internet connection to load the web page. Connect to Wi-Fi or mobile data and tap Retry.</string>
+    <string name="web_to_pdf_retry_action">Retry</string>
+    <string name="web_to_pdf_placeholder_title">Enter a Web Address Above</string>
+    <string name="web_to_pdf_placeholder_body">Type or paste any http:// or https:// URL, wait for the preview to load, then save it as a multi-page PDF.</string>
+    <string name="web_to_pdf_loading_progress">Loading page (%1$d%%)…</string>
+    <string name="web_to_pdf_capturing_progress">Saving web page as PDF (page %1$d of %2$d)…</string>
+    <string name="web_to_pdf_save_action">Save Page as PDF</string>
+    <string name="web_to_pdf_success_note">Saved %1$d page(s) from web page</string>
+
+    <!-- Stage 5b: 5. HTML to PDF -->
+    <string name="html_to_pdf_title">HTML to PDF</string>
+    <string name="html_to_pdf_tab_edit">HTML Input</string>
+    <string name="html_to_pdf_tab_preview">Live Preview</string>
+    <string name="html_to_pdf_pick_file">Pick .html File</string>
+    <string name="html_to_pdf_paste_action">Paste</string>
+    <string name="html_to_pdf_sample_action">Hindi/EN Sample</string>
+    <string name="html_to_pdf_clear_action">Clear</string>
+    <string name="html_to_pdf_input_label">HTML Code (UTF-8, English &amp; Hindi supported)</string>
+    <string name="html_to_pdf_input_hint">&lt;h1&gt;नमस्ते PDF Fleet&lt;/h1&gt;&lt;p&gt;Paste HTML or pick an .html file…&lt;/p&gt;</string>
+    <string name="html_to_pdf_loaded_file_format">Loaded file: %1$s</string>
+    <string name="html_to_pdf_offline_note">Renders 100% locally offline with UTF-8 Devanagari/Hindi support and scripts disabled for safety.</string>
+    <string name="html_to_pdf_preview_action">Preview HTML</string>
+    <string name="html_to_pdf_save_action">Save HTML as PDF</string>
+    <string name="html_to_pdf_capturing_progress">Rendering HTML to PDF (page %1$d of %2$d)…</string>
+    <string name="html_to_pdf_success_note">Saved %1$d page(s) from HTML</string>
+
+    <!-- Stage 6: AI Features (Chat with PDF & AI Summary) -->
+    <string name="home_more_tools_subtitle_stage6">Convert • Protect • Forms • Batch</string>
+    <string name="tools_group_stage6_ai">AI Tools (Gemini)</string>
+    <string name="cd_navigate_back">Go back</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_open">Open</string>
+    <string name="action_share">Share</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी (Hindi)</string>
+
+    <!-- Stage 6: Settings Cloud AI Consent -->
+    <string name="settings_row_ai_consent">Cloud AI Consent</string>
+    <string name="settings_ai_consent_allowed_desc">Allowed — extracted text is sent to Gemini only after your confirmation</string>
+    <string name="settings_ai_consent_off_desc">Off — ask for permission before using AI features</string>
+    <string name="settings_ai_withdraw_title">Withdraw Cloud AI Consent?</string>
+    <string name="settings_ai_withdraw_body">Turning this off stops Chat with PDF and AI Summary from sending extracted text until you allow it again. Your saved local chat history remains on this device.</string>
+    <string name="settings_ai_withdraw_confirm">Withdraw</string>
+    <string name="settings_ai_consent_withdrawn_snackbar">Cloud AI consent withdrawn.</string>
+
+    <!-- Stage 6: Consent & Per-Document Confirmation Dialogs -->
+    <string name="ai_consent_first_title">Allow Cloud AI Processing?</string>
+    <string name="ai_consent_first_intro">Before using AI features, please review how your document text is handled:</string>
+    <string name="ai_consent_bullet_gemini">Document text will be sent to Google\'s Gemini AI over the internet to generate answers or summaries.</string>
+    <string name="ai_consent_bullet_internet">An active internet connection is required for AI responses.</string>
+    <string name="ai_consent_bullet_text_only">Only extracted text is sent — your original PDF file is never uploaded.</string>
+    <string name="ai_consent_bullet_withdraw">You can withdraw this consent anytime in Settings.</string>
+    <string name="ai_consent_allow_action">Allow</string>
+
+    <string name="ai_doc_confirm_title">Send Extracted Text to AI?</string>
+    <string name="ai_doc_confirm_body">Only extracted text from this PDF will be sent to Google\'s Gemini AI for this session. Your original PDF stays on this device.</string>
+    <string name="ai_doc_confirm_large_note">Large PDF: %1$d of %2$d pages will be included within free-tier limits.</string>
+    <string name="ai_doc_confirm_send_action">Continue</string>
+    <string name="ai_doc_page_count_format">%1$d page(s)</string>
+    <string name="ai_doc_meta_format">%1$s • %2$d page(s)</string>
+
+    <!-- Stage 6: Document Extraction, OCR & Large PDF Notices -->
+    <string name="ai_extracting_text">Extracting text locally from PDF…</string>
+    <string name="ai_change_pdf">Change PDF</string>
+    <string name="ai_source_text_layer">PDF Text Layer</string>
+    <string name="ai_source_saved_ocr">Saved Local OCR</string>
+    <string name="ai_source_device_ocr">On-Device OCR</string>
+    <string name="ai_source_scanned_needs_ocr">Scanned PDF — OCR needed</string>
+    <string name="ai_source_empty">No readable text</string>
+    <string name="ai_large_pdf_truncated_notice">Large PDF: included %1$d of %2$d pages (%3$s) to fit context limits.</string>
+    <string name="ai_large_pdf_chunked_notice">Large PDF: processing %1$d of %2$d pages in %3$d chunks.</string>
+    <string name="ai_scanned_pdf_title">Scanned PDF Detected</string>
+    <string name="ai_scanned_pdf_body">This PDF contains page images without embedded text. Run on-device Hindi/English OCR locally first so AI can read it.</string>
+    <string name="ai_run_ocr_action">Run On-Device OCR</string>
+    <string name="ai_ocr_progress_format">Scanning page %1$d of %2$d locally…</string>
+
+    <!-- Stage 6: Chat with PDF -->
+    <string name="ai_chat_pick_title">Chat with Any PDF</string>
+    <string name="ai_chat_pick_body">Select a PDF from your device or Files to ask questions in English or Hindi with page references and local chat history.</string>
+    <string name="ai_chat_suggested_title">Suggested Questions</string>
+    <string name="ai_chat_bilingual_hint">Ask in English or Hindi — Gemini replies in the same language you write.</string>
+    <string name="ai_chat_suggestion_1">What is this document mainly about?</string>
+    <string name="ai_chat_suggestion_2">List the key points with page numbers.</string>
+    <string name="ai_chat_suggestion_3">इस दस्तावेज़ का मुख्य सारांश क्या है?</string>
+    <string name="ai_chat_suggestion_4">Are there any important dates, numbers, or action items?</string>
+    <string name="ai_chat_input_placeholder">Ask a question in English or Hindi…</string>
+    <string name="ai_send_question">Send question</string>
+    <string name="ai_stop_generation">Stop</string>
+    <string name="ai_thinking">Generating answer…</string>
+    <string name="ai_assistant_label">PDF Fleet AI</string>
+    <string name="ai_page_reference_format">Page %1$d</string>
+    <string name="ai_clear_chat">Clear chat</string>
+    <string name="ai_clear_chat_title">Clear Chat History?</string>
+    <string name="ai_clear_chat_body">This removes saved local chat messages for this PDF. The PDF file itself is not affected.</string>
+    <string name="ai_chat_cleared_snackbar">Chat history cleared.</string>
+    <string name="ai_copied_to_clipboard">Copied to clipboard.</string>
+
+    <!-- Stage 6: AI Summary -->
+    <string name="ai_summary_pick_title">Summarize Any PDF</string>
+    <string name="ai_summary_pick_body">Choose a PDF to generate a Short, Detailed, Key points, or Chapter-wise summary in English or Hindi.</string>
+    <string name="ai_summary_type_label">Summary Type</string>
+    <string name="ai_summary_type_short">Short</string>
+    <string name="ai_summary_type_detailed">Detailed</string>
+    <string name="ai_summary_type_key_points">Key points</string>
+    <string name="ai_summary_type_chapter_wise">Chapter-wise</string>
+    <string name="ai_summary_language_label">Output Language</string>
+    <string name="ai_generate_summary_action">Generate Summary</string>
+    <string name="ai_generating_summary">Generating summary…</string>
+    <string name="ai_summary_chunk_progress_format">Processing part %1$d of %2$d…</string>
+    <string name="ai_save_txt_action">Save TXT</string>
+    <string name="ai_save_pdf_action">Save PDF</string>
+    <string name="ai_summary_saved_snackbar">Saved summary to Files: %1$s</string>
+
+    <!-- Stage 6: Safety Note & Friendly Errors -->
+    <string name="ai_disclaimer_note">AI answers can be wrong. Check important information.</string>
+    <string name="ai_error_no_internet">No internet connection. Connect to Wi-Fi or mobile data and try again.</string>
+    <string name="ai_error_rate_limit">Free AI usage limit or rate limit reached. Please wait a minute and try again.</string>
+    <string name="ai_error_empty_text">No readable text was found in this PDF.</string>
+    <string name="ai_error_scanned_needs_ocr">This looks like a scanned PDF without OCR text. Tap \"Run On-Device OCR\" first.</string>
+    <string name="ai_error_cancelled">AI request cancelled.</string>
+    <string name="ai_error_timeout">The AI request timed out. Please try again with a shorter question or check your connection.</string>
+    <string name="ai_error_config">Could not verify Firebase AI Logic / App Check configuration. Please check your internet and Firebase setup.</string>
+    <string name="ai_error_debug_token_hint">Debug build on this phone: register this debug token in Firebase Console → App Check → Apps → Manage debug tokens, then tap Retry.</string>
+    <string name="ai_copy_debug_token_action">Copy Debug Token</string>
+    <string name="ai_debug_token_copied">Debug token copied</string>
+    <string name="ai_error_server">Could not get an AI response right now. Please try again in a moment.</string>
+
+    <!-- Stage 7: My Documents (Folders, Tags, Trash, Duplicates, Storage Summary, Reading Progress) -->
+    <string name="files_tab_all">All</string>
+    <string name="filter_edited_pdf">Edited PDF</string>
+    <string name="filter_ai_summaries">AI Summaries</string>
+    <string name="files_action_move_to_folder">Move to Folder</string>
+    <string name="files_action_manage_tags">Manage Tags</string>
+    <string name="files_reading_progress_chip">p. %1$d/%2$d</string>
+    <string name="files_section_all">All (%1$d)</string>
+    <string name="files_section_folders">Folders (%1$d)</string>
+    <string name="files_section_favourites">Favourites (%1$d)</string>
+    <string name="files_section_trash">Trash (%1$d)</string>
+    <string name="files_menu_find_duplicates">Find Duplicates</string>
+    <string name="files_storage_summary_line">%1$d file(s) • %2$s used</string>
+    <string name="files_storage_summary_sub">Trash: %1$s • Cache: %2$s</string>
+    <string name="files_duplicates_badge">%1$d dup</string>
+    <string name="files_duplicates_title">Duplicate Files</string>
+    <string name="files_duplicates_subtitle">Files with identical content (verified by SHA-256 hash). Removing extras moves them safely to Trash.</string>
+    <string name="files_duplicates_none">No duplicate files found in My Documents.</string>
+    <string name="files_duplicates_group_header">Group %1$d • %2$d copies (%3$s each)</string>
+    <string name="files_duplicates_original_label">Original (keep)</string>
+    <string name="files_folder_create">New Folder</string>
+    <string name="files_folder_create_confirm">Create</string>
+    <string name="files_folder_rename">Rename Folder</string>
+    <string name="files_folder_name_hint">Enter folder name…</string>
+    <string name="files_folder_delete_title">Delete Folder?</string>
+    <string name="files_folder_delete_body">Delete folder “%1$s”? Its %2$d file(s) will remain safely in All Files.</string>
+    <string name="files_folder_unassigned">No Folder (All Files)</string>
+    <string name="files_folder_item_count">%1$d file(s)</string>
+    <string name="files_folders_empty_title">No Folders Yet</string>
+    <string name="files_folders_empty_body">Create folders to organize your scans, PDFs, summaries, and office exports.</string>
+    <string name="files_move_to_folder_title">Move to Folder</string>
+    <string name="files_folder_created_snackbar">Folder “%1$s” created.</string>
+    <string name="files_folder_renamed_snackbar">Folder renamed.</string>
+    <string name="files_folder_deleted_snackbar">Folder deleted. Files kept in All Files.</string>
+    <string name="files_folder_moved_snackbar">File folder updated.</string>
+    <string name="files_folder_error_snackbar">Could not update folder. Check that the name is unique and not empty.</string>
+    <string name="files_manage_tags_title">Manage Tags</string>
+    <string name="files_tag_input_hint">Add a tag (e.g. bills, study)…</string>
+    <string name="files_tag_add">Add tag</string>
+    <string name="files_tags_assigned_label">Assigned tags (tap to remove)</string>
+    <string name="files_tags_suggestions_label">Quick tags</string>
+    <string name="files_tag_preset_work">Work</string>
+    <string name="files_tag_preset_personal">Personal</string>
+    <string name="files_tag_preset_study">Study</string>
+    <string name="files_tag_preset_receipts">Receipts</string>
+    <string name="files_tag_preset_important">Important</string>
+    <string name="files_tags_saved_snackbar">Tags updated.</string>
+    <string name="files_trash_info_banner">Deleted files stay here until you restore them or delete them permanently.</string>
+    <string name="files_trash_restore">Restore</string>
+    <string name="files_trash_delete_forever">Delete Forever</string>
+    <string name="files_trash_delete_forever_title">Delete Permanently?</string>
+    <string name="files_trash_delete_forever_body">Permanently delete “%1$s”? This action cannot be undone.</string>
+    <string name="files_trash_empty_action">Empty Trash</string>
+    <string name="files_trash_empty_confirm_title">Empty Trash?</string>
+    <string name="files_trash_empty_confirm_body">Permanently delete all %1$d file(s) in Trash? This cannot be undone.</string>
+    <string name="files_trash_empty_title">Trash Is Empty</string>
+    <string name="files_trash_empty_body">Files you delete will appear here first so you can restore them if needed.</string>
+    <string name="files_trash_restored_snackbar">Restored “%1$s” to Files.</string>
+    <string name="files_trash_restore_failed">Could not restore this file.</string>
+    <string name="files_trash_deleted_forever_snackbar">File permanently deleted.</string>
+    <string name="files_trash_emptied_snackbar">Trash emptied.</string>
+    <string name="files_trash_already_empty_snackbar">Trash is already empty.</string>
+    <string name="dialog_move_to_trash_title">Move to Trash?</string>
+    <string name="dialog_move_to_trash_body">Move “%1$s” to Trash? You can restore it anytime from Files → Trash.</string>
+    <string name="dialog_move_to_trash_confirm">Move to Trash</string>
+    <string name="snackbar_file_moved_to_trash">Moved to Trash.</string>
+
+    <!-- Stage 7: Settings (Theme System, Privacy & Security, Storage, Feedback) -->
+    <string name="settings_section_privacy_security">Privacy &amp; Security</string>
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_clear_ai_chat_title">Clear AI Chat History</string>
+    <string name="settings_clear_ai_chat_confirm_body">Remove all saved local AI chat conversations? Your PDF files will not be touched.</string>
+    <string name="settings_clear_all_ai_data_title">Clear All Saved AI Data</string>
+    <string name="settings_clear_all_ai_data_confirm_body">Remove all saved AI chat histories, temporary AI work files, and saved AI summary files? Other documents stay untouched.</string>
+    <string name="settings_clear_action">Clear</string>
+    <string name="settings_ai_chat_cleared_snackbar">All AI chat history cleared.</string>
+    <string name="settings_ai_chat_empty_snackbar">No saved AI chat history to clear.</string>
+    <string name="settings_all_ai_data_cleared_snackbar">All saved AI data cleared.</string>
+    <string name="settings_all_ai_data_empty_snackbar">No saved AI data to clear.</string>
+    <string name="settings_privacy_note_title">Local-First Privacy Note</string>
+    <string name="settings_privacy_note_body">All scans, edits, OCR, folders, and PDF tools run locally on your device. Nothing is sent to the cloud unless you explicitly tap an AI action (Chat with PDF / AI Summary) after granting consent—and even then, only extracted text is sent, never your original PDF file.</string>
+    <string name="settings_storage_documents_label">Documents (%1$d)</string>
+    <string name="settings_storage_trash_label">Trash (%1$d)</string>
+    <string name="settings_storage_ai_data_label">AI Chat Data</string>
+    <string name="settings_storage_cache_label">Temporary Cache</string>
+    <string name="settings_clear_trash_title">Clear Trash</string>
+    <string name="settings_feedback_email_subject">PDF Fleet Feedback (v%1$s)</string>
+    <string name="settings_feedback_email_body">App Version: %1$s\n\nPlease write your feedback or issue below:\n</string>
+    <string name="settings_feedback_chooser_title">Send Feedback via Email</string>
+    <string name="settings_feedback_no_email_app">No email app found on this device.</string>
+
+    <!-- Local Crash Logger -->
+    <string name="crash_dialog_title">The app closed unexpectedly last time.</string>
+    <string name="crash_dialog_body">A crash report was saved privately on this device. Nothing is uploaded or sent automatically.</string>
+    <string name="crash_action_copy_details">Copy details</string>
+    <string name="crash_action_share_details">Share details</string>
+    <string name="crash_action_dismiss">Dismiss</string>
+    <string name="crash_details_copied_snackbar">Crash details copied to clipboard.</string>
+    <string name="crash_share_subject">PDF Fleet Crash Report (v%1$s)</string>
+    <string name="crash_share_chooser_title">Share crash details</string>
+    <string name="crash_log_route_label">Screen: %1$s</string>
+    <string name="settings_row_view_crash_logs">View crash logs</string>
+    <string name="settings_row_clear_crash_logs">Clear crash logs</string>
+    <string name="settings_crash_logs_title">Crash Logs</string>
+    <string name="crash_logs_viewer_subtitle">Stored locally on this device (last 5 crashes).</string>
+    <string name="crash_logs_empty_title">No crash logs</string>
+    <string name="crash_logs_empty_body">Everything has been running smoothly. Any future crash reports will appear here.</string>
+    <string name="settings_clear_crash_logs_confirm_body">Delete all %1$d saved local crash log(s) from this device?</string>
+    <string name="settings_crash_logs_cleared_snackbar">Crash logs cleared.</string>
+    <string name="settings_crash_logs_empty_snackbar">No crash logs to clear.</string>
+
+    <!-- Open with & Share to -->
+    <string name="incoming_image_choice_title_single">Image received</string>
+    <string name="incoming_image_choice_title_multiple">%1$d images received</string>
+    <string name="incoming_image_choice_subtitle">Choose what you would like to do with the shared image(s):</string>
+    <string name="incoming_action_convert_to_pdf">Convert to PDF</string>
+    <string name="incoming_action_convert_to_pdf_desc">Arrange, crop, and save as a PDF document</string>
+    <string name="incoming_action_extract_ocr">Extract text (OCR)</string>
+    <string name="incoming_action_extract_ocr_desc">Recognize English and Hindi text on-device</string>
+    <string name="incoming_multiple_pdfs_first_opened">Opened the first PDF in the viewer (original files are untouched).</string>
+    <string name="incoming_images_skipped_snackbar">Skipped %1$d unreadable or unsupported item(s).</string>
+    <string name="incoming_error_unreadable_title">Cannot read file</string>
+    <string name="incoming_error_unreadable_body">PDF Fleet could not read the selected file. The file may have been moved, deleted, or the sending app did not grant read access.</string>
+    <string name="incoming_error_unsupported_title">Unsupported file type</string>
+    <string name="incoming_error_unsupported_body">PDF Fleet supports PDF documents and standard image files (JPG, PNG, WebP, BMP, HEIC) for Open with and Share to.</string>
+    <string name="incoming_error_too_large_title">File is too large</string>
+    <string name="incoming_error_too_large_body">This file exceeds safe device memory limits (250 MB for PDF, 50 MB per image) and cannot be opened.</string>
+
+    <!-- UI Reorganization: Home + Menu, Lock/Unlock, More Tools, Unified Convert & Editor Page Tab -->
+    <string name="home_tool_edit_pdf">Edit PDF</string>
+    <string name="home_tool_compress_pdf">Compress PDF</string>
+    <string name="home_popup_title">Add Document</string>
+    <string name="home_popup_scan_section">Scan</string>
+    <string name="home_popup_scan_auto">Scan (Auto)</string>
+    <string name="home_popup_scan_auto_desc">Auto-detect document edges</string>
+    <string name="home_popup_scan_manual">Scan (Manual)</string>
+    <string name="home_popup_scan_manual_desc">Capture manually with camera</string>
+    <string name="home_popup_gallery_desc">Image to PDF</string>
+    <string name="home_popup_import">Import</string>
+    <string name="home_popup_import_desc">Open PDF from device</string>
+
+    <string name="locked_pdf_screen_title_both">Lock &amp; Unlock PDF</string>
+    <string name="locked_pdf_unlock_a_pdf">Unlock PDF</string>
+    <string name="locked_pdf_unlock_from_my_docs">Choose Locked PDF from My Files</string>
+    <string name="locked_pdf_unlock_note">Set a password to lock a PDF, or remove a password only with the correct password.</string>
+
+    <string name="more_tools_search_hint">Search tools (English / हिंदी)…</string>
+    <string name="more_tools_search_clear">Clear search</string>
+    <string name="more_tools_no_results">No matching tools found</string>
+    <string name="more_tools_section_convert">Convert</string>
+    <string name="more_tools_section_protect">Protect</string>
+    <string name="more_tools_section_extra">Extra</string>
+    <string name="more_tools_tile_convert">Convert</string>
+
+    <string name="unified_convert_title">Convert</string>
+    <string name="unified_convert_source_label">Source</string>
+    <string name="unified_convert_output_label">Output Format</string>
+    <string name="unified_convert_src_pdf">PDF</string>
+    <string name="unified_convert_src_images">Images</string>
+    <string name="unified_convert_src_text">Text</string>
+    <string name="unified_convert_src_html">HTML</string>
+    <string name="unified_convert_src_web">Web URL</string>
+    <string name="unified_convert_out_pdf">PDF</string>
+    <string name="unified_convert_out_jpg">JPG</string>
+    <string name="unified_convert_out_png">PNG</string>
+    <string name="unified_convert_out_txt">TXT</string>
+    <string name="unified_convert_out_word">Word</string>
+    <string name="unified_convert_out_excel">Excel</string>
+    <string name="unified_convert_out_ppt">PowerPoint</string>
+    <string name="unified_convert_action">Convert</string>
+    <string name="unified_convert_images_selected_fmt">%1$d image(s) ready to convert</string>
+    <string name="unified_convert_images_empty">Pick images from Gallery to combine and convert them into a PDF.</string>
+    <string name="unified_convert_images_pick_btn">Select Images</string>
+    <string name="unified_convert_images_manage_btn">Reorder &amp; Crop</string>
+    <string name="unified_convert_images_clear_btn">Clear</string>
+    <string name="unified_convert_web_load_hint">Enter a URL and tap Load, then tap Convert to save as PDF.</string>
+    <string name="unified_convert_html_hint">Paste or import HTML, preview offline, then tap Convert to save as PDF.</string>
+    <string name="unified_convert_pdf_to_txt_hint">Pick a PDF to extract its text and save as a TXT file.</string>
+
+    <string name="editor_page_tool_margins">Margins</string>
+    <string name="editor_page_tool_background">Background</string>
+    <string name="editor_page_tool_watermark">Watermark</string>
+    <string name="editor_page_tool_page_numbers">Page Numbers</string>
+    <string name="editor_page_tool_header_footer">Header &amp; Footer</string>
+    <string name="editor_page_numbers_applied_done">Page numbers applied.</string>
+    <string name="editor_page_numbers_removed_done">Page numbers removed.</string>
+    <string name="editor_header_footer_applied_done">Header &amp; footer applied.</string>
+    <string name="editor_header_footer_removed_done">Header &amp; footer removed.</string>
+    <string name="editor_page_remove_overlay">Remove</string>
+    <string name="editor_page_active_decorations">Active: %1$s</string>
+</resources>

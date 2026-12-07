@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path
+        name="smartdoc_documents"
+        path="documents/" />
+    <cache-path
+        name="smartdoc_exports"
+        path="shared_exports/" />
+    <cache-path
+        name="smartdoc_scans"
+        path="scans/" />
+    <cache-path
+        name="smartdoc_incoming"
+        path="incoming_share/" />
+</paths>

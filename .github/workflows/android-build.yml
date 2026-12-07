@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -58,13 +58,23 @@ jobs:
 
       - name: Verify or restore Firebase google-services.json
         env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
-          if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
-            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > app/google-services.json
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            elif [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+              trimmed="${GOOGLE_SERVICES_JSON_BASE64#"${GOOGLE_SERVICES_JSON_BASE64%%[![:space:]]*}"}"
+              if [[ "$trimmed" == \{* ]]; then
+                printf '%s\n' "$GOOGLE_SERVICES_JSON_BASE64" > app/google-services.json
+              else
+                printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | tr -d '\r\n' | base64 --decode > app/google-services.json
+              fi
+            fi
           fi
           if [ ! -f app/google-services.json ]; then
-            echo "::error::app/google-services.json is missing! Firebase AI Summary, Chat with PDF, and OCR Translate will fail without it. Add app/google-services.json to the repository or set the GOOGLE_SERVICES_JSON_BASE64 GitHub Actions secret."
+            echo "::error::app/google-services.json is missing! Add a GitHub Actions secret named GOOGLE_SERVICES_JSON (paste the contents of app/google-services.json) in Repo Settings -> Secrets and variables -> Actions."
             exit 1
           fi
           if ! grep -q "com.aistudio.smartdoc.krmqvx" app/google-services.json; then

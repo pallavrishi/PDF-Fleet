@@ -407,26 +407,28 @@ class DocumentOrganizationStore(private val appContext: Context) {
         docKey: String,
         pageIndex: Int,
         totalPages: Int,
-    ) = synchronized(lock) {
-        if (docKey.isBlank() || totalPages <= 1) return
-        val clampedPage = pageIndex.coerceIn(0, (totalPages - 1).coerceAtLeast(0))
-        val current = readStateLocked()
-        val next = current.readingPositions.toMutableMap()
-        next[docKey] = ReadingPosition(
-            pageIndex = clampedPage,
-            totalPages = totalPages,
-            updatedAtMs = System.currentTimeMillis(),
-        )
-        // Bound map size to keep metadata compact
-        val bounded = if (next.size > MAX_READING_POSITIONS) {
-            next.entries
-                .sortedByDescending { it.value.updatedAtMs }
-                .take(MAX_READING_POSITIONS)
-                .associate { it.key to it.value }
-        } else {
-            next
+    ) {
+        synchronized(lock) {
+            if (docKey.isBlank() || totalPages <= 1) return@synchronized
+            val clampedPage = pageIndex.coerceIn(0, (totalPages - 1).coerceAtLeast(0))
+            val current = readStateLocked()
+            val next = current.readingPositions.toMutableMap()
+            next[docKey] = ReadingPosition(
+                pageIndex = clampedPage,
+                totalPages = totalPages,
+                updatedAtMs = System.currentTimeMillis(),
+            )
+            // Bound map size to keep metadata compact
+            val bounded = if (next.size > MAX_READING_POSITIONS) {
+                next.entries
+                    .sortedByDescending { it.value.updatedAtMs }
+                    .take(MAX_READING_POSITIONS)
+                    .associate { it.key to it.value }
+            } else {
+                next
+            }
+            writeStateLocked(current.copy(readingPositions = bounded))
         }
-        writeStateLocked(current.copy(readingPositions = bounded))
     }
 
     suspend fun saveReadingPosition(

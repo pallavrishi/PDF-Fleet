@@ -903,6 +903,13 @@ private fun EditorTextBoxLayer(
     }
 }
 
+private enum class ActiveSelectionHandle {
+    DELETE,
+    RESIZE,
+    ROTATE,
+    EDIT,
+}
+
 @Composable
 private fun SelectionHandlesOverlay(
     obj: PdfEditorObject,
@@ -953,14 +960,15 @@ private fun SelectionHandlesOverlay(
     val maxCenterX = (pageWpx - touchHalfPx).coerceAtLeast(touchHalfPx)
     val maxCenterY = (pageHpx - touchHalfPx).coerceAtLeast(touchHalfPx)
 
-    // Guarantee zero overlap between Delete (Top-Right) and Resize (Bottom-Right),
-    // especially on thin single-line Highlight / Underline / Strikethrough markups.
+    // Smoothly separate Delete (Top-Right) and Resize (Bottom-Right) on thin objects
+    // without a sudden step jump as boxHpx crosses touchPx during live resizing.
+    val extraSepPx = ((touchPx - boxHpx) / touchPx).coerceIn(0f, 1f) * separationPadPx
     var delCenterX = (leftPx + boxWpx).coerceIn(touchHalfPx, maxCenterX)
-    var delCenterY = (if (canResize && boxHpx < touchPx) topPx - separationPadPx else topPx)
+    var delCenterY = (if (canResize) topPx - extraSepPx else topPx)
         .coerceIn(touchHalfPx, maxCenterY)
 
     var resCenterX = (leftPx + boxWpx).coerceIn(touchHalfPx, maxCenterX)
-    var resCenterY = (if (boxHpx < touchPx) topPx + boxHpx + separationPadPx else topPx + boxHpx)
+    var resCenterY = (topPx + boxHpx + extraSepPx)
         .coerceIn(touchHalfPx, maxCenterY)
 
     if (canResize && abs(resCenterX - delCenterX) < touchPx && abs(resCenterY - delCenterY) < touchPx) {
@@ -973,10 +981,30 @@ private fun SelectionHandlesOverlay(
         }
     }
 
+    val editCenterX = leftPx.coerceIn(touchHalfPx, maxCenterX)
+    val editCenterY = topPx.coerceIn(touchHalfPx, maxCenterY)
+
+    val initialRotation = when (obj) {
+        is ImageObject -> obj.rotationDeg
+        is StampObject -> obj.rotationDeg
+        else -> null
+    }
+    val rotCenterX = (leftPx + boxWpx / 2f).coerceIn(touchHalfPx, maxCenterX)
+    val rotCenterY = (topPx - touchPx * 0.75f).coerceIn(touchHalfPx, maxCenterY)
+
+    val latestDelCenter by rememberUpdatedState(Offset(delCenterX, delCenterY))
+    val latestResCenter by rememberUpdatedState(Offset(resCenterX, resCenterY))
+    val latestEditCenter by rememberUpdatedState(Offset(editCenterX, editCenterY))
+    val latestRotCenter by rememberUpdatedState(Offset(rotCenterX, rotCenterY))
+    val latestCanResize by rememberUpdatedState(canResize)
+    val latestCanRotate by rememberUpdatedState(canRotate && initialRotation != null)
+    val latestCanEdit by rememberUpdatedState(canEdit)
+    val latestInitialRotation by rememberUpdatedState(initialRotation ?: 0f)
+
     val deleteDesc = stringResource(R.string.editor_action_delete_selected)
     val editDesc = stringResource(R.string.editor_action_edit_content)
 
-    // Selection dashed/solid green frame
+    // Selection solid green frame
     Box(
         modifier = Modifier
             .offset { IntOffset(leftPx.roundToInt(), topPx.roundToInt()) }
@@ -986,10 +1014,8 @@ private fun SelectionHandlesOverlay(
             .testTag("editor_selection_frame"),
     )
 
-    // Top-Left Edit handle (for Text & Comments)
+    // Top-Left Edit visual handle (for Text & Comments)
     if (canEdit) {
-        val editCenterX = leftPx.coerceIn(touchHalfPx, maxCenterX)
-        val editCenterY = topPx.coerceIn(touchHalfPx, maxCenterY)
         Box(
             modifier = Modifier
                 .offset {
@@ -1004,26 +1030,6 @@ private fun SelectionHandlesOverlay(
                     onClick(label = editDesc) {
                         latestOnEditTap()
                         true
-                    }
-                }
-                .pointerInput(obj.id) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        down.consume()
-                        var cancelled = false
-                        val maxDrift = max(touchPx * 0.9f, 48f)
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                            change.consume()
-                            if (hypot((change.position.x - down.position.x).toDouble(), (change.position.y - down.position.y).toDouble()) > maxDrift) {
-                                cancelled = true
-                            }
-                            if (!change.pressed) {
-                                if (!cancelled) latestOnEditTap()
-                                break
-                            }
-                        }
                     }
                 }
                 .testTag("editor_handle_edit"),
@@ -1047,16 +1053,8 @@ private fun SelectionHandlesOverlay(
         }
     }
 
-    // Top-Center Rotate handle (for Images, Signatures & Stamps)
-    val initialRotation = when (obj) {
-        is ImageObject -> obj.rotationDeg
-        is StampObject -> obj.rotationDeg
-        else -> null
-    }
+    // Top-Center Rotate visual handle (for Images, Signatures & Stamps)
     if (canRotate && initialRotation != null) {
-        val rotCenterX = (leftPx + boxWpx / 2f).coerceIn(touchHalfPx, maxCenterX)
-        val rotCenterY = (topPx - touchPx * 0.75f).coerceIn(touchHalfPx, maxCenterY)
-        val latestRot by rememberUpdatedState(initialRotation)
         Box(
             modifier = Modifier
                 .offset {
@@ -1066,34 +1064,6 @@ private fun SelectionHandlesOverlay(
                     )
                 }
                 .size(touchSize)
-                .pointerInput(obj.id) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        down.consume()
-                        var accumAngle = latestRot
-                        var lastX = down.position.x
-                        latestOnStartLiveGesture()
-                        try {
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                if (!change.pressed) {
-                                    change.consume()
-                                    break
-                                }
-                                val dx = change.position.x - lastX
-                                lastX = change.position.x
-                                if (dx != 0f) {
-                                    change.consume()
-                                    accumAngle = (accumAngle + dx * 0.8f) % 360f
-                                    latestOnRotateLive(accumAngle)
-                                }
-                            }
-                        } finally {
-                            latestOnFinishLiveGesture()
-                        }
-                    }
-                }
                 .testTag("editor_handle_rotate"),
             contentAlignment = Alignment.Center,
         ) {
@@ -1115,7 +1085,7 @@ private fun SelectionHandlesOverlay(
         }
     }
 
-    // Bottom-Right Resize handle
+    // Bottom-Right Resize visual handle
     if (canResize) {
         Box(
             modifier = Modifier
@@ -1126,32 +1096,6 @@ private fun SelectionHandlesOverlay(
                     )
                 }
                 .size(touchSize)
-                .pointerInput(obj.id, pageWpx, pageHpx) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        down.consume()
-                        var lastPos = down.position
-                        latestOnStartLiveGesture()
-                        try {
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                                if (!change.pressed) {
-                                    change.consume()
-                                    break
-                                }
-                                val delta = change.position - lastPos
-                                lastPos = change.position
-                                if (delta != Offset.Zero) {
-                                    change.consume()
-                                    latestOnResizeLive(delta.x / pageWpx, delta.y / pageHpx)
-                                }
-                            }
-                        } finally {
-                            latestOnFinishLiveGesture()
-                        }
-                    }
-                }
                 .testTag("editor_handle_resize"),
             contentAlignment = Alignment.Center,
         ) {
@@ -1173,8 +1117,7 @@ private fun SelectionHandlesOverlay(
         }
     }
 
-    // Top-Right Delete ('X') handle — rendered LAST (topmost Z-order) with strict pointer consumption
-    // so tapping 'X' always deletes immediately and never spawns a new annotation underneath.
+    // Top-Right Delete ('X') visual handle
     Box(
         modifier = Modifier
             .offset {
@@ -1189,26 +1132,6 @@ private fun SelectionHandlesOverlay(
                 onClick(label = deleteDesc) {
                     latestOnDeleteTap()
                     true
-                }
-            }
-            .pointerInput(obj.id) {
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
-                    down.consume()
-                    var cancelled = false
-                    val maxDrift = max(touchPx * 0.9f, 48f)
-                    while (true) {
-                        val event = awaitPointerEvent()
-                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                        change.consume()
-                        if (hypot((change.position.x - down.position.x).toDouble(), (change.position.y - down.position.y).toDouble()) > maxDrift) {
-                            cancelled = true
-                        }
-                        if (!change.pressed) {
-                            if (!cancelled) latestOnDeleteTap()
-                            break
-                        }
-                    }
                 }
             }
             .testTag("editor_handle_delete"),
@@ -1230,6 +1153,151 @@ private fun SelectionHandlesOverlay(
             )
         }
     }
+
+    // Fixed, non-moving full-page pointer overlay for handle interactions.
+    // Tracking resize/rotate drags in fixed page coordinates prevents the coordinate feedback loop
+    // (shaking/oscillation) that happens when pointerInput is attached directly to a moving handle Box.
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .pointerInput(obj.id, pageWpx, pageHpx) {
+                val hitRadius = touchHalfPx * 1.15f
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    val downPos = down.position
+
+                    // Priority matches visual Z-order: Delete > Resize > Rotate > Edit
+                    val hitHandle = when {
+                        hypot(
+                            (downPos.x - latestDelCenter.x).toDouble(),
+                            (downPos.y - latestDelCenter.y).toDouble(),
+                        ) <= hitRadius -> ActiveSelectionHandle.DELETE
+
+                        latestCanResize && hypot(
+                            (downPos.x - latestResCenter.x).toDouble(),
+                            (downPos.y - latestResCenter.y).toDouble(),
+                        ) <= hitRadius -> ActiveSelectionHandle.RESIZE
+
+                        latestCanRotate && hypot(
+                            (downPos.x - latestRotCenter.x).toDouble(),
+                            (downPos.y - latestRotCenter.y).toDouble(),
+                        ) <= hitRadius -> ActiveSelectionHandle.ROTATE
+
+                        latestCanEdit && hypot(
+                            (downPos.x - latestEditCenter.x).toDouble(),
+                            (downPos.y - latestEditCenter.y).toDouble(),
+                        ) <= hitRadius -> ActiveSelectionHandle.EDIT
+
+                        else -> null
+                    }
+
+                    if (hitHandle == null) {
+                        // Touch is outside all handles: leave unconsumed so parent page Box handles move/tap/pan.
+                        return@awaitEachGesture
+                    }
+
+                    down.consume()
+
+                    when (hitHandle) {
+                        ActiveSelectionHandle.DELETE -> {
+                            var cancelled = false
+                            val maxDrift = max(touchPx * 0.9f, 48f)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                change.consume()
+                                if (hypot(
+                                        (change.position.x - downPos.x).toDouble(),
+                                        (change.position.y - downPos.y).toDouble(),
+                                    ) > maxDrift
+                                ) {
+                                    cancelled = true
+                                }
+                                if (!change.pressed) {
+                                    if (!cancelled) latestOnDeleteTap()
+                                    break
+                                }
+                            }
+                        }
+
+                        ActiveSelectionHandle.EDIT -> {
+                            var cancelled = false
+                            val maxDrift = max(touchPx * 0.9f, 48f)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                change.consume()
+                                if (hypot(
+                                        (change.position.x - downPos.x).toDouble(),
+                                        (change.position.y - downPos.y).toDouble(),
+                                    ) > maxDrift
+                                ) {
+                                    cancelled = true
+                                }
+                                if (!change.pressed) {
+                                    if (!cancelled) latestOnEditTap()
+                                    break
+                                }
+                            }
+                        }
+
+                        ActiveSelectionHandle.RESIZE -> {
+                            var lastPos = downPos
+                            latestOnStartLiveGesture()
+                            try {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    if (event.changes.count { it.pressed } >= 2) {
+                                        break
+                                    }
+                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                    if (!change.pressed) {
+                                        change.consume()
+                                        break
+                                    }
+                                    val delta = change.position - lastPos
+                                    lastPos = change.position
+                                    if (delta != Offset.Zero) {
+                                        change.consume()
+                                        latestOnResizeLive(delta.x / pageWpx, delta.y / pageHpx)
+                                    }
+                                }
+                            } finally {
+                                latestOnFinishLiveGesture()
+                            }
+                        }
+
+                        ActiveSelectionHandle.ROTATE -> {
+                            var accumAngle = latestInitialRotation
+                            var lastX = downPos.x
+                            latestOnStartLiveGesture()
+                            try {
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    if (event.changes.count { it.pressed } >= 2) {
+                                        break
+                                    }
+                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                    if (!change.pressed) {
+                                        change.consume()
+                                        break
+                                    }
+                                    val dx = change.position.x - lastX
+                                    lastX = change.position.x
+                                    if (dx != 0f) {
+                                        change.consume()
+                                        accumAngle = (accumAngle + dx * 0.8f) % 360f
+                                        latestOnRotateLive(accumAngle)
+                                    }
+                                }
+                            } finally {
+                                latestOnFinishLiveGesture()
+                            }
+                        }
+                    }
+                }
+            },
+    )
 }
 
 private fun DrawScope.drawMarkupOnCanvas(obj: MarkupObject) {

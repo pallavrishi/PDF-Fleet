@@ -123,14 +123,15 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                 return
             }
 
+            val persistenceKey = firebaseApp.persistenceKey
+            val debugPrefs = appContext.getSharedPreferences(
+                "$DEBUG_STORE_PREFIX$persistenceKey",
+                Context.MODE_PRIVATE,
+            )
+
             if (intentDebugToken.isNotEmpty() || savedHarnessToken.isNotEmpty()) {
                 // Emulator / CI harness supplied a backend-registered debug token via launch Intent.
                 val effectiveToken = intentDebugToken.ifEmpty { savedHarnessToken }
-                val persistenceKey = firebaseApp.persistenceKey
-                val debugPrefs = appContext.getSharedPreferences(
-                    "$DEBUG_STORE_PREFIX$persistenceKey",
-                    Context.MODE_PRIVATE,
-                )
                 // CRITICAL: MUST use synchronous commit() instead of apply() so the secret is written
                 // before DebugAppCheckProviderFactory reads it.
                 debugPrefs.edit()
@@ -150,40 +151,25 @@ fun configureAppCheck(context: Context, intent: Intent?) {
                 appCheckProviderInstalled = true
                 Log.d(TAG, "App Check debug secret configured from harness Intent; DebugAppCheckProviderFactory installed.")
             } else {
-                // Real Android phone running a Debug APK from home screen (no launch Intent debug token):
-                // Use the provisioned reCAPTCHA Enterprise site key so App Check works automatically
-                // without requiring the user to manually register a debug token in Firebase Console.
-                val siteKey = resolveRecaptchaSiteKey(appContext)
-                if (!siteKey.isNullOrBlank()) {
-                    FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-                        RecaptchaAppCheckProviderFactory.getInstance(siteKey),
-                    )
-                    activeAppCheckMode = AppCheckActiveMode.RECAPTCHA
-                    appCheckProviderInstalled = true
-                    Log.d(TAG, "No harness debug token; installed RecaptchaAppCheckProviderFactory for device attestation.")
+                // Debug APK launched directly on a physical phone (no harness Intent debug token):
+                // Follow Firebase App Check contract — always use DebugAppCheckProviderFactory in DEBUG builds
+                // with a stable persisted UUID secret (reCAPTCHA / Play Integrity rejects debug-signed sideloads).
+                val existingSecret = debugPrefs.getString(DEBUG_SECRET_KEY, null)?.trim().orEmpty()
+                val localSecret = if (existingSecret.isEmpty()) {
+                    val generatedSecret = UUID.randomUUID().toString()
+                    debugPrefs.edit()
+                        .putString(DEBUG_SECRET_KEY, generatedSecret)
+                        .commit()
+                    generatedSecret
                 } else {
-                    val persistenceKey = firebaseApp.persistenceKey
-                    val debugPrefs = appContext.getSharedPreferences(
-                        "$DEBUG_STORE_PREFIX$persistenceKey",
-                        Context.MODE_PRIVATE,
-                    )
-                    val existingSecret = debugPrefs.getString(DEBUG_SECRET_KEY, null)?.trim().orEmpty()
-                    val localSecret = if (existingSecret.isEmpty()) {
-                        val generatedSecret = UUID.randomUUID().toString()
-                        debugPrefs.edit()
-                            .putString(DEBUG_SECRET_KEY, generatedSecret)
-                            .commit()
-                        generatedSecret
-                    } else {
-                        existingSecret
-                    }
-                    Log.w(TAG, "recaptcha_site_key missing in debug build; falling back to local debug token: $localSecret")
-                    FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
-                        DebugAppCheckProviderFactory.getInstance(),
-                    )
-                    activeAppCheckMode = AppCheckActiveMode.DEBUG_LOCAL
-                    appCheckProviderInstalled = true
+                    existingSecret
                 }
+                FirebaseAppCheck.getInstance().installAppCheckProviderFactory(
+                    DebugAppCheckProviderFactory.getInstance(),
+                )
+                activeAppCheckMode = AppCheckActiveMode.DEBUG_LOCAL
+                appCheckProviderInstalled = true
+                Log.w(TAG, "DebugAppCheckProviderFactory installed with local debug secret: $localSecret")
             }
         } else {
             if (appCheckProviderInstalled) {
@@ -211,13 +197,27 @@ fun configureAppCheck(context: Context, intent: Intent?) {
 }
 
 /**
- * Returns the locally generated Firebase App Check debug token only when a DEBUG build
- * is actively using the unregistered local debug provider (i.e. neither harness token nor reCAPTCHA).
+ * Short diagnostic label describing the active App Check provider mode.
+ */
+fun getActiveAppCheckModeLabel(): String = when (activeAppCheckMode) {
+    AppCheckActiveMode.DEBUG_HARNESS -> "Debug (Harness)"
+    AppCheckActiveMode.DEBUG_LOCAL -> "Debug (Local Token)"
+    AppCheckActiveMode.RECAPTCHA -> "Release (reCAPTCHA)"
+    AppCheckActiveMode.NONE -> "App Check not initialized"
+}
+
+/**
+ * Returns the locally generated Firebase App Check debug token when a DEBUG build
+ * is using the local debug provider (launched on a phone without an emulator harness token).
  */
 fun getLocalAppCheckDebugToken(context: Context): String? {
-    if (!BuildConfig.DEBUG || activeAppCheckMode != AppCheckActiveMode.DEBUG_LOCAL) return null
+    if (!BuildConfig.DEBUG) return null
+    val appContext = context.applicationContext ?: context
+    if (!appCheckProviderInstalled) {
+        configureAppCheck(appContext, null)
+    }
+    if (activeAppCheckMode != AppCheckActiveMode.DEBUG_LOCAL) return null
     return try {
-        val appContext = context.applicationContext ?: context
         val firebaseApp = ensureFirebaseAppInitialized(appContext) ?: return null
         val prefs = appContext.getSharedPreferences(
             "$DEBUG_STORE_PREFIX${firebaseApp.persistenceKey}",

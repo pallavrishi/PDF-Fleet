@@ -662,7 +662,7 @@ fun AiErrorBannerCard(
                     ) {
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = detail.take(180),
+                            text = detail.take(280),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f),
                         )
@@ -670,60 +670,11 @@ fun AiErrorBannerCard(
                 }
             }
             if (BuildConfig.DEBUG && !debugToken.isNullOrBlank()) {
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.25f)),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.ai_error_debug_token_hint),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = debugToken,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.testTag("ai_debug_token_value"),
-                        )
-                        OutlinedButton(
-                            onClick = {
-                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                                clipboard?.setPrimaryClip(
-                                    ClipData.newPlainText("App Check Debug Token", debugToken),
-                                )
-                                debugTokenCopied = true
-                            },
-                            modifier = Modifier
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("ai_copy_debug_token_button"),
-                        ) {
-                            Icon(
-                                imageVector = if (debugTokenCopied) Icons.Filled.Check else Icons.Filled.ContentCopy,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = stringResource(
-                                    if (debugTokenCopied) {
-                                        R.string.ai_debug_token_copied
-                                    } else {
-                                        R.string.ai_copy_debug_token_action
-                                    },
-                                ),
-                            )
-                        }
-                    }
-                }
+                AiDebugTokenHelperBox(
+                    debugToken = debugToken,
+                    copied = debugTokenCopied,
+                    onCopied = { debugTokenCopied = true },
+                )
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -761,6 +712,70 @@ fun AiErrorBannerCard(
                         )
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun AiDebugTokenHelperBox(
+    debugToken: String,
+    copied: Boolean,
+    onCopied: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.25f)),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.ai_error_debug_token_hint),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = debugToken,
+                style = MaterialTheme.typography.labelSmall,
+                fontFamily = FontFamily.Monospace,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.testTag("ai_debug_token_value"),
+            )
+            OutlinedButton(
+                onClick = {
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                    clipboard?.setPrimaryClip(
+                        ClipData.newPlainText("App Check Debug Token", debugToken),
+                    )
+                    onCopied()
+                },
+                modifier = Modifier
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("ai_copy_debug_token_button"),
+            ) {
+                Icon(
+                    imageVector = if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = stringResource(
+                        if (copied) {
+                            R.string.ai_debug_token_copied
+                        } else {
+                            R.string.ai_copy_debug_token_action
+                        },
+                    ),
+                )
             }
         }
     }

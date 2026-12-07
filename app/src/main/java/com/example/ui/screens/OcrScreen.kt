@@ -70,12 +70,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.example.BuildConfig
 import com.example.R
 import com.example.ocr.OcrFailureReason
 import com.example.ocr.OcrLanguage
@@ -85,6 +87,7 @@ import com.example.ocr.OcrSourceType
 import com.example.ocr.OcrTranslationMode
 import com.example.ocr.OcrUiState
 import com.example.stage6.AiErrorReason
+import com.example.stage6.getLocalAppCheckDebugToken
 import kotlin.math.max
 import kotlinx.coroutines.launch
 
@@ -795,53 +798,74 @@ private fun OcrTranslationCard(
                 }
                 val showDetailCaption = !errorDetail.isNullOrBlank() &&
                     (errorReason == AiErrorReason.APP_CHECK_OR_CONFIG || errorReason == AiErrorReason.SERVER_ERROR)
+                val context = LocalContext.current
+                val debugToken = remember(context, errorReason, errorDetail) {
+                    if (BuildConfig.DEBUG && errorReason == AiErrorReason.APP_CHECK_OR_CONFIG) {
+                        getLocalAppCheckDebugToken(context)
+                    } else {
+                        null
+                    }
+                }
+                var debugTokenCopied by remember(debugToken) { mutableStateOf(false) }
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.55f),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.45f)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Row(
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 12.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Filled.ErrorOutline,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Column(
-                            modifier = Modifier.weight(1f),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                text = primaryMsg,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.testTag("ocr_translate_error_message"),
+                            Icon(
+                                imageVector = Icons.Filled.ErrorOutline,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(18.dp),
                             )
-                            if (showDetailCaption) {
-                                Text(
-                                    text = errorDetail!!.take(180),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                        if (errorReason != AiErrorReason.DAILY_LIMIT_REACHED) {
-                            TextButton(
-                                onClick = onRetry,
-                                modifier = Modifier.testTag("ocr_translate_retry"),
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
                             ) {
                                 Text(
-                                    text = stringResource(R.string.ocr_translate_retry),
-                                    fontWeight = FontWeight.Bold,
+                                    text = primaryMsg,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.testTag("ocr_translate_error_message"),
                                 )
+                                if (showDetailCaption) {
+                                    Text(
+                                        text = errorDetail!!.take(280),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
+                            if (errorReason != AiErrorReason.DAILY_LIMIT_REACHED) {
+                                TextButton(
+                                    onClick = onRetry,
+                                    modifier = Modifier.testTag("ocr_translate_retry"),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.ocr_translate_retry),
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
+                            }
+                        }
+                        if (BuildConfig.DEBUG && !debugToken.isNullOrBlank()) {
+                            AiDebugTokenHelperBox(
+                                debugToken = debugToken,
+                                copied = debugTokenCopied,
+                                onCopied = { debugTokenCopied = true },
+                            )
                         }
                     }
                 }

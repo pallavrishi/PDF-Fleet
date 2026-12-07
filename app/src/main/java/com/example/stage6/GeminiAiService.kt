@@ -218,7 +218,12 @@ class GeminiAiService(private val appContext: Context) {
             Regex("\\b(?:401|403)\\b").containsMatchIn(chain)
     }
 
-    private suspend fun tryForceRefreshAppCheckToken(): Boolean {
+    private data class AppCheckRefreshResult(
+        val success: Boolean,
+        val errorDetail: String? = null,
+    )
+
+    private suspend fun tryForceRefreshAppCheckToken(): AppCheckRefreshResult {
         return try {
             withTimeout(APP_CHECK_REFRESH_TIMEOUT_MS) {
                 suspendCancellableCoroutine { cont ->
@@ -226,26 +231,48 @@ class GeminiAiService(private val appContext: Context) {
                         .getAppCheckToken(/* forceRefresh = */ true)
                         .addOnSuccessListener { result ->
                             val hasToken = result?.token?.isNotBlank() == true
-                            if (cont.isActive) cont.resume(hasToken)
+                            if (cont.isActive) {
+                                cont.resume(
+                                    AppCheckRefreshResult(
+                                        success = hasToken,
+                                        errorDetail = if (hasToken) null else "Empty App Check token returned.",
+                                    ),
+                                )
+                            }
                         }
                         .addOnFailureListener { err ->
-                            Log.w(TAG, "App Check token refresh failed: ${err.localizedMessage}")
-                            if (cont.isActive) cont.resume(false)
+                            val msg = buildErrorMessageChain(err).ifBlank {
+                                err.localizedMessage ?: "App Check token exchange failed."
+                            }
+                            Log.w(TAG, "App Check token refresh failed: $msg")
+                            if (cont.isActive) {
+                                cont.resume(AppCheckRefreshResult(success = false, errorDetail = msg))
+                            }
                         }
                         .addOnCanceledListener {
-                            if (cont.isActive) cont.resume(false)
+                            if (cont.isActive) {
+                                cont.resume(
+                                    AppCheckRefreshResult(
+                                        success = false,
+                                        errorDetail = "App Check token request was cancelled.",
+                                    ),
+                                )
+                            }
                         }
                 }
             }
         } catch (e: TimeoutCancellationException) {
             currentCoroutineContext().ensureActive()
             Log.w(TAG, "App Check token refresh timed out after ${APP_CHECK_REFRESH_TIMEOUT_MS}ms")
-            false
+            AppCheckRefreshResult(success = false, errorDetail = "App Check token request timed out.")
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             Log.w(TAG, "App Check token refresh threw an exception", e)
-            false
+            AppCheckRefreshResult(
+                success = false,
+                errorDetail = buildErrorMessageChain(e).ifBlank { e.localizedMessage },
+            )
         }
     }
 
@@ -299,7 +326,7 @@ class GeminiAiService(private val appContext: Context) {
             if (isAppCheckOrAuthError(e)) {
                 Log.w(TAG, "App Check token rejected; attempting one forced App Check token refresh.")
                 val refreshed = tryForceRefreshAppCheckToken()
-                if (refreshed) {
+                if (refreshed.success) {
                     return try {
                         withTimeout(PRIMARY_TIMEOUT_MS) { block(primary) }
                     } catch (retryCancel: CancellationException) {
@@ -308,7 +335,12 @@ class GeminiAiService(private val appContext: Context) {
                         throw mapException(retryErr)
                     }
                 }
-                throw mapException(e)
+                val modeLabel = getActiveAppCheckModeLabel()
+                val realDetail = refreshed.errorDetail
+                    ?.takeIf { it.isNotBlank() }
+                    ?.let { "[$modeLabel] $it" }
+                    ?: "[$modeLabel] ${e.localizedMessage ?: "Firebase App Check token is invalid."}"
+                throw AiServiceException(AiErrorReason.APP_CHECK_OR_CONFIG, realDetail, e)
             }
             if (!isTransientAiFailure(e)) {
                 throw mapException(e)

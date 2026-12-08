@@ -67,6 +67,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -92,7 +93,9 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -656,6 +659,50 @@ fun SignatureCreatorDialog(
     var padWidthPx by remember { mutableFloatStateOf(900f) }
     var padHeightPx by remember { mutableFloatStateOf(360f) }
 
+    // Synchronous local TextFieldValue states prevent async StateFlow round-trips
+    // from resetting the IME cursor back to index 0 after the first typed character.
+    var typedTextFieldValue by remember {
+        mutableStateOf(TextFieldValue(text = typedText, selection = TextRange(typedText.length)))
+    }
+    val recentLocalTypedTexts = remember { ArrayDeque<String>() }
+    LaunchedEffect(typedText) {
+        if (typedText == typedTextFieldValue.text) {
+            recentLocalTypedTexts.clear()
+        } else {
+            val echoIdx = recentLocalTypedTexts.indexOf(typedText)
+            if (echoIdx >= 0) {
+                repeat(echoIdx + 1) { recentLocalTypedTexts.removeFirst() }
+            } else {
+                recentLocalTypedTexts.clear()
+                typedTextFieldValue = TextFieldValue(
+                    text = typedText,
+                    selection = TextRange(typedText.length),
+                )
+            }
+        }
+    }
+
+    var signatureNameFieldValue by remember {
+        mutableStateOf(TextFieldValue(text = signatureName, selection = TextRange(signatureName.length)))
+    }
+    val recentLocalSignatureNames = remember { ArrayDeque<String>() }
+    LaunchedEffect(signatureName) {
+        if (signatureName == signatureNameFieldValue.text) {
+            recentLocalSignatureNames.clear()
+        } else {
+            val echoIdx = recentLocalSignatureNames.indexOf(signatureName)
+            if (echoIdx >= 0) {
+                repeat(echoIdx + 1) { recentLocalSignatureNames.removeFirst() }
+            } else {
+                recentLocalSignatureNames.clear()
+                signatureNameFieldValue = TextFieldValue(
+                    text = signatureName,
+                    selection = TextRange(signatureName.length),
+                )
+            }
+        }
+    }
+
     SafeCardDialog(
         onDismissRequest = onDismiss,
     ) {
@@ -889,22 +936,33 @@ fun SignatureCreatorDialog(
                     }
 
                     SignatureSourceType.TYPE -> {
+                        val currentTypedText = typedTextFieldValue.text
                         val typedPreview by produceState<Bitmap?>(
                             initialValue = null,
-                            typedText,
+                            currentTypedText,
                             typedStyle,
                             inkColorArgb,
                         ) {
-                            value = if (typedText.isNotBlank()) {
-                                previewTypedSignature(typedText, typedStyle, inkColorArgb)
+                            value = if (currentTypedText.isNotBlank()) {
+                                previewTypedSignature(currentTypedText, typedStyle, inkColorArgb)
                             } else {
                                 null
                             }
                         }
 
                         OutlinedTextField(
-                            value = typedText,
-                            onValueChange = onTypedTextChange,
+                            value = typedTextFieldValue,
+                            onValueChange = { newValue ->
+                                val prevText = typedTextFieldValue.text
+                                typedTextFieldValue = newValue
+                                if (newValue.text != prevText) {
+                                    recentLocalTypedTexts.addLast(newValue.text)
+                                    if (recentLocalTypedTexts.size > 12) {
+                                        recentLocalTypedTexts.removeFirst()
+                                    }
+                                    onTypedTextChange(newValue.text)
+                                }
+                            },
                             singleLine = true,
                             label = { Text(stringResource(R.string.sign_type_input_label)) },
                             placeholder = { Text(stringResource(R.string.sign_type_input_hint)) },
@@ -926,7 +984,7 @@ fun SignatureCreatorDialog(
                             if (preview != null && !preview.isRecycled) {
                                 Image(
                                     bitmap = preview.asImageBitmap(),
-                                    contentDescription = typedText,
+                                    contentDescription = currentTypedText,
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier
                                         .fillMaxSize()
@@ -1097,8 +1155,18 @@ fun SignatureCreatorDialog(
 
                 if (showNameField) {
                     OutlinedTextField(
-                        value = signatureName,
-                        onValueChange = onNameChange,
+                        value = signatureNameFieldValue,
+                        onValueChange = { newValue ->
+                            val prevText = signatureNameFieldValue.text
+                            signatureNameFieldValue = newValue
+                            if (newValue.text != prevText) {
+                                recentLocalSignatureNames.addLast(newValue.text)
+                                if (recentLocalSignatureNames.size > 12) {
+                                    recentLocalSignatureNames.removeFirst()
+                                }
+                                onNameChange(newValue.text)
+                            }
+                        },
                         singleLine = true,
                         label = { Text(stringResource(R.string.sign_name_optional_label)) },
                         modifier = Modifier.fillMaxWidth(),
@@ -1109,7 +1177,7 @@ fun SignatureCreatorDialog(
 
                 val canConfirm = when (activeTab) {
                     SignatureSourceType.DRAW -> strokes.isNotEmpty()
-                    SignatureSourceType.TYPE -> typedText.isNotBlank()
+                    SignatureSourceType.TYPE -> typedTextFieldValue.text.isNotBlank()
                     SignatureSourceType.IMAGE -> pickedImageUri != null
                 } && !isSaving
 
